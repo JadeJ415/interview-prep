@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마티니아이오 심층 면접 Q&A — 정세진</title>
+<style>
+:root {
+  --p: #6D28D9;
+  --p2: #8B5CF6;
+  --dark: #1E1B4B;
+  --blue: #2563EB;
+  --green: #059669;
+  --orange: #EA580C;
+  --red: #DC2626;
+  --teal: #0D9488;
+  --card: #FAFAFA;
+  --text: #374151;
+  --muted: #6B7280;
+  --sidebar: 260px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Arial,sans-serif; background: #f0f2f8; color: var(--text); display: flex; }
+
+nav { width: var(--sidebar); background: var(--dark); position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 100; }
+.nav-logo { padding: 20px; background: var(--p); }
+.nav-logo h1 { color: #fff; font-size: 14px; font-weight: 800; line-height: 1.4; }
+.nav-logo p { color: rgba(255,255,255,0.7); font-size: 11px; margin-top: 4px; }
+nav ul { list-style: none; padding: 12px 0; }
+nav ul li a { display: flex; align-items: center; gap: 8px; padding: 8px 16px; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 12px; transition: all 0.2s; border-left: 3px solid transparent; line-height: 1.4; }
+nav ul li a:hover, nav ul li a.active { color: #fff; background: rgba(255,255,255,0.06); border-left-color: var(--p2); }
+nav ul li.ns { padding: 12px 16px 3px; font-size: 9.5px; font-weight: 700; color: rgba(255,255,255,0.28); text-transform: uppercase; letter-spacing: 1px; }
+
+main { margin-left: var(--sidebar); flex: 1; padding: 36px 44px; max-width: 1020px; }
+
+.hero { background: linear-gradient(135deg, var(--dark) 0%, #4C1D95 100%); border-radius: 16px; padding: 40px 44px; color: #fff; margin-bottom: 28px; }
+.hero h1 { font-size: 26px; font-weight: 900; }
+.hero h2 { font-size: 13px; font-weight: 400; opacity: 0.75; margin: 6px 0 16px; }
+.hero .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+.hero .tag { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 20px; padding: 3px 10px; font-size: 11px; }
+.hero .note { background: rgba(255,255,255,0.07); border-left: 4px solid #FCD34D; border-radius: 8px; padding: 12px 16px; font-size: 13px; line-height: 1.75; }
+
+.sec { background: #fff; border-radius: 14px; padding: 30px 36px; margin-bottom: 20px; box-shadow: 0 1px 5px rgba(0,0,0,0.05); }
+.sec-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #EDE9FE; }
+.sec-title .icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.sec-title h2 { font-size: 17px; font-weight: 800; color: var(--dark); }
+.sec-title .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+/* Q&A 카드 */
+.qa { border-radius: 12px; overflow: hidden; margin-bottom: 18px; border: 1.5px solid #E5E7EB; }
+.qa-header { padding: 0; }
+.qa-cat { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 4px; padding: 2px 8px; margin: 14px 16px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+.qa-q { padding: 8px 16px 14px; font-size: 14.5px; font-weight: 800; color: var(--dark); line-height: 1.5; }
+.qa-divider { height: 1px; background: #E5E7EB; }
+.qa-a { padding: 16px 20px; background: #FAFAFA; }
+.qa-a-label { font-size: 10.5px; font-weight: 700; color: var(--p); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+.qa-a blockquote { font-size: 13.5px; color: var(--text); line-height: 1.85; border-left: 3px solid var(--p2); padding-left: 14px; }
+.qa-a blockquote br { display: block; content: ''; margin: 6px 0; }
+.qa-tip { background: #F5F3FF; border-radius: 7px; padding: 9px 13px; margin-top: 10px; font-size: 12.5px; color: #5B21B6; line-height: 1.6; }
+.qa-tip::before { content: '💡 포인트: '; font-weight: 700; }
+.qa-warn { background: #FEF3C7; border-radius: 7px; padding: 9px 13px; margin-top: 10px; font-size: 12.5px; color: #78350F; line-height: 1.6; }
+.qa-warn::before { content: '⚡ 주의: '; font-weight: 700; }
+
+/* 배지 색상 */
+.cat-job { background: #DBEAFE; color: #1E40AF; }
+.cat-company { background: #D1FAE5; color: #065F46; }
+.cat-braze { background: #FFEDD5; color: #9A3412; }
+.cat-amplitude { background: #EDE9FE; color: #5B21B6; }
+.cat-appsflyer { background: #CCFBF1; color: #0F766E; }
+.cat-martech { background: #FCE7F3; color: #831843; }
+.cat-scenario { background: #FEF9C3; color: #713F12; }
+.cat-reverse { background: #F1F5F9; color: #334155; }
+
+/* 인포 박스 */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.info-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 14px 0; }
+.info-card { background: var(--card); border: 1px solid #E5E7EB; border-radius: 10px; padding: 14px 16px; }
+.info-card .ic-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+.info-card .ic-title { font-size: 13.5px; font-weight: 700; color: var(--dark); margin-bottom: 5px; }
+.info-card .ic-body { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+h3 { font-size: 13px; font-weight: 700; color: var(--p); margin: 18px 0 10px; padding-left: 10px; border-left: 3px solid var(--p); }
+p { font-size: 13.5px; line-height: 1.8; color: var(--muted); margin-bottom: 8px; }
+ul.bl { list-style: none; margin: 8px 0; }
+ul.bl li { font-size: 13px; color: var(--muted); padding: 5px 0 5px 16px; position: relative; line-height: 1.65; border-bottom: 1px solid #f8f8f8; }
+ul.bl li:last-child { border: none; }
+ul.bl li::before { content:'▸'; color: var(--p); position: absolute; left: 0; }
+ul.bl li strong { color: var(--dark); }
+.alert { border-radius: 9px; padding: 12px 16px; margin: 10px 0; font-size: 13px; line-height: 1.7; }
+.alert-blue { background: #EFF6FF; border-left: 4px solid var(--blue); color: #1E3A8A; }
+.alert-green { background: #ECFDF5; border-left: 4px solid var(--green); color: #064E3B; }
+.stat { display: inline-block; background: linear-gradient(135deg, var(--p), var(--blue)); color: #fff; border-radius: 5px; padding: 1px 7px; font-weight: 800; font-size: 13px; margin: 0 2px; }
+
+.sep { border: none; border-top: 2px solid #EDE9FE; margin: 26px 0; }
+
+@media(max-width:900px){ .info-grid,.info-grid-3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <h1>마티니아이오 심층 면접 Q&A</h1>
+    <p>정세진 · B2B 마케터 Junior</p>
+  </div>
+  <ul>
+    <li class="ns">회사 & 직무</li>
+    <li><a href="#company">🏢 마티니아이오 회사 이해</a></li>
+    <li><a href="#job">💼 직무 & 역할 질문</a></li>
+    <li class="ns">솔루션 심층</li>
+    <li><a href="#braze">🔥 Braze 심층 Q&A</a></li>
+    <li><a href="#amplitude">📊 Amplitude 심층 Q&A</a></li>
+    <li><a href="#appsflyer">📱 AppsFlyer 심층 Q&A</a></li>
+    <li class="ns">고급 질문</li>
+    <li><a href="#martech">🧩 마테크 & 풀퍼널</a></li>
+    <li><a href="#scenario">🎭 클라이언트 시나리오</a></li>
+    <li><a href="#reverse">🙋 역질문 베스트</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<div class="hero">
+  <h1>마티니아이오 심층 면접 Q&A</h1>
+  <h2>지원 직무 · 회사 · 솔루션(Braze/Amplitude/AppsFlyer) 기반 — 정세진</h2>
+  <div class="tags">
+    <span class="tag">B2B 마케터 Junior</span>
+    <span class="tag">Braze 파트너사</span>
+    <span class="tag">Amplitude 파트너사</span>
+    <span class="tag">AppsFlyer 파트너사</span>
+    <span class="tag">풀퍼널 마케팅 에이전시</span>
+  </div>
+  <div class="note">
+    이 문서는 마티니아이오 홈페이지·솔루션 페이지에서 직접 수집한 정보 + 각 솔루션 공식 개념을 바탕으로 작성했습니다. 모범답안은 정세진의 실제 포트폴리오(면접핵심분석 파일)와 연결되어 있습니다.
+  </div>
+</div>
+
+
+<!-- ── 회사 이해 ── -->
+<div class="sec" id="company">
+  <div class="sec-title">
+    <div class="icon" style="background:linear-gradient(135deg,#059669,#34D399);">🏢</div>
+    <div><h2>마티니아이오 회사 이해</h2><div class="sub">웹사이트에서 수집한 실제 정보 기반 — 잘못 말하면 바로 티 남</div></div>
+  </div>
+
+  <h3>외워야 할 회사 기본 정보</h3>
+  <div class="info-grid-3">
+    <div class="info-card">
+      <div class="ic-label" style="color:var(--p);">회사명 / 슬로건</div>
+      <div class="ic-title">마티니아이오 (Martinee)</div>
+      <div class="ic-body"><strong>Orchestrate everything</strong><br>"도구가 아니라, 운영이 성과를 만듭니다"</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label" style="color:var(--blue);">비즈니스 모델</div>
+      <div class="ic-title">풀퍼널 마케팅 에이전시</div>
+      <div class="ic-body">CRM (Braze) + Business Analytics & Strategy (Amplitude) + Performance (AppsFlyer) 3개 솔루션 파트너</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label" style="color:var(--green);">핵심 수치 (Braze)</div>
+      <div class="ic-title">Braze 파트너 실적</div>
+      <div class="ic-body">평균 도입 <strong>6주</strong><br>운영 캠페인 <strong>9,000+</strong><br>육성 CRM 마케터 <strong>100+명</strong></div>
+    </div>
+  </div>
+
+  <h3>3가지 Core Values (암기)</h3>
+  <div class="info-grid-3">
+    <div class="info-card" style="border-color:var(--p);">
+      <div class="ic-label" style="color:var(--p);">Core Value 1</div>
+      <div class="ic-title">Experts of Experts</div>
+      <div class="ic-body">전문가들의 전문가. 단순 대행사가 아닌 각 솔루션 최고 전문가 집단.</div>
+    </div>
+    <div class="info-card" style="border-color:var(--blue);">
+      <div class="ic-label" style="color:var(--blue);">Core Value 2</div>
+      <div class="ic-title">Beyond Partnership</div>
+      <div class="ic-body">원하는 역량 제공 및 전이. 계약 종료 후에도 고객이 자체 운영 가능하도록 역량 전이.</div>
+    </div>
+    <div class="info-card" style="border-color:var(--green);">
+      <div class="ic-label" style="color:var(--green);">Core Value 3</div>
+      <div class="ic-title">Define Discover & Deliver</div>
+      <div class="ic-body">문제 진단 및 원인 해결. 표면이 아닌 근본 원인을 분석해 해결.</div>
+    </div>
+  </div>
+
+  <h3>주요 레퍼런스 클라이언트 (외워두면 좋은 것)</h3>
+  <ul class="bl">
+    <li><strong>쏘카</strong> — Braze 크로스셀링 자동화 CRM으로 숙소 예약 전환율 <span class="stat">36% 상승</span></li>
+    <li><strong>오늘의집</strong> — iOS ATT·Android opt-in 대응 CRM 설계로 광고성 푸시 수신동의율 <span class="stat">3.9%p 상승</span></li>
+    <li><strong>딜라이트룸</strong> — 이탈 유저 LMF 실험으로 CVR <span class="stat">93% 상승</span></li>
+    <li><strong>에어프레미아</strong> — 온보딩 첫 달부터 핵심 지표 <span class="stat">2배 이상</span> 상승</li>
+    <li><strong>신세계라이브쇼핑</strong> — Amplitude 택소노미 설계 → 세그먼트별 전략으로 우수고객 육성, 재구매율 향상</li>
+    <li><strong>무신사</strong> — 13개국 글로벌 대시보드 구축 → 국가별 맞춤 캠페인 실행</li>
+    <li><strong>롯데ON</strong> — Braze 도입부터 고도화까지 개인화 마케팅 파트너</li>
+  </ul>
+
+  <hr class="sep">
+
+  <div class="qa" id="q-company1">
+    <div class="qa-header">
+      <span class="qa-cat cat-company">회사 이해</span>
+      <div class="qa-q">Q. "마티니아이오가 어떤 회사인지 아는 대로 설명해보세요."</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        마티니아이오는 Braze·Amplitude·AppsFlyer 세 솔루션을 파트너로 운영하는 풀퍼널 마케팅 에이전시입니다. 단순히 솔루션을 파는 것이 아니라 "여러 도구를 하나의 운영으로 조율한다"는 Orchestrate everything 철학 아래, 솔루션 도입부터 CRM 캠페인 기획·운영·교육까지 전 과정을 함께 합니다.<br><br>
+        특히 인상 깊었던 점은 '역량 전이'입니다. 계약 종료 후에도 고객사가 자체적으로 운영할 수 있도록 문서화하고 교육까지 제공한다는 점이, 단기 성과보다 고객의 장기 성장에 집중하는 회사라는 것을 보여준다고 생각했습니다.<br><br>
+        주요 고객사로는 쏘카·오늘의집·롯데ON·무신사·딜라이트룸 등이 있고, 쏘카 크로스셀링 전환율 36% 상승, 딜라이트룸 이탈 유저 CVR 93% 상승 같은 구체적인 성과를 내고 있는 것도 확인했습니다.
+      </blockquote>
+      <div class="qa-tip">핵심: "Orchestrate everything" + 역량 전이 + 클라이언트 성과 수치. 이 세 가지를 포함하면 됩니다.</div>
+    </div>
+  </div>
+
+  <div class="qa" id="q-company2">
+    <div class="qa-header">
+      <span class="qa-cat cat-company">회사 이해</span>
+      <div class="qa-q">Q. "마티니가 다른 마테크 에이전시와 다른 점이 무엇이라고 생각하나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        세 가지라고 생각합니다.<br><br>
+        첫째, 솔루션을 '파는' 것이 아니라 '직접 운영'합니다. 도입부터 캠페인 운영·교육까지 함께 하기 때문에 고객사 관점에서 단순 벤더가 아닌 운영 파트너입니다.<br><br>
+        둘째, 풀퍼널입니다. CRM(Braze), 분석(Amplitude), 퍼포먼스(AppsFlyer)를 하나의 운영으로 묶기 때문에 각 도구가 따로 노는 것이 아니라 연결됩니다.<br><br>
+        셋째, 역량 전이를 지향합니다. 계약 종료 후에도 고객사가 자체 운영할 수 있도록 문서화·교육을 제공한다는 점은 단기 매출보다 고객 성장을 우선한다는 철학의 반영이라고 생각합니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-company">회사 이해</span>
+      <div class="qa-q">Q. "마티니 블로그나 콘텐츠 중 인상 깊었던 것이 있나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안 (하나 골라서 말하기)</div>
+      <blockquote>
+        네, 두 가지가 인상적이었습니다.<br><br>
+        첫째, 쏘카 사례입니다. 카셰어링에서 숙박으로 확장하는 과정에서 Braze + Liquid + Custom HTML을 활용해 크로스셀링 자동화 CRM을 구현하고, 숙소 예약 전환율을 36% 끌어올린 사례가 기억에 남습니다. CRM이 단순한 메시지 발송이 아니라 비즈니스 확장 도구가 될 수 있다는 것을 보여줬습니다.<br><br>
+        둘째, "분석을 실행으로 만드는 Amplitude AI Agents" 아티클입니다. AI가 분석에서 실행까지 연결되는 방향이 흥미로웠고, 마티니가 단순 솔루션 소개를 넘어 트렌드를 해석하는 역할을 하고 있다는 것도 확인했습니다.
+      </blockquote>
+      <div class="qa-tip">읽은 아티클을 하나라도 구체적으로 언급하면 진정성이 훨씬 높아집니다.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── 직무 ── -->
+<div class="sec" id="job">
+  <div class="sec-title">
+    <div class="icon" style="background:linear-gradient(135deg,var(--blue),#60A5FA);">💼</div>
+    <div><h2>직무 & 역할 질문</h2><div class="sub">B2B 마케터 Junior — 실제 업무 이해 & 기여 방향</div></div>
+  </div>
+
+  <div class="alert alert-blue">마티니 B2B 마케터의 실제 업무: Braze·Amplitude·AppsFlyer 솔루션 홍보 콘텐츠 제작, 웨비나·세미나 기획·운영, GMF(Growth Marketing Festival) 등 이벤트 지원, 잠재 고객 리드 확보, 파트너사 공동 마케팅 지원</div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-job">직무</span>
+      <div class="qa-q">Q. "B2B 마케터로서 가장 중요한 역량이 무엇이라고 생각하나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        세 가지라고 생각합니다.<br><br>
+        첫째, 기술 개념을 마케팅 언어로 번역하는 능력입니다. B2B 고객은 제품의 기능보다 비즈니스 문제가 어떻게 해결되는지를 봅니다. Braze의 Canvas가 왜 필요한지, Amplitude 코호트 분석이 어떤 비즈니스 결정을 가능하게 하는지를 쉽게 설명할 수 있어야 합니다. 저는 Adobe·AWS·Databricks 마케팅에서 이 역량을 키웠습니다.<br><br>
+        둘째, 리드 퀄리티를 이해하는 능력입니다. B2B에서는 리드 수보다 리드 퀄리티가 중요합니다. 세그먼테이션된 타겟에게 적절한 콘텐츠를 제공해 CPL을 최적화하는 것이 핵심이고, AWS·Databricks 캠페인에서 CPL을 전년 대비 낮춘 경험이 이와 연결됩니다.<br><br>
+        셋째, 세일즈와의 협업 능력입니다. B2B 마케터가 만든 리드가 세일즈 파이프라인으로 이어지려면 영업팀과 긴밀하게 소통하며 MQL 기준과 타겟을 맞춰야 합니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-job">직무</span>
+      <div class="qa-q">Q. "마티니에서 B2B 마케터로 어떤 일을 할 것 같나요? 구체적으로 생각해보셨나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        크게 세 가지 영역을 생각하고 있습니다.<br><br>
+        첫째, 콘텐츠 마케팅입니다. Braze·Amplitude·AppsFlyer의 기능을 단순 설명하는 것이 아니라, "이 기능으로 이런 비즈니스 문제가 해결된다"는 사례 중심의 콘텐츠를 만드는 것입니다. 마티니 블로그를 보면 이미 이 방향으로 잘 운영되고 있는데, 저는 Adobe·AWS 콘텐츠 제작 경험을 여기에 바로 적용할 수 있습니다.<br><br>
+        둘째, 이벤트·세미나 운영입니다. GMF 같은 컨퍼런스나 웨비나는 잠재 고객과의 접점이 가장 강력한 채널입니다. 저는 다리소프트에서 국내외 전시 기획·운영을 혼자 담당해봤기 때문에 준비부터 현장 운영까지 실무적으로 기여할 수 있습니다.<br><br>
+        셋째, 리드젠 캠페인입니다. AWS·Databricks에서 EDM·DA·인플루언서를 통한 리드젠 캠페인을 담당하면서 CPL 최적화 경험을 쌓았습니다. 마티니의 잠재 고객인 마케터·PM 타겟에 맞는 채널과 소재 전략을 세우는 데 기여하겠습니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-job">직무</span>
+      <div class="qa-q">Q. "ABM(Account Based Marketing)에 대해 알고 있나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        ABM은 불특정 다수를 타겟하는 일반 B2B 마케팅과 달리, 가망 고객사(Account)를 특정하고 그 회사에 맞춤화된 마케팅을 집중 투자하는 전략입니다. 리드 수보다 딜 성사 가능성이 높은 핵심 어카운트를 사전에 선정하고, 해당 기업의 구매 결정권자를 타겟으로 맞춤 콘텐츠·광고·이벤트를 운영합니다.<br><br>
+        마티니 같은 엔터프라이즈 솔루션 파트너에게 ABM이 중요한 이유는, 솔루션 도입 결정이 기업 단위로 이루어지기 때문입니다. 단일 마케터가 아닌 CDO·CMO·CTO 레벨까지 설득해야 하는 경우가 많아서, 어카운트 단위의 맞춤 접근이 효과적입니다.<br><br>
+        저는 ABM을 직접 실행해본 경험은 없지만, AWS·Databricks 캠페인에서 기업 규모와 직군별로 소재와 채널을 다르게 가져가는 타겟팅 경험이 ABM적 사고와 맞닿아 있다고 생각합니다.
+      </blockquote>
+      <div class="qa-tip">ABM 경험이 없으면 솔직하게 말하되, "ABM적 사고와 유사한 경험"으로 연결하면 됩니다.</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-job">직무</span>
+      <div class="qa-q">Q. "B2B 마케팅에서 콘텐츠가 왜 중요한가요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        B2B 구매 결정은 B2C보다 훨씬 긴 검토 과정을 거칩니다. 솔루션 도입을 고민하는 마케터나 PM은 구매 전에 블로그 글·케이스 스터디·웨비나를 통해 정보를 수집하고 내부 설득 자료를 만듭니다.<br><br>
+        따라서 B2B 콘텐츠의 역할은 두 가지입니다. 첫째, 인지 단계에서 검색·SNS를 통해 잠재 고객을 유입시키는 것. 둘째, 검토 단계에서 "이 솔루션이 우리 문제를 해결할 수 있다"는 확신을 주는 것입니다.<br><br>
+        마티니가 쏘카·오늘의집 같은 구체적 사례를 블로그에 공개하는 이유도 여기에 있다고 생각합니다. 추상적인 기능 설명보다 "실제 이 회사가 이렇게 성과를 냈다"는 케이스 스터디가 구매 결정자를 설득하는 데 훨씬 강력합니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-job">직무</span>
+      <div class="qa-q">Q. "MQL과 SQL의 차이를 설명하고, B2B 마케터가 SQL 전환에 어떻게 기여할 수 있나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        MQL(Marketing Qualified Lead)은 마케팅 활동으로 관심을 보인 잠재 고객으로, 웨비나 참석·콘텐츠 다운로드·이벤트 등록 등의 행동으로 식별됩니다. SQL(Sales Qualified Lead)은 영업팀이 실제 구매 가능성을 검토한 후 영업 활동을 시작할 가치가 있다고 판단한 리드입니다.<br><br>
+        B2B 마케터가 SQL 전환에 기여하는 방법은 세 가지입니다. 첫째, MQL 기준을 세일즈팀과 맞추는 것입니다. 리드 볼륨보다 퀄리티를 높여야 세일즈팀의 시간이 낭비되지 않습니다. 둘째, 리드 너처링 콘텐츠를 제공해 관심 단계에서 구매 의향 단계로 이동시키는 것입니다. 셋째, 이벤트·웨비나에서 구체적인 도입 사례와 ROI를 보여줘 내부 설득을 돕는 것입니다.
+      </blockquote>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── BRAZE ── -->
+<div class="sec" id="braze">
+  <div class="sec-title">
+    <div class="icon" style="background:linear-gradient(135deg,#FF6B35,#F59E0B);">🔥</div>
+    <div><h2>Braze 심층 Q&A</h2><div class="sub">마티니 핵심 솔루션 — 가장 깊이 파고들 가능성이 높음</div></div>
+  </div>
+
+  <div class="alert alert-green">마티니는 Braze 공식 파트너사이며, 9,000개 이상 캠페인 운영 경험 보유. 면접관은 Braze를 매일 다루는 전문가. 기초 개념은 정확하게, 모르는 것은 솔직하게.</div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-braze">Braze</span>
+      <div class="qa-q">Q. "Braze가 뭔지 설명해보세요."</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        Braze는 Customer Engagement Platform입니다. 사용자의 행동 데이터를 수집하고, 그 데이터를 기반으로 개인화된 메시지를 다양한 채널(Push, 인앱, 이메일, SMS, RCS 등)을 통해 자동화·최적화하는 플랫폼입니다.<br><br>
+        Braze의 핵심 강점은 세 가지입니다. 첫째, Canvas라는 강력한 캠페인 자동화 빌더로 복잡한 사용자 여정을 시각적으로 설계할 수 있습니다. 둘째, Liquid 템플릿 언어를 통해 메시지를 고도로 개인화할 수 있습니다. 셋째, BrazeAI를 통해 최적 발송 시간 예측, 이탈 예측, 상품 추천 등을 AI가 자동으로 최적화합니다.<br><br>
+        B2C 대상 앱을 운영하는 기업이 고객 관계를 데이터 기반으로 관리하고 싶을 때 가장 많이 선택하는 솔루션입니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-braze">Braze</span>
+      <div class="qa-q">Q. "Braze Canvas가 무엇이고, 일반 캠페인과 어떻게 다른가요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        Braze에서 캠페인은 단일 메시지 발송에 최적화된 반면, Canvas는 복잡한 멀티스텝 사용자 여정을 설계하는 도구입니다.<br><br>
+        Canvas에서는 사용자의 행동에 따라 분기(Branch)가 나뉘고, 각 분기에서 다른 메시지·타이밍·채널로 대응할 수 있습니다. 예를 들어 쏘카의 크로스셀링 사례처럼, "카셰어링 앱 사용자가 숙박 페이지를 방문했지만 예약하지 않은 경우"에만 맞춤 푸시를 보내고, 24시간 후에도 반응이 없으면 다른 채널(이메일)로 리타겟팅하는 식의 복잡한 로직을 시각적으로 구현할 수 있습니다.<br><br>
+        Canvas의 주요 스텝 유형에는 Message(메시지 발송), Delay(대기), Decision Split(행동 기반 분기), Audience Path(세그먼트 기반 분기), Action Paths(실시간 트리거) 등이 있습니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-braze">Braze</span>
+      <div class="qa-q">Q. "Braze에서 개인화를 구현하는 방법은?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        Braze의 개인화는 주로 두 가지 방식으로 구현됩니다.<br><br>
+        첫째, Liquid 언어입니다. 메시지 내에서 사용자 속성(이름, 마지막 구매 상품, 관심사 등)을 변수로 삽입하는 템플릿 언어입니다. 예를 들어 "{{first_name}}님, 지난번에 보셨던 {{last_viewed_item}}이 지금 할인 중이에요"처럼 각 사용자에게 다른 메시지가 렌더링됩니다.<br><br>
+        둘째, Connected Content입니다. 외부 API를 호출해 실시간 데이터(최신 상품 재고, 오늘의 날씨, 개인화 추천 엔진 결과 등)를 메시지에 동적으로 삽입하는 기능입니다. 이를 통해 CRM 플랫폼 외부의 데이터도 개인화에 활용할 수 있습니다.<br><br>
+        마티니 사례에서 쏘카가 Liquid + Custom HTML을 활용했다는 부분이 이와 연결됩니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-braze">Braze</span>
+      <div class="qa-q">Q. "Frequency Capping이 왜 중요한가요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        Frequency Capping은 동일 사용자에게 일정 기간 동안 발송되는 메시지 수를 제한하는 기능입니다.<br><br>
+        이것이 중요한 이유는 CRM의 역효과 방지 때문입니다. 아무리 좋은 개인화 메시지라도 너무 자주 발송되면 사용자는 알림을 차단하거나 앱 수신동의를 철회합니다. 한번 꺼진 수신동의는 재복원이 매우 어렵기 때문에, 장기적 CRM 성과를 위해 발송 빈도를 전략적으로 조절해야 합니다.<br><br>
+        오늘의집 사례에서 마티니가 "광고성 푸시 수신동의율을 3.9%p 상승"시킨 것도, 무분별한 발송이 아닌 전략적인 발송 제어와 UX를 설계했기 때문에 가능한 성과입니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-braze">Braze</span>
+      <div class="qa-q">Q. "BrazeAI의 종류와 각각 어떤 상황에 활용되나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        BrazeAI는 크게 네 가지 범주로 구분됩니다.<br><br>
+        첫째, 생성형 AI(Generative AI)입니다. 메시지 카피, 이미지, 콘텐츠를 AI가 자동 생성해 마케터의 제작 시간을 단축합니다.<br><br>
+        둘째, 예측형 AI(Predictive AI)입니다. 이탈 예측(Churn Prediction)이 대표적으로, 이탈 가능성이 높은 사용자를 사전에 식별해 리텐션 캠페인을 선제적으로 운영할 수 있습니다. 딜라이트룸이 이탈 유저 CVR을 93% 올린 사례와 연결됩니다.<br><br>
+        셋째, 패턴 매칭(Intelligent Selection & Timing)입니다. 각 사용자에게 가장 반응이 좋은 발송 시간과 메시지 변형을 AI가 학습해 자동으로 최적화합니다.<br><br>
+        넷째, 최적화(Optimization)입니다. A/B 테스트를 자동화해 성과가 낮은 변형을 줄이고 성과가 높은 변형에 트래픽을 집중시킵니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-braze">Braze</span>
+      <div class="qa-q">Q. "Braze Segment Extension과 일반 Segment의 차이는?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        일반 Segment는 현재 시점의 사용자 속성·행동 데이터를 기반으로 실시간으로 세그먼트를 필터링합니다. 반면 Segment Extension은 더 긴 과거 기간의 데이터를 쿼리해 정밀한 세그먼트를 미리 계산해두는 기능입니다.<br><br>
+        예를 들어 "최근 90일 안에 특정 상품 카테고리를 3회 이상 구매했지만, 최근 30일 동안 로그인을 하지 않은 사용자"처럼 복잡한 조건의 세그먼트는 Segment Extension으로 가능합니다. 일반 Segment는 Braze가 보관하는 기본 데이터 범위 내에서만 필터링할 수 있어 장기 행동 패턴 기반 세분화에는 한계가 있습니다.
+      </blockquote>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── AMPLITUDE ── -->
+<div class="sec" id="amplitude">
+  <div class="sec-title">
+    <div class="icon" style="background:linear-gradient(135deg,var(--p),var(--blue));">📊</div>
+    <div><h2>Amplitude 심층 Q&A</h2><div class="sub">Business Analytics & Strategy 파트 핵심 솔루션</div></div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-amplitude">Amplitude</span>
+      <div class="qa-q">Q. "Amplitude가 Google Analytics와 어떻게 다른가요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안 (핵심 차이 3가지)</div>
+      <blockquote>
+        가장 핵심적인 차이는 분석 단위와 목적입니다.<br><br>
+        첫째, GA4는 세션(Session) 단위, Amplitude는 사용자(User) 단위로 분석합니다. GA4가 "이 페이지에 몇 명이 왔고 얼마나 있었나"를 보는 도구라면, Amplitude는 "이 특정 사용자가 가입 → 첫 구매 → 이탈까지 어떤 행동 패턴을 보였나"를 추적하는 도구입니다.<br><br>
+        둘째, 분석 깊이가 다릅니다. Amplitude는 퍼널 분석, 리텐션 코호트, 경로 분석(Pathfinder), 세그먼트 비교 같은 행동 심층 분석을 코딩 없이 수행할 수 있습니다.<br><br>
+        셋째, 목적이 다릅니다. GA4는 웹 트래픽과 광고 성과 측정에 최적화되어 있고, Amplitude는 프로덕트와 CRM 관점에서 사용자 행동 패턴을 이해하고 성장 전략을 도출하는 데 최적화되어 있습니다.<br><br>
+        저는 GA4와 Looker Studio는 실무에서 사용했고, Amplitude는 Business Analyst Course 204시간 과정에서 학습했습니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-amplitude">Amplitude</span>
+      <div class="qa-q">Q. "Amplitude로 리텐션 분석을 어떻게 하나요? N-day와 Unbounded의 차이는?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        Amplitude의 리텐션 분석은 "기준 행동(Starting Event)"을 한 사용자가 "복귀 행동(Return Event)"을 얼마나 지속하는지를 코호트로 시각화합니다.<br><br>
+        N-day Retention은 기준일로부터 정확히 N일째에 복귀했는지를 봅니다. 예를 들어 7일 리텐션이 30%라면, 가입 후 정확히 7일째 되는 날 앱을 사용한 사람이 30%라는 의미입니다. 특정 날짜에 캠페인 효과가 있는지 측정할 때 유용합니다.<br><br>
+        Unbounded Retention(또는 Return On/After N-day)은 기준일 이후 언제든 한 번 이상 복귀했으면 리텐션으로 봅니다. 7일 이후 어느 시점에든 돌아온 사람이면 카운트되므로, 전체적인 잔존율을 측정할 때 더 낙관적인 수치를 보여줍니다.<br><br>
+        어떤 방식이 맞는지는 비즈니스 특성에 따라 다릅니다. 매일 사용해야 하는 앱(운동·명상)은 N-day가 엄격한 기준, 필요할 때만 쓰는 앱(쏘카·여행)은 Unbounded가 더 의미 있을 수 있습니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-amplitude">Amplitude</span>
+      <div class="qa-q">Q. "Taxonomy(택소노미) 설계가 왜 중요하고, 잘못 설계하면 어떻게 되나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        Amplitude에서 Taxonomy는 어떤 이벤트를 어떤 이름으로, 어떤 속성(Property)과 함께 수집할지를 정의하는 데이터 설계 체계입니다.<br><br>
+        택소노미가 중요한 이유는 "분석의 정확도는 데이터 설계의 정확도를 넘을 수 없기" 때문입니다. 예를 들어 "purchase"와 "Purchase"가 혼용되면 같은 행동이 두 이벤트로 분리돼 분석이 불가능해집니다. "상품 조회" 이벤트에 상품 ID 속성이 빠져 있으면, 어떤 상품을 많이 보는지 분석이 안 됩니다.<br><br>
+        마티니가 신세계라이브쇼핑·KFC 사례에서 "택소노미 설계"를 가장 먼저 진행한다는 것을 홈페이지에서 확인했습니다. 도입 프로세스의 02단계가 "데이터 수집을 위한 이벤트 택소노미 설계"인 이유가 이것입니다. 기반 데이터가 잘못 설계된 상태에서 캠페인을 운영하면 성과 측정 자체가 불가능해집니다.
+      </blockquote>
+      <div class="qa-tip">마티니 사이트에서 직접 읽은 내용을 언급하면 신뢰도가 크게 올라갑니다.</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-amplitude">Amplitude</span>
+      <div class="qa-q">Q. "퍼널 분석으로 무엇을 알 수 있고, 어떻게 액션으로 연결하나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        퍼널 분석은 사용자가 특정 단계(예: 앱 가입 → 상품 탐색 → 장바구니 → 결제) 순서를 완료하는 비율을 단계별로 보여줍니다.<br><br>
+        이를 통해 어느 단계에서 이탈이 가장 많이 발생하는지, 즉 "병목"을 식별할 수 있습니다. 예를 들어 상품 탐색에서 장바구니 담기의 전환율이 10%인데, 장바구니에서 결제 완료의 전환율이 80%라면, 마케팅 에너지를 "장바구니 담기 유도"에 집중해야 한다는 결론이 나옵니다.<br><br>
+        액션으로 연결하는 방법은 세 가지입니다. 이탈 단계에서 이탈한 사용자 코호트를 Braze로 보내 리타겟팅 캠페인 발송, 해당 단계의 UX/UI 개선, 이탈 직전 사용자에게 인앱 메시지(IAM) 노출입니다. Amplitude와 Braze가 연동되면 분석→실행이 하나의 흐름으로 이어집니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-amplitude">Amplitude</span>
+      <div class="qa-q">Q. "코호트 분석이란 무엇이고, 어떤 인사이트를 도출할 수 있나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        코호트 분석은 동일한 특성이나 경험을 공유하는 사용자 그룹을 시간의 흐름에 따라 비교하는 분석입니다. 예를 들어 "2025년 1월에 가입한 사용자"와 "2025년 2월에 가입한 사용자"를 각각 코호트로 묶어 리텐션 패턴을 비교할 수 있습니다.<br><br>
+        도출 가능한 인사이트 예시: 1월 코호트가 2월 코호트보다 30일 리텐션이 높다면, 1월에 진행한 온보딩 개선이 효과적이었다는 것을 알 수 있습니다. 반대로 3월에 프로모션으로 유입된 코호트의 리텐션이 급격히 낮다면, 프로모션 유입자는 유기적 유입자보다 품질이 낮다는 판단을 내릴 수 있습니다.<br><br>
+        마케팅 관점에서 코호트 분석은 어떤 획득 채널의 사용자가 가장 오래 남는지를 파악해 채널 투자 우선순위를 결정하는 데 매우 유용합니다.
+      </blockquote>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── APPSFLYER ── -->
+<div class="sec" id="appsflyer">
+  <div class="sec-title">
+    <div class="icon" style="background:linear-gradient(135deg,var(--teal),#34D399);">📱</div>
+    <div><h2>AppsFlyer 심층 Q&A</h2><div class="sub">퍼포먼스 마케팅 파트 핵심 솔루션</div></div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-appsflyer">AppsFlyer</span>
+      <div class="qa-q">Q. "MMP가 무엇이고, 왜 필요한가요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        MMP는 Mobile Measurement Partner의 약자로, 모바일 앱 마케팅에서 광고 클릭과 앱 설치·행동 사이를 연결해주는 제3자 어트리뷰션 플랫폼입니다.<br><br>
+        MMP가 필요한 이유는 두 가지입니다. 첫째, 광고 채널 편향 방지입니다. 구글 광고, 메타 광고, 카카오 광고가 각자 자신에게 전환 성과를 귀속시키면(Self-attribution), 마케터 입장에서는 어떤 채널이 진짜 기여했는지 알 수 없습니다. AppsFlyer 같은 독립적인 MMP가 중립적으로 어트리뷰션을 결정해야 정확한 채널별 ROAS를 계산할 수 있습니다.<br><br>
+        둘째, 광고 사기(Ad Fraud) 방지입니다. AppsFlyer의 Protect360은 클릭 인젝션, 가짜 설치 같은 모바일 광고 사기를 실시간으로 탐지·차단합니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-appsflyer">AppsFlyer</span>
+      <div class="qa-q">Q. "어트리뷰션 모델의 종류와 각각의 장단점을 설명해보세요."</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        주요 어트리뷰션 모델은 세 가지입니다.<br><br>
+        <strong>Last Touch Attribution</strong>: 전환 직전 마지막으로 클릭한 채널에 100% 기여를 귀속시킵니다. 가장 단순하고 많이 쓰이지만, 중간에 영향을 준 채널(예: 인지 단계의 유튜브 광고)을 무시한다는 단점이 있습니다.<br><br>
+        <strong>First Touch Attribution</strong>: 사용자가 처음 접촉한 채널에 100% 귀속시킵니다. 신규 사용자 획득 채널의 효과를 파악하는 데 유용하지만, 구매까지 설득한 채널을 무시합니다.<br><br>
+        <strong>Multi-Touch Attribution</strong>: 여러 터치포인트에 기여를 분배합니다. 현실에 가장 가깝지만, 각 터치포인트에 얼마나 배분할지 결정하기 복잡합니다.<br><br>
+        실무에서는 Last Touch를 기본으로 쓰되, 브랜드 인지 캠페인 성과는 First Touch 또는 Multi-Touch 모델을 별도로 분석하는 경우가 많습니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-appsflyer">AppsFlyer</span>
+      <div class="qa-q">Q. "iOS ATT 이후 모바일 마케팅이 어떻게 바뀌었나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        Apple의 ATT(App Tracking Transparency)는 iOS 14.5부터 도입된 정책으로, 앱이 다른 앱과 웹사이트에서 사용자를 추적하려면 명시적 동의를 받도록 의무화했습니다. 실제 동의율은 업계 평균 30~40% 수준으로, 절반 이상의 iOS 사용자 행동을 추적할 수 없게 됐습니다.<br><br>
+        이로 인한 변화는 세 가지입니다. 첫째, IDFA(광고 식별자) 기반의 개인 레벨 어트리뷰션이 어려워졌습니다. 둘째, Apple이 제공하는 SKAdNetwork(SKAN) 프레임워크로 집계 레벨 어트리뷰션만 가능해졌습니다. 셋째, 마케터들이 모델링 기반의 확률적 어트리뷰션이나 증분 측정(Incrementality)으로 전환하기 시작했습니다.<br><br>
+        AppsFlyer는 SKAN 4.0 지원과 Privacy Cloud 같은 프라이버시 친화적 솔루션으로 이 변화에 대응하고 있습니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-appsflyer">AppsFlyer</span>
+      <div class="qa-q">Q. "딥링크(Deep Link)와 디퍼드 딥링크(Deferred Deep Link)의 차이는?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        딥링크는 앱이 설치된 사용자를 앱 내 특정 화면으로 바로 이동시키는 링크입니다. 예를 들어 "이 상품 보기" 링크를 누르면 앱이 열리면서 해당 상품 상세 페이지로 바로 이동합니다.<br><br>
+        디퍼드 딥링크는 앱이 아직 설치되지 않은 사용자를 위한 딥링크입니다. 사용자가 링크를 클릭하면 앱스토어로 이동해 앱을 설치하고, 설치 완료 후 처음 앱을 열었을 때 원래 링크가 의도했던 특정 화면으로 이동하는 기술입니다.<br><br>
+        AppsFlyer의 OneLink는 iOS/Android 구분 없이 하나의 링크로 딥링크와 디퍼드 딥링크를 모두 처리합니다. CRM 캠페인에서 특정 프로모션 페이지로 사용자를 직접 유도할 때 핵심적으로 활용됩니다. Braze의 인앱 메시지나 Push와 AppsFlyer OneLink를 결합하면 클릭→전환 흐름을 매우 정밀하게 추적할 수 있습니다.
+      </blockquote>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── 마테크 & 풀퍼널 ── -->
+<div class="sec" id="martech">
+  <div class="sec-title">
+    <div class="icon" style="background:linear-gradient(135deg,#DB2777,#F472B6);">🧩</div>
+    <div><h2>마테크 & 풀퍼널 개념 질문</h2><div class="sub">마티니 철학과 직접 연결되는 개념 질문</div></div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-martech">마테크</span>
+      <div class="qa-q">Q. "MarTech이란 무엇이고, 왜 중요해졌나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        MarTech는 Marketing Technology의 약자로, 마케팅 활동을 자동화·최적화·측정하는 소프트웨어 도구들을 통칭합니다. CRM 플랫폼(Braze), 분석 도구(Amplitude), MMP(AppsFlyer), 광고 플랫폼, 데이터 파이프라인 등이 모두 마테크 스택에 포함됩니다.<br><br>
+        마테크가 중요해진 이유는 세 가지입니다. 첫째, 디지털 채널이 폭발적으로 늘어나면서 사람이 수동으로 관리할 수 있는 범위를 넘어섰습니다. 둘째, 사용자 개인화에 대한 기대치가 높아졌습니다. 셋째, 마케팅 성과를 데이터로 입증해야 하는 압박이 커졌습니다.<br><br>
+        다만 마티니가 강조하는 것처럼, "도구가 성과를 만드는 것이 아니라 운영이 성과를 만든다"는 점이 핵심입니다. 아무리 좋은 마테크 도구도 이를 이해하고 전략적으로 운영하는 마케터 없이는 성과로 이어지지 않습니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-martech">마테크</span>
+      <div class="qa-q">Q. "풀퍼널 마케팅에서 Braze·Amplitude·AppsFlyer가 각각 어떤 역할을 하나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        풀퍼널은 고객 여정의 인지(Awareness)부터 전환(Conversion), 리텐션(Retention), 추천(Referral)까지 전체를 커버하는 마케팅 접근입니다.<br><br>
+        AppsFlyer는 퍼널의 <strong>상단(Acquisition)</strong>을 담당합니다. 어떤 채널과 크리에이티브가 고품질 사용자를 데려오는지 어트리뷰션으로 측정하고, 광고 예산을 최적화합니다.<br><br>
+        Amplitude는 퍼널의 <strong>중단(Activation & Retention)</strong> 이해를 담당합니다. 유입된 사용자가 어떤 행동을 하고 어디서 이탈하는지 분석해, 제품과 마케팅 개선의 방향을 제시합니다.<br><br>
+        Braze는 퍼널의 <strong>중하단(Engagement & Retention)</strong> 실행을 담당합니다. Amplitude에서 이탈 위험 코호트를 식별하면, 그 코호트를 Braze로 보내 개인화된 리텐션 캠페인을 자동으로 실행합니다.<br><br>
+        세 솔루션이 연동될 때, 측정→분석→실행이 끊김 없이 연결됩니다. 이것이 마티니가 "Orchestrate everything"을 강조하는 이유입니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-martech">마테크</span>
+      <div class="qa-q">Q. "AARRR 프레임워크를 설명하고, 마티니 솔루션이 각 단계에 어떻게 연결되나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        AARRR은 스타트업 성장 프레임워크로, Acquisition(획득) → Activation(활성화) → Retention(리텐션) → Revenue(수익) → Referral(추천) 5단계로 구성됩니다.<br><br>
+        <strong>Acquisition</strong>: AppsFlyer가 핵심. 어떤 채널·크리에이티브로 유입된 사용자의 DAU/MAU와 LTV가 높은지 어트리뷰션으로 측정.<br><br>
+        <strong>Activation</strong>: Amplitude가 핵심. 신규 유입 사용자가 "Aha Moment"(핵심 가치를 처음 경험하는 순간)에 도달하는지 퍼널 분석으로 파악. 막히는 지점은 Braze IAM(인앱 메시지)으로 안내.<br><br>
+        <strong>Retention</strong>: Braze + Amplitude가 함께. Amplitude로 이탈 위험 코호트 식별 → Braze Canvas로 개인화 리텐션 캠페인 자동 실행.<br><br>
+        <strong>Revenue / Referral</strong>: Braze의 개인화 추천 캠페인과 Amplitude의 수익 코호트 분석이 결합.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-martech">마테크</span>
+      <div class="qa-q">Q. "CRM 마케팅에서 개인화의 한계는 무엇이라고 생각하나요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        개인화의 한계는 크게 세 가지라고 생각합니다.<br><br>
+        첫째, 데이터 품질의 한계입니다. 개인화는 데이터 기반이기 때문에 수집된 데이터가 부정확하거나 불완전하면 오히려 잘못된 메시지를 보내는 역효과가 납니다. Taxonomy 설계가 중요한 이유입니다.<br><br>
+        둘째, 개인정보 보호 규제입니다. iOS ATT, GDPR, 국내 개인정보보호법 등으로 수집 가능한 데이터가 제한되면서 개인화의 정밀도가 낮아지고 있습니다.<br><br>
+        셋째, 개인화 피로(Personalization Fatigue)입니다. 지나친 개인화는 오히려 사용자가 "내가 감시당하는 느낌"을 줄 수 있습니다. 오늘의집 사례처럼 수신동의 자체를 전략적으로 관리하는 것이 장기적으로 더 중요합니다.
+      </blockquote>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── 시나리오 ── -->
+<div class="sec" id="scenario">
+  <div class="sec-title">
+    <div class="icon" style="background:linear-gradient(135deg,#D97706,#FCD34D);">🎭</div>
+    <div><h2>클라이언트 시나리오 질문</h2><div class="sub">실제 상황을 주고 어떻게 접근할지 물어보는 심층 질문</div></div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-scenario">시나리오</span>
+      <div class="qa-q">Q. "쇼핑 앱 클라이언트가 '리텐션이 떨어지고 있다'고 합니다. 어떻게 접근하겠어요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안 (4단계 접근)</div>
+      <blockquote>
+        먼저 "리텐션이 떨어진다"는 것을 정확히 정의하겠습니다. 어떤 지표로 측정하는 리텐션인지(DAU/MAU 비율, N-day retention, Unbounded), 어느 시점부터, 어떤 코호트에서 떨어지는지를 Amplitude로 먼저 확인합니다.<br><br>
+        두 번째로 이탈이 어느 단계에서 발생하는지 퍼널 분석으로 파악합니다. 가입 직후인지, 첫 구매 후인지, 특정 기간 경과 후인지에 따라 접근이 완전히 달라집니다.<br><br>
+        세 번째로 코호트 비교를 합니다. 특정 기간 유입 코호트, 특정 채널 유입 코호트, 특정 행동을 한 코호트를 비교해 어떤 사용자가 더 오래 남는지 "Aha Moment"를 찾습니다.<br><br>
+        네 번째로 Braze를 활용한 실행입니다. 이탈 위험 코호트를 Braze로 보내 Canvas로 리텐션 시나리오를 설계합니다. Frequency Capping을 설정해 과도한 발송으로 수신동의 철회가 발생하지 않도록 관리하고, A/B 테스트로 최적 메시지를 찾습니다.
+      </blockquote>
+      <div class="qa-tip">이 답변의 핵심은 "먼저 데이터로 정확한 원인을 파악한 후 실행"이라는 순서입니다. 솔루션부터 들이밀지 않는 것이 포인트.</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-scenario">시나리오</span>
+      <div class="qa-q">Q. "Braze 도입을 검토 중인 이커머스 클라이언트에게 도입 ROI를 어떻게 설명하겠어요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        두 가지 관점으로 설명하겠습니다.<br><br>
+        첫째, 비용 절감입니다. 현재 수동으로 세그먼트를 만들고 캠페인을 발송하는 인력 시간을 Canvas 자동화로 줄일 수 있습니다. 특히 리텐션 캠페인, 이탈 방지 캠페인 같은 반복 캠페인을 자동화하면 마케터가 전략에 집중할 수 있습니다.<br><br>
+        둘째, 매출 기여입니다. 개인화 메시지는 일반 대량 발송 대비 전환율이 평균 30% 이상 높다는 것이 마티니 사이트의 Braze 페이지에도 언급됩니다. 또한 Braze의 BrazeAI 이탈 예측으로 이탈 직전 사용자를 선제 대응하면, 이탈 후 재유입 비용(광고비)을 줄일 수 있습니다.<br><br>
+        마티니 쏘카 사례(크로스셀링 전환율 36% 상승)나 딜라이트룸 사례(이탈 유저 CVR 93% 상승)를 실제 데이터로 제시하면 설득력이 높아집니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-scenario">시나리오</span>
+      <div class="qa-q">Q. "마티니 웨비나를 기획해야 한다면 어떤 주제로, 어떻게 진행하겠어요?"</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">모범답안</div>
+      <blockquote>
+        타겟을 먼저 정의하겠습니다. Braze 도입을 검토 중인 이커머스 마케터를 주 타겟으로 잡고, 주제는 "리텐션을 잡는 CRM 전략: Braze Canvas 실전 활용법"으로 구성하겠습니다.<br><br>
+        구성은 세 파트로 나누겠습니다. 1부는 "왜 CRM 성과가 안 나오는가 — 흔한 실수 5가지" (공감 유발), 2부는 "마티니가 실제로 운영한 Canvas 시나리오 사례 공개" (신뢰 구축), 3부는 Q&A 및 상담 연결 (리드 전환)입니다.<br><br>
+        홍보는 마케터 타겟에 맞게 링크드인 + 마케터 커뮤니티(디노마드, 마케터베이스 등) + Braze 파트너사 공동 홍보로 집행하겠습니다. 등록자 데이터를 MQL로 세일즈팀에 넘기는 흐름까지 사전에 세일즈팀과 조율합니다.
+      </blockquote>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── 역질문 ── -->
+<div class="sec" id="reverse">
+  <div class="sec-title">
+    <div class="icon" style="background:linear-gradient(135deg,#374151,#6B7280);">🙋</div>
+    <div><h2>역질문 베스트 리스트</h2><div class="sub">"질문 있으신가요?"에 반드시 준비해야 할 것</div></div>
+  </div>
+
+  <div class="alert alert-green">역질문은 면접의 마지막이자 가장 강렬한 인상을 남기는 기회입니다. 질문 내용이 곧 "이 지원자가 우리 회사를 얼마나 이해하는지"를 보여줍니다.</div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-reverse">역질문 A급</span>
+      <div class="qa-q">마티니에서 CRM팀과 Business Analytics 팀의 실제 협업은 어떻게 이루어지나요? 프로젝트가 겹치는 경우 어떻게 조율하시나요?</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">이 질문이 좋은 이유</div>
+      <blockquote>
+        마티니의 3개 파트(CRM/BA&S/Performance)가 "하나의 운영"을 표방한다는 것을 이해하고 있다는 것을 보여주는 질문. 면접관이 자연스럽게 조직 구조와 일하는 방식을 설명하게 되어 대화가 풍부해집니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-reverse">역질문 A급</span>
+      <div class="qa-q">마티니가 클라이언트에게 단순 솔루션 운영을 넘어 '역량 전이'를 지향한다고 하셨는데, 실제로 클라이언트 내재화가 어느 수준까지 이루어진 사례가 있나요?</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">이 질문이 좋은 이유</div>
+      <blockquote>
+        "Beyond Partnership — 역량 전이"라는 Core Value를 정확히 언급. 마티니 웹사이트를 제대로 읽었다는 것을 보여주며, 자신도 역량 전이를 지향하는 사람임을 암묵적으로 표현합니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-reverse">역질문 A급</span>
+      <div class="qa-q">B2B 마케터로서 Braze·Amplitude·AppsFlyer 세 솔루션을 모두 깊이 이해하는 것이 목표인데, 마티니 내부에서 솔루션별로 전문성을 키우는 방식이 따로 있나요?</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">이 질문이 좋은 이유</div>
+      <blockquote>
+        자신의 성장 계획을 회사의 온보딩·교육 구조와 연결하는 질문. "열심히 배우겠다"보다 구체적이고, 면접관 입장에서 "이 사람은 성장 동기가 명확하다"는 인상을 줍니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-reverse">역질문 B급 (보조용)</span>
+      <div class="qa-q">B2B 마케터가 생산하는 콘텐츠나 캠페인의 성과를 어떻게 측정하시나요? MQL 기준이나 세일즈 팀과의 협업 구조가 궁금합니다.</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">이 질문이 좋은 이유</div>
+      <blockquote>
+        B2B 마케팅 실무를 이해하는 사람만 할 수 있는 질문. MQL → SQL 전환율, 세일즈 파이프라인 기여 같은 개념을 자연스럽게 언급해 실무 역량을 어필합니다.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-header">
+      <span class="qa-cat cat-reverse">역질문 B급 (보조용)</span>
+      <div class="qa-q">GMF(Growth Marketing Festival) 같은 대형 이벤트 준비 과정에서 B2B 마케터가 구체적으로 어떤 역할을 담당하나요?</div>
+    </div>
+    <div class="qa-divider"></div>
+    <div class="qa-a">
+      <div class="qa-a-label">이 질문이 좋은 이유</div>
+      <blockquote>
+        마티니의 실제 이벤트를 언급해 자신이 사전조사를 충분히 했음을 보여줌. 또한 전시 기획·운영 경험(다리소프트)이 있는 자신이 기여할 수 있는 영역을 확인하는 방향으로 연결 가능합니다.
+      </blockquote>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;color:#ccc;font-size:11.5px;margin:20px 0 40px;">마티니아이오 심층 면접 Q&A · 웹사이트 기반 실제 데이터 · 정세진 B2B 마케터 Junior</p>
+</main>
+
+<script>
+const sections = document.querySelectorAll('.sec');
+const links = document.querySelectorAll('nav a[href^="#"]');
+const obs = new IntersectionObserver(e => {
+  e.forEach(en => {
+    if(en.isIntersecting) {
+      links.forEach(a => a.classList.remove('active'));
+      const l = document.querySelector(`nav a[href="#${en.target.id}"]`);
+      if(l) l.classList.add('active');
+    }
+  });
+}, { threshold: 0.2 });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

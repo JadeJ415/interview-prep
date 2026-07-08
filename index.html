@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>마티니아이오 면접 준비 — 정세진</title>
+<style>
+:root {
+  --bg: #0F0E1A;
+  --card: #1A1929;
+  --card2: #221F35;
+  --border: #2D2A45;
+  --text: #F0EFFF;
+  --muted: #8B87B0;
+  --p: #8B5CF6;
+  --p2: #A78BFA;
+  --green: #10B981;
+  --orange: #F59E0B;
+  --blue: #3B82F6;
+  --teal: #14B8A6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0 0 40px;
+  padding-bottom: env(safe-area-inset-bottom, 40px);
+}
+
+/* 헤더 */
+.hero {
+  background: linear-gradient(160deg, #1A1929 0%, #0F0E1A 60%);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 20px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(139,92,246,0.15);
+  border: 1px solid rgba(139,92,246,0.3);
+  color: var(--p2);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  letter-spacing: 0.3px;
+}
+.hero h1 {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+.hero h1 span { color: var(--p2); }
+.hero p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* 진행 상태 */
+.status-bar {
+  display: flex;
+  gap: 8px;
+  padding: 16px 16px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.status-bar::-webkit-scrollbar { display: none; }
+.stat-chip {
+  flex-shrink: 0;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+}
+.stat-chip .n { font-size: 18px; font-weight: 900; color: var(--p2); }
+.stat-chip .l { font-size: 10px; color: var(--muted); margin-top: 1px; font-weight: 600; }
+
+/* 섹션 */
+.section {
+  padding: 20px 16px 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+/* 메인 카드 */
+.main-card {
+  display: block;
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  transition: all 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.main-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 16px 16px 0 0;
+}
+.main-card.c1::before { background: linear-gradient(90deg, var(--p), var(--p2)); }
+.main-card.c2::before { background: linear-gradient(90deg, var(--blue), #60A5FA); }
+.main-card.c3::before { background: linear-gradient(90deg, var(--teal), #5EEAD4); }
+.main-card.c4::before { background: linear-gradient(90deg, var(--green), #34D399); }
+
+.main-card:active { opacity: 0.8; transform: scale(0.99); }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.card-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.c1 .card-icon { background: rgba(139,92,246,0.15); }
+.c2 .card-icon { background: rgba(59,130,246,0.15); }
+.c3 .card-icon { background: rgba(20,184,166,0.15); }
+.c4 .card-icon { background: rgba(16,185,129,0.15); }
+
+.card-info { flex: 1; }
+.card-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.card-arrow {
+  color: var(--muted);
+  font-size: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.2px;
+}
+.c1 .tag { background: rgba(139,92,246,0.12); color: var(--p2); }
+.c2 .tag { background: rgba(59,130,246,0.12); color: #60A5FA; }
+.c3 .tag { background: rgba(20,184,166,0.12); color: #5EEAD4; }
+.c4 .tag { background: rgba(16,185,129,0.12); color: #34D399; }
+
+/* 구분선 */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 16px 0;
+  max-width: 568px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 면접 일정 */
+.date-box {
+  background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(59,130,246,0.05));
+  border: 1.5px solid rgba(139,92,246,0.25);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.date-icon { font-size: 28px; }
+.date-info .d { font-size: 14px; font-weight: 800; color: var(--p2); }
+.date-info .s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* 체크리스트 */
+.checklist { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.check-item:last-child { border-bottom: none; }
+.check-item:active { background: var(--card2); }
+.check-box {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.check-item.done .check-box {
+  background: var(--green);
+  border-color: var(--green);
+}
+.check-item.done .check-box::after { content: '✓'; font-size: 11px; color: #fff; font-weight: 900; }
+.check-item.done .check-label { color: var(--muted); text-decoration: line-through; }
+.check-label { font-size: 13.5px; color: var(--text); }
+
+/* 푸터 */
+.footer {
+  text-align: center;
+  padding: 28px 16px 16px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.footer span { color: var(--p2); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 히어로 -->
+<div class="hero">
+  <div class="hero-badge">🎯 마티니아이오 B2B 마케터 (주니어) 면접 준비</div>
+  <h1>정세진의 <span>면접 준비 허브</span></h1>
+  <p>개념정리 · 예상 Q&A · 포트폴리오 분석 · 실전 연습</p>
+</div>
+
+<!-- 스탯 -->
+<div class="status-bar" style="max-width:600px;margin:0 auto;">
+  <div class="stat-chip"><div class="n">8</div><div class="l">준비 자료</div></div>
+  <div class="stat-chip"><div class="n">53</div><div class="l">핵심 개념</div></div>
+  <div class="stat-chip"><div class="n">50</div><div class="l">연습 문제</div></div>
+  <div class="stat-chip"><div class="n">8</div><div class="l">Q&A 섹션</div></div>
+  <div class="stat-chip"><div class="n">940</div><div class="l">TOEIC</div></div>
+</div>
+
+<!-- 학습 자료 -->
+<div class="section">
+  <div class="section-label" style="margin-top:16px">📚 학습 자료</div>
+
+  <a class="main-card c1" href="면접_연습앱.html">
+    <div class="card-top">
+      <div class="card-icon">🎙️</div>
+      <div class="card-info">
+        <div class="card-title">면접 연습 앱</div>
+        <div class="card-sub">50문항 · 카테고리별 필터 · 자가평가 · 모범답변</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card-tags">
+      <span class="tag">자기소개</span>
+      <span class="tag">포트폴리오</span>
+      <span class="tag">Braze</span>
+      <span class="tag">Amplitude</span>
+      <span class="tag">AppsFlyer</span>
+      <span class="tag">상황 시나리오</span>
+    </div>
+  </a>
+
+  <a class="main-card c2" href="면접_개념정리집.html">
+    <div class="card-top">
+      <div class="card-icon">📖</div>
+      <div class="card-info">
+        <div class="card-title">개념 정리집</div>
+        <div class="card-sub">53개 핵심 개념 · 키워드 검색 · 아코디언 카드</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card-tags">
+      <span class="tag">마케팅 기초</span>
+      <span class="tag">Braze</span>
+      <span class="tag">Amplitude</span>
+      <span class="tag">AppsFlyer</span>
+      <span class="tag">풀퍼널</span>
+      <span class="tag">데이터 지표</span>
+    </div>
+  </a>
+
+  <a class="main-card c3" href="마티니아이오_심층면접QA.html">
+    <div class="card-top">
+      <div class="card-icon">💼</div>
+      <div class="card-info">
+        <div class="card-title">마티니아이오 심층 Q&A</div>
+        <div class="card-sub">회사·직무·솔루션 기반 예상 질문 + 모범 답안</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card-tags">
+      <span class="tag">회사 이해</span>
+      <span class="tag">직무 역할</span>
+      <span class="tag">클라이언트 사례</span>
+      <span class="tag">역질문</span>
+    </div>
+  </a>
+
+  <a class="main-card c4" href="정세진_면접핵심분석.html">
+    <div class="card-top">
+      <div class="card-icon">📊</div>
+      <div class="card-info">
+        <div class="card-title">면접 핵심 분석</div>
+        <div class="card-sub">경력 타임라인 · 포트폴리오 성과 · 핵심 Q&A 스크립트</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card-tags">
+      <span class="tag">경력 요약</span>
+      <span class="tag">포트폴리오 수치</span>
+      <span class="tag">강점·약점</span>
+      <span class="tag">주의사항</span>
+    </div>
+  </a>
+</div>
+
+<!-- 솔루션 심층학습 -->
+<div class="section" style="margin-top:4px;">
+  <div class="section-label">🔬 솔루션 심층 학습북</div>
+
+  <a class="main-card" style="border-color:#3B1D8A;background:linear-gradient(135deg,#1A1929,#1E1535);" href="브레이즈_심층학습북.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:rgba(239,68,68,0.12);">🔴</div>
+      <div class="card-info">
+        <div class="card-title">Braze 심층 학습북</div>
+        <div class="card-sub">Canvas · BrazeAI · Liquid · Segment · 채널 전략</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card-tags" style="margin-top:10px;">
+      <span class="tag" style="background:rgba(239,68,68,0.12);color:#FCA5A5;">Canvas Flow</span>
+      <span class="tag" style="background:rgba(239,68,68,0.12);color:#FCA5A5;">BrazeAI</span>
+      <span class="tag" style="background:rgba(239,68,68,0.12);color:#FCA5A5;">Liquid</span>
+      <span class="tag" style="background:rgba(239,68,68,0.12);color:#FCA5A5;">Connected Content</span>
+    </div>
+  </a>
+
+  <a class="main-card" style="border-color:#1D3A6B;background:linear-gradient(135deg,#1A1929,#151E2E);" href="앰플리튜드_심층학습북.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:rgba(59,130,246,0.12);">🔵</div>
+      <div class="card-info">
+        <div class="card-title">Amplitude 심층 학습북</div>
+        <div class="card-sub">Taxonomy · 퍼널 · 리텐션 · 코호트 · AI Agents</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card-tags" style="margin-top:10px;">
+      <span class="tag" style="background:rgba(59,130,246,0.12);color:#93C5FD;">Taxonomy</span>
+      <span class="tag" style="background:rgba(59,130,246,0.12);color:#93C5FD;">Funnel Analysis</span>
+      <span class="tag" style="background:rgba(59,130,246,0.12);color:#93C5FD;">Retention</span>
+      <span class="tag" style="background:rgba(59,130,246,0.12);color:#93C5FD;">Cohort</span>
+    </div>
+  </a>
+
+  <a class="main-card" style="border-color:#0F3D2E;background:linear-gradient(135deg,#1A1929,#121E18);" href="앱스플라이어_심층학습북.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:rgba(16,185,129,0.12);">🟢</div>
+      <div class="card-info">
+        <div class="card-title">AppsFlyer 심층 학습북</div>
+        <div class="card-sub">MMP · 어트리뷰션 · iOS ATT · SKAN · Protect360</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card-tags" style="margin-top:10px;">
+      <span class="tag" style="background:rgba(16,185,129,0.12);color:#6EE7B7;">Attribution</span>
+      <span class="tag" style="background:rgba(16,185,129,0.12);color:#6EE7B7;">iOS ATT</span>
+      <span class="tag" style="background:rgba(16,185,129,0.12);color:#6EE7B7;">Deep Link</span>
+      <span class="tag" style="background:rgba(16,185,129,0.12);color:#6EE7B7;">Protect360</span>
+    </div>
+  </a>
+
+  <a class="main-card" style="border-color:#2D2A45;" href="마티니아이오_마테크_학습자료.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:rgba(245,158,11,0.12);">🟡</div>
+      <div class="card-info">
+        <div class="card-title">마테크 & 마티니아이오 학습자료</div>
+        <div class="card-sub">풀퍼널 전략 · MarTech 개요 · 회사 심층 분석</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card-tags" style="margin-top:10px;">
+      <span class="tag" style="background:rgba(245,158,11,0.12);color:#FCD34D;">MarTech</span>
+      <span class="tag" style="background:rgba(245,158,11,0.12);color:#FCD34D;">풀퍼널</span>
+      <span class="tag" style="background:rgba(245,158,11,0.12);color:#FCD34D;">AARRR</span>
+      <span class="tag" style="background:rgba(245,158,11,0.12);color:#FCD34D;">마티니 철학</span>
+    </div>
+  </a>
+</div>
+
+<!-- 면접 전날 체크리스트 -->
+<div class="section" style="margin-top:8px;">
+  <div class="section-label">✅ 면접 전날 체크리스트</div>
+  <div class="checklist" id="checklist">
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <span class="check-label">면접 연습 앱 50문항 1회 완주</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <span class="check-label">마티니 홈페이지·블로그 최신 글 확인</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <span class="check-label">1분 자기소개 소리 내어 3회 연습</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <span class="check-label">포트폴리오 핵심 수치 암기 확인</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <span class="check-label">역질문 2~3개 최종 정리</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <span class="check-label">면접 장소·시간·복장 확인</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <span class="check-label">충분한 수면 (최소 7시간)</span>
+    </div>
+  </div>
+</div>
+
+<!-- 핵심 수치 빠른 참조 -->
+<div class="section" style="margin-top:8px;">
+  <div class="section-label">⚡ 핵심 수치 — 빠른 참조</div>
+  <div style="background:var(--card);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+      <div style="padding:13px 16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
+        <div style="font-size:19px;font-weight:900;color:#A78BFA;">400%</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">Adobe 카카오채널 친구 ↑</div>
+      </div>
+      <div style="padding:13px 16px;border-bottom:1px solid var(--border);">
+        <div style="font-size:19px;font-weight:900;color:#60A5FA;">4,000명+</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">Adobe 팝업스토어 방문</div>
+      </div>
+      <div style="padding:13px 16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
+        <div style="font-size:19px;font-weight:900;color:#34D399;">371개</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">다리소프트 언론 게재</div>
+      </div>
+      <div style="padding:13px 16px;border-bottom:1px solid var(--border);">
+        <div style="font-size:19px;font-weight:900;color:#5EEAD4;">20%↑</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">다리소프트 웹 유입</div>
+      </div>
+      <div style="padding:13px 16px;border-right:1px solid var(--border);">
+        <div style="font-size:19px;font-weight:900;color:#F59E0B;">200명+</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">전시 평균 방문자</div>
+      </div>
+      <div style="padding:13px 16px;">
+        <div style="font-size:19px;font-weight:900;color:#EF4444;">50%↑</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">다리소프트 전환 활동</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 마티니 클라이언트 성과 -->
+<div class="section" style="margin-top:4px;">
+  <div class="section-label">🏆 마티니 클라이언트 성과 — 암기</div>
+  <div style="background:var(--card);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px;">
+    <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;font-weight:700;color:var(--text);">쏘카 크로스셀링</span>
+      <span style="font-size:14px;font-weight:900;color:#A78BFA;">전환율 36%↑</span>
+    </div>
+    <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;font-weight:700;color:var(--text);">딜라이트룸 이탈 유저</span>
+      <span style="font-size:14px;font-weight:900;color:#60A5FA;">CVR 93%↑</span>
+    </div>
+    <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;font-weight:700;color:var(--text);">오늘의집 수신동의율</span>
+      <span style="font-size:14px;font-weight:900;color:#34D399;">3.9%p↑</span>
+    </div>
+    <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;font-weight:700;color:var(--text);">에어프레미아 특가 매출</span>
+      <span style="font-size:14px;font-weight:900;color:#5EEAD4;">2배↑</span>
+    </div>
+    <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;font-weight:700;color:var(--text);">무신사 13개국 대시보드</span>
+      <span style="font-size:14px;font-weight:900;color:#F59E0B;">Amplitude</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>마티니아이오</span> B2B 마케터 (주니어) 면접<br>
+  정세진 · 준비 자료 모음
+</div>
+
+<script>
+function toggle(el) {
+  el.classList.toggle('done');
+  // 로컬스토리지 저장
+  const items = document.querySelectorAll('.check-item');
+  const state = Array.from(items).map(i => i.classList.contains('done'));
+  try { localStorage.setItem('checklist', JSON.stringify(state)); } catch(e){}
+}
+
+// 체크리스트 복원
+try {
+  const saved = JSON.parse(localStorage.getItem('checklist') || '[]');
+  const items = document.querySelectorAll('.check-item');
+  saved.forEach((done, i) => { if (done && items[i]) items[i].classList.add('done'); });
+} catch(e){}
+</script>
+</body>
+</html>

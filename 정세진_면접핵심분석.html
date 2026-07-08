@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정세진 면접 핵심분석 — 마티니아이오</title>
+<style>
+:root {
+  --primary: #7C3AED;
+  --dark: #1E1B4B;
+  --blue: #2563EB;
+  --green: #059669;
+  --orange: #EA580C;
+  --red: #DC2626;
+  --card: #FAFAFA;
+  --text: #374151;
+  --muted: #6B7280;
+  --sidebar: 270px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Arial,sans-serif; background: #f0f2f8; color: var(--text); display: flex; }
+
+nav { width: var(--sidebar); background: var(--dark); position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 100; }
+.nav-logo { padding: 24px 20px; background: var(--primary); }
+.nav-logo h1 { color: #fff; font-size: 17px; font-weight: 800; }
+.nav-logo p { color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 4px; }
+nav ul { list-style: none; padding: 16px 0; }
+nav ul li a { display: flex; align-items: center; gap: 8px; padding: 9px 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12.5px; transition: all 0.2s; border-left: 3px solid transparent; line-height: 1.4; }
+nav ul li a:hover, nav ul li a.active { color: #fff; background: rgba(255,255,255,0.05); border-left-color: var(--primary); }
+nav ul li.nav-section { padding: 14px 20px 4px; font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1px; }
+
+main { margin-left: var(--sidebar); flex: 1; padding: 40px 48px; max-width: 1040px; }
+
+.hero { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); border-radius: 16px; padding: 44px; color: #fff; margin-bottom: 32px; position: relative; overflow: hidden; }
+.hero::before { content: '정세진'; position: absolute; right: -10px; top: -10px; font-size: 100px; font-weight: 900; opacity: 0.05; }
+.hero h1 { font-size: 30px; font-weight: 900; margin-bottom: 4px; }
+.hero h2 { font-size: 15px; font-weight: 400; opacity: 0.8; margin-bottom: 16px; }
+.hero .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero .tag { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 3px 11px; font-size: 12px; }
+.hero .warning { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 13px 16px; margin-top: 18px; font-size: 13px; line-height: 1.7; border-left: 4px solid #FCD34D; }
+
+.section { background: #fff; border-radius: 14px; padding: 32px 38px; margin-bottom: 22px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+.section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 2px solid #EDE9FE; }
+.section-title .icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--blue)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.section-title h2 { font-size: 19px; font-weight: 800; color: var(--dark); }
+.section-title .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+h3 { font-size: 13.5px; font-weight: 700; color: var(--primary); margin: 20px 0 10px; padding-left: 12px; border-left: 3px solid var(--primary); }
+p { font-size: 14px; line-height: 1.8; color: var(--muted); margin-bottom: 10px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 12px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 12px 0; }
+.card { background: var(--card); border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px; }
+.card .card-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.card .card-title { font-size: 13.5px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+.card .card-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+ul.list { list-style: none; margin: 8px 0; }
+ul.list li { font-size: 13.5px; color: var(--muted); padding: 7px 0 7px 20px; position: relative; border-bottom: 1px solid #f5f5f5; line-height: 1.7; }
+ul.list li:last-child { border-bottom: none; }
+ul.list li::before { content:'▸'; color: var(--primary); position: absolute; left: 0; top: 8px; }
+ul.list li strong { color: var(--dark); }
+
+/* 성과 수치 강조 */
+.stat-num { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--blue)); color: #fff; border-radius: 6px; padding: 1px 8px; font-weight: 800; font-size: 13px; margin: 0 2px; }
+.stat-num-green { display: inline-block; background: linear-gradient(135deg, var(--green), #34d399); color: #fff; border-radius: 6px; padding: 1px 8px; font-weight: 800; font-size: 13px; margin: 0 2px; }
+
+/* 포트폴리오 카드 */
+.port-card { border-radius: 12px; overflow: hidden; margin-bottom: 16px; border: 1.5px solid #E5E7EB; }
+.port-header { padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+.port-header .port-company { font-size: 11px; font-weight: 700; border-radius: 20px; padding: 2px 10px; }
+.port-header h4 { font-size: 15px; font-weight: 800; color: var(--dark); }
+.port-header .port-role { font-size: 11px; font-weight: 600; border-radius: 4px; padding: 2px 8px; }
+.port-body { padding: 16px 20px; background: #fff; }
+.port-body .port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.port-col h5 { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.port-col ul { list-style: none; }
+.port-col ul li { font-size: 13px; color: var(--text); padding: 4px 0 4px 14px; position: relative; line-height: 1.6; }
+.port-col ul li::before { content: '•'; color: var(--primary); position: absolute; left: 0; }
+.port-result { margin-top: 12px; background: linear-gradient(135deg, #EDE9FE, #E0F2FE); border-radius: 8px; padding: 12px 16px; }
+.port-result .result-title { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.port-result .result-nums { display: flex; gap: 10px; flex-wrap: wrap; }
+.port-result .rn { background: #fff; border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--dark); border: 1px solid #C4B5FD; }
+.port-note { margin-top: 8px; font-size: 12px; color: var(--muted); font-style: italic; }
+
+/* Q&A */
+.qa-block { border-radius: 12px; overflow: hidden; margin-bottom: 14px; border: 1px solid #E5E7EB; }
+.qa-q { background: var(--dark); color: #fff; padding: 13px 20px; font-size: 13.5px; font-weight: 700; }
+.qa-a { padding: 14px 20px; font-size: 13.5px; color: var(--text); line-height: 1.8; background: #fff; }
+.qa-a .label { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 2px 8px; margin-bottom: 8px; }
+.qa-a .good { background: #D1FAE5; color: var(--green); }
+.qa-a .use { background: #EDE9FE; color: var(--primary); }
+.qa-a .warn { background: #FEF3C7; color: #92400E; }
+.qa-a blockquote { border-left: 3px solid var(--primary); padding-left: 14px; color: var(--text); margin: 8px 0; font-size: 13.5px; line-height: 1.8; }
+.qa-tip { background: #F5F3FF; border-radius: 6px; padding: 8px 12px; margin-top: 8px; font-size: 12.5px; color: #6D28D9; }
+
+/* 강약점 */
+.strength { border: 2px solid var(--green); border-radius: 10px; padding: 14px 18px; margin: 10px 0; }
+.strength h4 { color: var(--green); font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.weakness { border: 2px solid var(--orange); border-radius: 10px; padding: 14px 18px; margin: 10px 0; }
+.weakness h4 { color: var(--orange); font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.weakness .counter { background: #FFF7ED; border-radius: 6px; padding: 8px 12px; margin-top: 8px; font-size: 13px; color: #92400E; }
+.weakness .counter::before { content: '💬 대응: '; font-weight: 700; }
+
+/* 타임라인 */
+.timeline { margin: 12px 0; }
+.tl-item { display: flex; gap: 14px; margin-bottom: 4px; }
+.tl-left { display: flex; flex-direction: column; align-items: center; }
+.tl-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 4px; }
+.tl-dot-blue { background: var(--blue); }
+.tl-dot-gray { background: #9CA3AF; }
+.tl-line { width: 2px; flex: 1; background: #E5E7EB; min-height: 18px; margin: 3px 0; }
+.tl-content { padding-bottom: 18px; }
+.tl-period { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.tl-title { font-size: 14px; font-weight: 700; color: var(--dark); }
+.tl-sub { font-size: 12px; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+.tl-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-top: 4px; }
+
+/* 알림 */
+.alert { border-radius: 10px; padding: 14px 18px; margin: 12px 0; font-size: 13.5px; line-height: 1.7; }
+.alert-red { background: #FEF2F2; border-left: 4px solid var(--red); color: #7F1D1D; }
+.alert-red::before { content: '🚨 '; }
+.alert-green { background: #ECFDF5; border-left: 4px solid var(--green); color: #064E3B; }
+.alert-green::before { content: '✅ '; }
+.alert-yellow { background: #FFFBEB; border-left: 4px solid #D97706; color: #78350F; }
+.alert-yellow::before { content: '⚡ '; }
+.alert-blue { background: #EFF6FF; border-left: 4px solid var(--blue); color: #1E3A8A; }
+.alert-blue::before { content: '📌 '; }
+
+/* 툴 배지 */
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.tool { background: #EDE9FE; color: var(--primary); border-radius: 6px; padding: 4px 11px; font-size: 12px; font-weight: 600; }
+.tool-green { background: #D1FAE5; color: var(--green); }
+.tool-blue { background: #DBEAFE; color: var(--blue); }
+.tool-gray { background: #F3F4F6; color: #374151; }
+
+/* 체크리스트 */
+.checklist { list-style: none; margin: 10px 0; }
+.checklist li { font-size: 13.5px; color: var(--text); padding: 8px 12px; border-radius: 8px; margin-bottom: 6px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; }
+.checklist li.ok { background: #ECFDF5; }
+.checklist li.warn { background: #FFFBEB; }
+.checklist li.must { background: #F5F3FF; }
+.checklist li .ck { font-size: 16px; flex-shrink: 0; }
+.checklist li strong { color: var(--dark); }
+
+/* 답변 스크립트 */
+.script { background: #F8FAFF; border: 1.5px solid #C7D2FE; border-radius: 10px; padding: 16px 20px; margin: 10px 0; font-size: 13.5px; line-height: 1.8; color: var(--text); }
+.script-label { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+/* kv */
+.kv-row { display: flex; gap: 8px; margin-bottom: 6px; font-size: 13.5px; border-bottom: 1px solid #f5f5f5; padding-bottom: 6px; }
+.kv-row:last-child { border-bottom: none; }
+.kv-row .kk { font-weight: 700; color: var(--dark); min-width: 90px; flex-shrink: 0; }
+.kv-row .vv { color: var(--muted); line-height: 1.6; }
+
+@media(max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;} .port-body .port-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <h1>정세진 면접 핵심분석</h1>
+    <p>마티니아이오 B2B 마케터</p>
+  </div>
+  <ul>
+    <li class="nav-section">기본 정보</li>
+    <li><a href="#profile">👤 기본 프로필 & 자기소개</a></li>
+    <li><a href="#career">💼 경력 타임라인</a></li>
+    <li><a href="#tools">🛠️ 보유 스킬 & 툴</a></li>
+    <li class="nav-section">포트폴리오 성과</li>
+    <li><a href="#portfolio-neo">🏢 네오다임 프로젝트</a></li>
+    <li><a href="#portfolio-dari">🚀 다리소프트 프로젝트</a></li>
+    <li class="nav-section">면접 준비</li>
+    <li><a href="#strength">💪 강점 & 약점 대응</a></li>
+    <li><a href="#key-qa">🎙️ 핵심 예상 Q&A</a></li>
+    <li><a href="#differentiation">🎯 차별화 포인트</a></li>
+    <li><a href="#interview-tips">⚠️ 면접 주의사항</a></li>
+    <li><a href="#checklist">✅ 당일 체크리스트</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>정세진 (Sejin Jeong)</h1>
+  <h2>마티니아이오 B2B 마케터 (Junior) 면접 핵심분석 — 이력서·포트폴리오 기반</h2>
+  <div class="tags">
+    <span class="tag">경력 5년 5개월</span>
+    <span class="tag">B2B 마케팅 특화</span>
+    <span class="tag">Adobe · AWS · Databricks</span>
+    <span class="tag">다리소프트 (AI 스타트업)</span>
+    <span class="tag">검색광고마케터 1급</span>
+    <span class="tag">TOEIC 940</span>
+    <span class="tag">Amplitude 교육 수료 (204h)</span>
+  </div>
+  <div class="warning">
+    ⚡ 이 문서는 이력서·포트폴리오에 실제로 적힌 수치와 내용만 담았습니다. 면접에서는 이 문서의 범위를 벗어난 과장 없이, 이 내용을 정확하게 말하는 것이 목표입니다.
+  </div>
+</div>
+
+
+<!-- ── 기본 프로필 ── -->
+<div class="section" id="profile">
+  <div class="section-title">
+    <div class="icon">👤</div>
+    <div><h2>기본 프로필 & 자기소개</h2><div class="sub">외워야 할 기본 정보 + 권장 1분 스크립트</div></div>
+  </div>
+
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-label" style="color:var(--primary);">이름 / 연락처</div>
+      <div class="card-body">정세진<br>jjjade0415@gmail.com<br>010-4042-6415</div>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--blue);">학력</div>
+      <div class="card-body">서울시립대학교<br>영어영문학과<br>2015.03 ~ 2020.08 졸업</div>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--green);">자격증 / 어학</div>
+      <div class="card-body">검색광고마케터 1급 (2024.07)<br>TOEIC 940 (2025.08.31)<br>영어: 비즈니스 레벨</div>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--orange);">총 경력</div>
+      <div class="card-body">5년 5개월<br>브라이먼(인턴 6개월)<br>네오다임 2년 7개월<br>다리소프트 2년 4개월+</div>
+    </div>
+  </div>
+
+  <h3>1분 자기소개 스크립트 (권장)</h3>
+  <div class="script">
+    <div class="script-label">권장 답변</div>
+    저는 B2B 마케팅 분야에서 5년 5개월의 경력을 쌓아온 정세진입니다.<br><br>
+    첫 직장인 네오다임에서는 Adobe Korea, AWS, Databricks 같은 글로벌 IT 기업의 디지털 캠페인을 기획하고 운영했습니다. 이메일, 배너 광고, 카카오톡 채널, 랜딩페이지, 인플루언서 마케팅까지 다양한 채널을 직접 담당했습니다.<br><br>
+    현재는 AI 스타트업 다리소프트에서 인하우스 마케터로 언론홍보, SNS 운영, 전시 기획, 웹사이트 관리까지 마케팅 전반을 혼자 담당하고 있습니다.<br><br>
+    마티니아이오에 지원한 이유는 두 가지입니다. 첫째, Braze·Amplitude·AppsFlyer를 마케팅하는 환경이 제가 경험한 Adobe·AWS·Databricks 마케팅과 직접 연결된다고 판단했습니다. 둘째, 마테크의 가치는 도구가 아닌 사람의 이해도에서 결정된다는 마티니의 철학에 공감하며, 그 역할을 해낼 수 있는 마케터가 되고 싶습니다.
+  </div>
+</div>
+
+
+<!-- ── 경력 타임라인 ── -->
+<div class="section" id="career">
+  <div class="section-title">
+    <div class="icon">💼</div>
+    <div><h2>경력 타임라인</h2><div class="sub">정확한 회사명·기간·직책·역할 — 면접에서 틀리면 안 되는 정보</div></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-period">2024.04 ~ 재직중 (2년 4개월+)</div>
+        <div class="tl-title">다리소프트 — 기획마케팅 대리 (정규직)</div>
+        <div class="tl-sub">AI 기반 도로 노면 데이터 수집·분석 솔루션 IT 스타트업 / 2020년 설립 / 시리즈 B 투자 진행 중</div>
+        <div class="tl-desc">
+          마케팅 전략·기획·홍보 전담. 인하우스 단독 마케터로 운영.<br>
+          • 네이버 블로그, 인스타그램, 유튜브 등 디지털 채널 운영<br>
+          • 보도자료 작성·배포, C레벨 인터뷰·기획기사 대필<br>
+          • 회사소개서, 제품소개서, IR Deck, 브로슈어 등 홍보자료 기획·제작<br>
+          • 국내외 전시회 부스 기획·설치·운영<br>
+          • 웹사이트 기획(피그마 스토리보드) 및 GA·GSC 기반 성과 분석<br>
+          • Google Analytics, Google Search Console, Looker Studio 활용<br>
+          • AI 검색 환경을 고려한 콘텐츠 구조화·배포 (AEO, GEO)
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot tl-dot-blue"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-period">2021.09 ~ 2024.03 (2년 7개월)</div>
+        <div class="tl-title">네오다임 — 디지털마케팅 AE, 사원 Planner (정규직)</div>
+        <div class="tl-sub">글로벌 IT 기업 주요 고객사 종합 마케팅 대행사 / 주요 고객사: Adobe, AWS, Databricks</div>
+        <div class="tl-desc">
+          글로벌 IT 고객사 디지털 캠페인 기획·운영.<br>
+          • Adobe Korea, AWS, Databricks 디지털 캠페인 기획·운영<br>
+          • 이메일(EDM), 배너 광고(DA), 카카오톡 채널, 랜딩페이지 운영<br>
+          • 튜토리얼 영상, 인터뷰, 백서, 광고 소재 등 콘텐츠 기획<br>
+          • 인플루언서 섭외·조율·콘텐츠 커뮤니케이션<br>
+          • 캠페인 성과 분석 및 정기 보고서 작성<br>
+          • 랜딩페이지 스토리보드·카피라이팅·SEO 요소 반영
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot tl-dot-gray"></div></div>
+      <div class="tl-content">
+        <div class="tl-period">2020.10 ~ 2021.03 (6개월)</div>
+        <div class="tl-title">브라이먼커뮤니케이션스 — PR/마케팅 인턴</div>
+        <div class="tl-sub">외국계 IT 기업 대상 PR 전문 홍보 대행사 / 주요 고객사: NVIDIA, Cloudera, Infobip</div>
+        <div class="tl-desc">
+          해외 본사 보도자료·블로그·인터뷰 번역·윤문, 보도자료 작성 지원, 기자 커뮤니케이션, SNS 운영 보조 (Wordpress/Sprinklr).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>추가 교육 이력 (외워야 할 것)</h3>
+  <div class="grid-2">
+    <div class="card" style="border-color:var(--primary);border-width:2px;">
+      <div class="card-label" style="color:var(--primary);">INNER CIRCLE — Business Analyst Course 7기</div>
+      <div class="card-title">2026.01 수료 · 총 204시간</div>
+      <div class="card-body">AI를 활용한 마케팅/비즈니스 지표 분석 방법 학습.<br>수강 툴: <strong>Antigravity, Google Analytics, Looker Studio, Power BI, Amplitude</strong><br><br>→ 면접 포인트: "Amplitude를 교육 과정으로 학습했습니다. 204시간의 실습 기반 커리큘럼이었습니다."</div>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--green);">검색광고마케터 1급</div>
+      <div class="card-title">2024.07 취득</div>
+      <div class="card-body">한국인터넷진흥원(KISA) 공인 자격증. 검색 광고 기획·운영·분석 전 과정 이해 검증.<br><br>→ 면접 포인트: 디지털 광고 분야 공식 자격증 보유. 퍼포먼스 마케팅 기초 역량 공식 검증.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── 스킬 & 툴 ── -->
+<div class="section" id="tools">
+  <div class="section-title">
+    <div class="icon">🛠️</div>
+    <div><h2>보유 스킬 & 툴</h2><div class="sub">이력서·교육 기반 — 사용 경험 있는 것만</div></div>
+  </div>
+
+  <h3>데이터·분석 툴</h3>
+  <div class="tools">
+    <span class="tool">Google Analytics (GA4)</span>
+    <span class="tool">Google Search Console</span>
+    <span class="tool">Looker Studio</span>
+    <span class="tool tool-green">Amplitude (교육 수료)</span>
+    <span class="tool">Power BI</span>
+    <span class="tool">Antigravity</span>
+  </div>
+
+  <h3>마케팅 실무 툴</h3>
+  <div class="tools">
+    <span class="tool tool-blue">카카오톡 채널 관리자</span>
+    <span class="tool tool-blue">Sprinklr (SNS 관리)</span>
+    <span class="tool tool-blue">Wordpress</span>
+    <span class="tool">이메일(EDM) 운영</span>
+    <span class="tool">배너 광고(DA) 운영</span>
+    <span class="tool">인플루언서 섭외·조율</span>
+  </div>
+
+  <h3>기획·제작 툴</h3>
+  <div class="tools">
+    <span class="tool tool-gray">Figma (웹사이트 스토리보드)</span>
+    <span class="tool tool-gray">YouTube Studio</span>
+    <span class="tool tool-gray">네이버 블로그 / 인스타그램</span>
+  </div>
+
+  <h3>언어</h3>
+  <div class="tools">
+    <span class="tool" style="background:#FEF3C7;color:#92400E;">영어 — 비즈니스 레벨 (TOEIC 940, 2025.08.31)</span>
+    <span class="tool tool-gray">한국어 — 모국어</span>
+  </div>
+
+  <div class="alert alert-blue">면접관이 "Braze/Amplitude/AppsFlyer 직접 써봤나요?" 물을 때: "직접 운영 경험은 없지만, Amplitude는 Business Analyst Course(204시간)에서 실습으로 학습했고, Braze·AppsFlyer는 마티니 블로그와 공식 문서로 핵심 개념을 충분히 숙지했습니다."</div>
+</div>
+
+
+<!-- ── 네오다임 포트폴리오 ── -->
+<div class="section" id="portfolio-neo">
+  <div class="section-title">
+    <div class="icon">🏢</div>
+    <div><h2>네오다임 포트폴리오 & 성과</h2><div class="sub">2021.09 ~ 2024.03 / 면접관이 가장 깊게 파고들 영역</div></div>
+  </div>
+
+  <!-- Adobe 디지털 캠페인 -->
+  <div class="port-card">
+    <div class="port-header" style="background:#FFF0EA;">
+      <span class="port-company" style="background:#FF6B35;color:#fff;">Adobe Korea</span>
+      <h4>디지털 캠페인 6회 기획·운영</h4>
+      <span class="port-role" style="background:#FFD6C4;color:#C2440E;">메인 담당 2회 / 서브 담당 4회</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 캠페인 목록</h5>
+          <ul>
+            <li>애쓰지말고 애크로뱃 캠페인 — 3개월 (서브)</li>
+            <li>Adobe AZit 캠페인 — 6개월 (메인)</li>
+            <li>Adobe Behance 캠페인 2024 — 4개월 (서브)</li>
+            <li>Adobe Behance 캠페인 2025 — 4개월 (서브)</li>
+            <li>포토샵으로 #가능 캠페인 2024 — 연간 (메인)</li>
+            <li>포토샵으로 #가능 캠페인 2025 — 연간 (서브)</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>담당 업무 (메인 담당 시)</h5>
+          <ul>
+            <li>캠페인 기획 ~ 실행 전체 주도</li>
+            <li>타깃/메시지/미디어 믹스 기획</li>
+            <li>이메일, 배너, 카카오톡 채널 운영</li>
+            <li>인플루언서 섭외 및 콘텐츠 조율</li>
+            <li>랜딩페이지 기획 및 성과 분석</li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">성과</div>
+        <div class="result-nums">
+          <span class="rn">앱 구매 기여</span>
+          <span class="rn">유저 리텐션 증대</span>
+          <span class="rn">광고 성과 달성</span>
+          <span class="rn">브랜드 검색량 증가</span>
+        </div>
+      </div>
+      <div class="port-note">* 구체적 수치는 광고주 정책상 공개 불가. 면접에서 "비공개 정책이 있어 수치 공개는 어렵지만, 각 캠페인에서 KPI(앱 구매수, 리텐션율, ROAS 등)를 달성했습니다"라고 답하면 됩니다.</div>
+    </div>
+  </div>
+
+  <!-- Adobe CRM 카카오톡 -->
+  <div class="port-card">
+    <div class="port-header" style="background:#FFF9E6;">
+      <span class="port-company" style="background:#FEE500;color:#000;">Adobe Korea</span>
+      <h4>CRM 카카오톡 공식 채널 연간 운영</h4>
+      <span class="port-role" style="background:#FEF08A;color:#713F12;">메인 담당 — 2022년 연간</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 업무</h5>
+          <ul>
+            <li>채널 운영 기획 ~ 실행 전체 주도</li>
+            <li>채널 소재 및 콘텐츠 기획</li>
+            <li>친구 추가 이벤트 기획 및 운영</li>
+            <li>채널 운영 성과 분석 및 보고</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>외워야 할 성과 수치</h5>
+          <ul>
+            <li>카카오톡 채널 <strong>친구 수 400% 증가</strong></li>
+            <li>오픈율 및 클릭률 <strong>10% 이상 향상</strong></li>
+            <li>채널 유입 고객의 리텐션·구매 향상</li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">핵심 성과 수치 (암기 필수)</div>
+        <div class="result-nums">
+          <span class="rn">친구 수 400% 증가</span>
+          <span class="rn">오픈율·클릭률 10%+ 향상</span>
+          <span class="rn">리텐션·구매 향상</span>
+        </div>
+      </div>
+      <div class="port-note">→ 면접 포인트: "Adobe 카카오톡 채널을 연간 메인으로 담당하면서 CRM 개념 — 세그먼테이션, 개인화 메시지, 성과 분석 — 을 실무에서 직접 경험했습니다. 마티니에서 Braze를 활용한 CRM 운영과 직결됩니다."</div>
+    </div>
+  </div>
+
+  <!-- Adobe 파트너십 -->
+  <div class="port-card">
+    <div class="port-header" style="background:#F0F4FF;">
+      <span class="port-company" style="background:#4267B2;color:#fff;">Adobe Korea</span>
+      <h4>브랜드 & 디자이너 파트너십</h4>
+      <span class="port-role" style="background:#DBEAFE;color:#1E40AF;">섭외·조율 메인 담당</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 업무</h5>
+          <ul>
+            <li>파트너십 후보 서치 및 제안</li>
+            <li>콜라보레이션 커뮤니케이션 전반 담당</li>
+            <li>콘텐츠 제작 조율</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>성과</h5>
+          <ul>
+            <li><strong>디자이너 4명</strong> 섭외 및 콜라보레이션</li>
+            <li><strong>사진작가 1명</strong> 섭외</li>
+            <li><strong>브랜드 1개</strong> 파트너십 진행</li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">성과</div>
+        <div class="result-nums">
+          <span class="rn">디자이너 4명 섭외</span>
+          <span class="rn">사진작가 1명</span>
+          <span class="rn">브랜드 1개 콜라보</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Adobe 팝업스토어 -->
+  <div class="port-card">
+    <div class="port-header" style="background:#FFF0F6;">
+      <span class="port-company" style="background:#E91E8C;color:#fff;">Adobe Korea</span>
+      <h4>Photoshop AI 기능 홍보 팝업스토어 기획·홍보</h4>
+      <span class="port-role" style="background:#FCE7F3;color:#9D174D;">기획·홍보 담당</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 업무</h5>
+          <ul>
+            <li>'세계여행 컨셉' 아이디어 구상 전반</li>
+            <li>현장 경험 콘텐츠 기획 일부 참여</li>
+            <li>홍보소재 기획 전반</li>
+            <li>홍보매체 선정 전반</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>성과 (암기 필수)</h5>
+          <ul>
+            <li><strong>방문자 4,000명 이상</strong></li>
+            <li>팝업 기간 앱 사용률·구매율 증가</li>
+            <li>Adobe 브랜드 검색량 증가</li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">핵심 성과 수치 (암기 필수)</div>
+        <div class="result-nums">
+          <span class="rn">방문자 4,000명+</span>
+          <span class="rn">앱 사용률·구매율 증가</span>
+          <span class="rn">브랜드 검색량 증가</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AWS -->
+  <div class="port-card">
+    <div class="port-header" style="background:#FFF8EE;">
+      <span class="port-company" style="background:#FF9900;color:#000;">AWS Korea</span>
+      <h4>리드 제너레이션 캠페인 4회</h4>
+      <span class="port-role" style="background:#FEF3C7;color:#92400E;">광고 소재·인플루언서 메인 담당</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 업무</h5>
+          <ul>
+            <li>광고 소재 기획 (EDM, DA)</li>
+            <li>인플루언서 섭외 및 콘텐츠 조율</li>
+            <li>랩사 커뮤니케이션 및 광고 성과 분석</li>
+            <li>캠페인 성과 정기 보고</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>성과 (암기 필수)</h5>
+          <ul>
+            <li><strong>전년 동일 행사 대비 CPL 감소</strong></li>
+            <li>동일 매체 효율 상승</li>
+            <li>총 4회 캠페인 참여</li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">핵심 성과 수치 (암기 필수)</div>
+        <div class="result-nums">
+          <span class="rn">CPL 감소 (YoY)</span>
+          <span class="rn">동일 매체 효율 상승</span>
+          <span class="rn">총 4회 캠페인</span>
+        </div>
+      </div>
+      <div class="port-note">CPL = Cost Per Lead. "전년 동일 행사 대비 리드 1건당 비용을 절감했습니다"라고 말하면 됩니다. 구체적 % 수치는 공개 불가.</div>
+    </div>
+  </div>
+
+  <!-- Databricks -->
+  <div class="port-card">
+    <div class="port-header" style="background:#F0F6FF;">
+      <span class="port-company" style="background:#FF3621;color:#fff;">Databricks Korea</span>
+      <h4>리드 제너레이션 캠페인 2회</h4>
+      <span class="port-role" style="background:#DBEAFE;color:#1E40AF;">광고 소재·인플루언서 담당</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 업무</h5>
+          <ul>
+            <li>광고 소재 기획 (EDM, DA)</li>
+            <li>인플루언서 섭외 및 콘텐츠 조율</li>
+            <li>캠페인 성과 분석 및 정기 보고</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>성과 (암기 필수)</h5>
+          <ul>
+            <li><strong>전년 동일 행사 대비 CPL 감소</strong></li>
+            <li>동일 매체 효율 상승</li>
+            <li>총 2회 캠페인 참여</li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">핵심 성과 수치</div>
+        <div class="result-nums">
+          <span class="rn">CPL 감소 (YoY)</span>
+          <span class="rn">동일 매체 효율 상승</span>
+          <span class="rn">총 2회 캠페인</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── 다리소프트 포트폴리오 ── -->
+<div class="section" id="portfolio-dari">
+  <div class="section-title">
+    <div class="icon">🚀</div>
+    <div><h2>다리소프트 포트폴리오 & 성과</h2><div class="sub">2024.04 ~ 재직중 / 단독 인하우스 마케터 전 영역</div></div>
+  </div>
+
+  <!-- 언론홍보 -->
+  <div class="port-card">
+    <div class="port-header" style="background:#ECFDF5;">
+      <span class="port-company" style="background:#059669;color:#fff;">다리소프트</span>
+      <h4>언론 홍보 (PR)</h4>
+      <span class="port-role" style="background:#D1FAE5;color:#064E3B;">전담 담당</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 업무</h5>
+          <ul>
+            <li>보도자료 작성 및 배포 전담</li>
+            <li>C레벨 인터뷰·기획기사 대필</li>
+            <li>홍보 소재 및 기사 내용 발굴</li>
+            <li>언론·경쟁사 동향 모니터링</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>성과 (암기 필수)</h5>
+          <ul>
+            <li>보도자료 <strong>11건</strong> 배포</li>
+            <li>인터뷰·기획기사 <strong>2회</strong> 진행</li>
+            <li>기사 게재 <strong>371개</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">핵심 성과 수치 (암기 필수)</div>
+        <div class="result-nums">
+          <span class="rn">보도자료 11건 배포</span>
+          <span class="rn">인터뷰·기획기사 2회</span>
+          <span class="rn">기사 게재 371개</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SNS -->
+  <div class="port-card">
+    <div class="port-header" style="background:#FDF4FF;">
+      <span class="port-company" style="background:#9333EA;color:#fff;">다리소프트</span>
+      <h4>SNS 채널 운영 (인스타그램·유튜브·네이버 블로그)</h4>
+      <span class="port-role" style="background:#F3E8FF;color:#6B21A8;">콘텐츠 기획·제작·운영 전담</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 업무</h5>
+          <ul>
+            <li>콘텐츠 기획 및 작성·제작</li>
+            <li>채널 톤앤매너 관리</li>
+            <li>운영 성과 분석 및 관리</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>성과 (암기 필수)</h5>
+          <ul>
+            <li>인스타그램 <strong>약 10,000회 Organic 노출</strong> (4개월)</li>
+            <li>유튜브 <strong>8,991회 Organic 노출</strong> (4개월)</li>
+            <li>네이버 블로그 전년 동기 대비 <strong>방문수 10%+ 상승</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">핵심 성과 수치 (암기 필수)</div>
+        <div class="result-nums">
+          <span class="rn">인스타 약 10,000회 노출 (4개월)</span>
+          <span class="rn">유튜브 8,991회 노출 (4개월)</span>
+          <span class="rn">블로그 방문 10%+ 증가 (YoY)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 전시 -->
+  <div class="port-card">
+    <div class="port-header" style="background:#FFF8EE;">
+      <span class="port-company" style="background:#EA580C;color:#fff;">다리소프트</span>
+      <h4>국내외 전시 기획·운영</h4>
+      <span class="port-role" style="background:#FFEDD5;color:#9A3412;">국내 메인 / 해외 서브</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 업무</h5>
+          <ul>
+            <li>국내: 부스·콘텐츠 기획, 현장 운영 전담</li>
+            <li>해외: 콘텐츠 제작 전담, 부스 기획 일부 보조 (해외 지사 협업)</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>성과 (암기 필수)</h5>
+          <ul>
+            <li>국내 전시 <strong>평균 방문자 200명 이상</strong></li>
+            <li>주요 고객층 비율 <strong>60% 이상</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">핵심 성과 수치</div>
+        <div class="result-nums">
+          <span class="rn">평균 방문자 200명+</span>
+          <span class="rn">주요 고객층 비율 60%+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 웹사이트 -->
+  <div class="port-card">
+    <div class="port-header" style="background:#EFF6FF;">
+      <span class="port-company" style="background:#2563EB;color:#fff;">다리소프트</span>
+      <h4>웹사이트 기획·관리</h4>
+      <span class="port-role" style="background:#DBEAFE;color:#1E40AF;">전담 담당 (피그마 스토리보드)</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>담당 업무</h5>
+          <ul>
+            <li>웹사이트 스토리보드 작업 (Figma)</li>
+            <li>최신 서비스 업데이트 내용 반영</li>
+            <li>GA·GSC 활용 유입 분석 및 개선</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>성과 (암기 필수)</h5>
+          <ul>
+            <li>작년 동기 대비 유입 수 <strong>20% 증가</strong></li>
+            <li>웹사이트 내 활동 (문의, 브로슈어 다운로드 등) <strong>50% 증가</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="port-result">
+        <div class="result-title">핵심 성과 수치 (암기 필수)</div>
+        <div class="result-nums">
+          <span class="rn">유입 20% 증가 (YoY)</span>
+          <span class="rn">활동(문의·다운로드) 50% 증가</span>
+        </div>
+      </div>
+      <div class="port-note">→ 면접 포인트: "Google Analytics와 Search Console로 데이터를 직접 분석하고, 키워드 구조와 콘텐츠를 개선해 유입 20%, 전환 활동 50%를 끌어올린 경험이 있습니다."</div>
+    </div>
+  </div>
+
+  <!-- 홍보물 -->
+  <div class="port-card">
+    <div class="port-header" style="background:#F0FDF4;">
+      <span class="port-company" style="background:#059669;color:#fff;">다리소프트</span>
+      <h4>기업 홍보물 기획·제작·관리</h4>
+      <span class="port-role" style="background:#D1FAE5;color:#064E3B;">전담 담당</span>
+    </div>
+    <div class="port-body">
+      <div class="port-grid">
+        <div class="port-col">
+          <h5>제작 결과물</h5>
+          <ul>
+            <li>서비스별 브로슈어</li>
+            <li>회사소개서 덱</li>
+            <li>IR Deck</li>
+            <li>기업·서비스 홍보 영상</li>
+            <li>서비스 데모 영상</li>
+            <li>제품 설명서</li>
+          </ul>
+        </div>
+        <div class="port-col">
+          <h5>특징</h5>
+          <ul>
+            <li>B2B·B2G 대상 홍보자료 전담</li>
+            <li>홍보자료 톤앤매너 통일</li>
+            <li>최신 업데이트 사항 지속 관리</li>
+            <li>개발·영업 부서와 협업</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 성과 요약 카드 -->
+  <h3>다리소프트 전체 성과 한눈에 보기</h3>
+  <div class="grid-4">
+    <div class="card" style="border-color:var(--green);text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:var(--green);">371개</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">기사 게재 수</div>
+    </div>
+    <div class="card" style="border-color:var(--primary);text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:var(--primary);">10,000회</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">인스타 Organic 노출 (4개월)</div>
+    </div>
+    <div class="card" style="border-color:var(--blue);text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:var(--blue);">50%</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">웹 활동 증가 (YoY)</div>
+    </div>
+    <div class="card" style="border-color:var(--orange);text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:var(--orange);">200명+</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">전시 평균 방문자</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── 강점 & 약점 ── -->
+<div class="section" id="strength">
+  <div class="section-title">
+    <div class="icon">💪</div>
+    <div><h2>강점 & 약점 대응 전략</h2><div class="sub">솔직하게 파악하고 전략적으로 말하기</div></div>
+  </div>
+
+  <div class="strength">
+    <h4>✅ 강점 1 — 글로벌 기술 기업 B2B 마케팅 실무</h4>
+    <p>Adobe, AWS, Databricks — 마티니 파트너사와 동급의 글로벌 기술 솔루션을 직접 마케팅. 복잡한 기술 개념을 마케팅 언어로 풀어내는 역량 실무 검증.</p>
+  </div>
+  <div class="strength">
+    <h4>✅ 강점 2 — 데이터 기반 성과 측정 경험</h4>
+    <p>GA, GSC, Looker Studio로 웹 유입 분석 → 유입 20%↑, 활동 50%↑ 달성. Amplitude 204시간 교육 수료. 숫자로 말하는 마케터.</p>
+  </div>
+  <div class="strength">
+    <h4>✅ 강점 3 — CRM 실무 경험 (Adobe 카카오톡 채널)</h4>
+    <p>Adobe 카카오톡 공식 채널 연간 메인 담당. 친구 수 400%↑, 오픈·클릭률 10%+↑. 세그먼테이션·개인화·성과 측정을 CRM 도구로 직접 수행.</p>
+  </div>
+  <div class="strength">
+    <h4>✅ 강점 4 — 기획부터 실행·분석까지 전 과정</h4>
+    <p>다리소프트 단독 마케터로 전략~실행~리포팅 혼자 담당. 마티니 주니어 포지션에서 요구하는 자기주도성·실행력 실증.</p>
+  </div>
+  <div class="strength">
+    <h4>✅ 강점 5 — 영어 능력 (TOEIC 940)</h4>
+    <p>글로벌 파트너사 본사 커뮤니케이션, 영문 Release Note 독해, 영어 콘텐츠 제작 즉시 가능. 인턴 시절 NVIDIA·Cloudera 해외 보도자료 번역·윤문 실무 경험.</p>
+  </div>
+
+  <div class="weakness">
+    <h4>⚠️ 약점 1 — Braze·AppsFlyer 직접 운영 경험 없음</h4>
+    <div class="counter">Amplitude는 204시간 교육 수료로 실습 학습. Braze·AppsFlyer는 마티니 블로그·공식 문서로 핵심 개념 숙지. 입사 후 실제 프로젝트 투입을 통해 빠르게 운영 숙련도를 높이겠습니다.</div>
+  </div>
+  <div class="weakness">
+    <h4>⚠️ 약점 2 — 5년 경력에 주니어 지원</h4>
+    <div class="counter">마테크라는 전문 도메인에서는 솔루션 운영 경험이 연차보다 중요합니다. 기존 B2B 마케팅 실무 기반 위에서 마테크 역량을 빠르게 쌓을 수 있는 시작점에 있습니다. 오히려 실무 기반이 있어 러닝커브가 짧습니다.</div>
+  </div>
+  <div class="weakness">
+    <h4>⚠️ 약점 3 — 이직 사유 질문</h4>
+    <div class="counter">다리소프트에서 마케팅 전반을 혼자 담당하면서 역량을 키웠지만, 마테크·B2B SaaS처럼 더 전문화된 영역에서 성장하고 싶다는 방향이 생겼습니다. 마티니아이오는 제가 경험한 글로벌 기술 솔루션 마케팅의 연장선이자, 더 깊은 전문성을 키울 수 있는 환경입니다.</div>
+  </div>
+</div>
+
+
+<!-- ── 핵심 Q&A ── -->
+<div class="section" id="key-qa">
+  <div class="section-title">
+    <div class="icon">🎙️</div>
+    <div><h2>핵심 예상 Q&A</h2><div class="sub">면접 후기 기반 — 반드시 준비해야 할 질문들</div></div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q">Q1. "왜 마티니아이오에 지원했나요?"</div>
+    <div class="qa-a">
+      <span class="label good">✓ 권장 답변</span>
+      <blockquote>두 가지입니다.<br><br>첫 번째는 경험의 직접적 연결입니다. 네오다임에서 Adobe, AWS, Databricks 같은 글로벌 기술 솔루션의 B2B 마케팅을 담당했는데, 마티니가 마케팅하는 Braze·Amplitude·AppsFlyer도 동일한 유형의 글로벌 기술 솔루션입니다. 제 경험이 가장 직접적으로 기여할 수 있는 곳이라고 판단했습니다.<br><br>두 번째는 철학 공감입니다. 마티니 블로그를 읽으면서 '마테크의 가치는 툴이 아닌 마케터의 이해도에서 결정된다'는 메시지가 인상 깊었습니다. 솔루션의 기능보다 비즈니스 문제와 솔루션을 연결하는 역량이 핵심이라는 관점, 저도 같은 생각입니다.</blockquote>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q">Q2. "Adobe 카카오톡 채널 운영 성과를 구체적으로 말해주세요."</div>
+    <div class="qa-a">
+      <span class="label use">💡 수치 준비됨</span>
+      <blockquote>2022년 연간 메인 담당으로 채널 운영 기획부터 실행까지 전체를 주도했습니다.<br><br>핵심 성과는 세 가지입니다. 친구 수가 400% 증가했고, 오픈율과 클릭률이 10% 이상 향상됐습니다. 또한 채널 유입 고객의 리텐션과 구매율도 올라갔습니다.<br><br>이 과정에서 발신 시점과 소재에 따른 성과 차이를 분석하고, 고객 반응이 좋은 콘텐츠 유형을 파악해 이후 운영에 반영하는 방식으로 지속 개선했습니다. 이 경험이 CRM 마케팅의 핵심인 '세그먼테이션 → 개인화 메시지 → 성과 측정 → 개선'의 흐름을 실무로 익힌 계기가 됐습니다.</blockquote>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q">Q3. "AWS·Databricks 리드젠 캠페인에서 CPL을 어떻게 줄였나요?"</div>
+    <div class="qa-a">
+      <span class="label use">💡 과정 설명</span>
+      <blockquote>전년 동일 행사 대비 CPL을 줄인 주요 요인은 두 가지였습니다.<br><br>첫째, 광고 소재 최적화입니다. 전년 캠페인 성과 데이터를 분석해 반응이 좋았던 소재 유형과 메시지를 파악하고, 이를 EDM과 DA 소재에 반영했습니다.<br><br>둘째, 인플루언서 채널 활용이었습니다. 기술 분야 타겟에게 신뢰도 있는 채널을 선별·섭외해 오가닉 리드를 보완했고, 결과적으로 동일 매체에서 더 높은 효율을 달성했습니다.</blockquote>
+      <div class="qa-tip">⚡ 구체적인 % 수치는 광고주 정책상 공개 불가임을 미리 언급하고, 과정과 방법 중심으로 답변하면 됩니다.</div>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q">Q4. "다리소프트 웹사이트 유입 20% 증가를 어떻게 달성했나요?"</div>
+    <div class="qa-a">
+      <span class="label use">💡 데이터 기반 답변</span>
+      <blockquote>Google Analytics와 Search Console로 유입 데이터를 주기적으로 분석했습니다. 어떤 키워드로 유입되는지, 어느 페이지에서 이탈이 많은지를 파악한 후 두 가지를 집중 개선했습니다.<br><br>첫째, 검색에 노출되는 핵심 키워드를 중심으로 홈페이지 뉴스, 제품 소개 페이지의 제목 구조와 내용을 업데이트했습니다. 둘째, AI 검색 환경을 고려해 AEO(Answer Engine Optimization)·GEO(Generative Engine Optimization) 관점에서 콘텐츠를 구조화했습니다.<br><br>결과적으로 전년 동기 대비 유입 20% 증가, 문의·브로슈어 다운로드 등 실질적 전환 활동은 50% 증가했습니다.</blockquote>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q">Q5. "Braze·Amplitude·AppsFlyer를 직접 써본 적 있나요?"</div>
+    <div class="qa-a">
+      <span class="label warn">⚡ 솔직 + 전략적</span>
+      <blockquote>Braze와 AppsFlyer는 직접 운영 경험이 없고, Amplitude는 Business Analyst Course(총 204시간)에서 실습 기반으로 학습했습니다.<br><br>마티니아이오 지원을 준비하면서 블로그 콘텐츠 전체와 공식 문서를 통해 세 솔루션의 핵심 기능을 깊이 학습했습니다. Braze Canvas의 자동화 구조, Frequency Capping, Amplitude의 코호트·리텐션 분석 방식, AppsFlyer의 어트리뷰션 모델과 SKAN 대응 방식까지 개념적으로는 명확히 이해하고 있습니다.<br><br>입사 후 실제 프로젝트 투입을 통해 빠르게 운영 역량을 쌓겠습니다.</blockquote>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q">Q6. "5년 경력인데 왜 주니어로 지원했나요?"</div>
+    <div class="qa-a">
+      <span class="label good">✓ 준비된 답변</span>
+      <blockquote>마테크라는 전문 영역에서는 솔루션 운영 경험이 연차보다 중요하다고 생각합니다. Braze·Amplitude·AppsFlyer를 운영해본 경험 없이는 연차와 상관없이 출발점이 비슷합니다.<br><br>다만 저는 B2B 마케팅의 맥락과 글로벌 기술 솔루션 마케팅의 실무를 알고 있는 상태에서 시작합니다. 이 기반 위에서 마테크 운영 역량을 쌓는 속도가 훨씬 빠를 것이라고 자신합니다.</blockquote>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q">Q7. "이직 사유는 무엇인가요?"</div>
+    <div class="qa-a">
+      <span class="label good">✓ 권장 답변</span>
+      <blockquote>다리소프트에서 마케팅 전반을 혼자 담당하면서 폭넓은 역량을 쌓았지만, 이제는 한 영역을 더 깊이 있게 전문화하고 싶다는 방향이 생겼습니다.<br><br>마티니아이오는 제가 경험해온 글로벌 기술 솔루션 B2B 마케팅의 연장선이면서, 마테크라는 전문 도메인에서 더 깊이 성장할 수 있는 환경입니다. 이 선택이 제 커리어에서 가장 의미 있는 전환점이 될 것이라고 확신합니다.</blockquote>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q">Q8. "마티니아이오에 어떻게 기여할 수 있나요?"</div>
+    <div class="qa-a">
+      <span class="label use">💡 3가지로 구체화</span>
+      <blockquote>세 가지입니다.<br><br>첫째, B2B 콘텐츠 제작입니다. Adobe·AWS·Databricks에서 기술 개념을 마케팅 언어로 풀어내는 역량을 쌓았습니다. Braze·Amplitude·AppsFlyer 콘텐츠 제작에 즉시 적용 가능합니다.<br><br>둘째, 이벤트·세미나 운영입니다. 전시 기획·운영과 B2B 행사 홍보 경험을 GMF 같은 마티니 컨퍼런스 지원에 활용할 수 있습니다.<br><br>셋째, 데이터 기반 마케팅입니다. GA·Looker Studio·Amplitude 교육 경험을 바탕으로 캠페인 성과를 수치로 분석하고 개선하는 방식을 바로 적용하겠습니다.</blockquote>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── 차별화 포인트 ── -->
+<div class="section" id="differentiation">
+  <div class="section-title">
+    <div class="icon">🎯</div>
+    <div><h2>나만의 차별화 포인트</h2><div class="sub">다른 지원자와 구별되는 나의 강점</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="border-color:var(--green);border-width:2px;">
+      <div class="card-label" style="color:var(--green);">차별화 1</div>
+      <div class="card-title">마티니 파트너사와 같은 유형의 회사 마케팅 경험</div>
+      <div class="card-body">Adobe·AWS·Databricks는 Braze·Amplitude·AppsFlyer와 같은 글로벌 기술 솔루션. 이 유형의 B2B 마케팅을 직접 담당해봤다는 것은 마티니 지원자 중 흔치 않은 강점.</div>
+    </div>
+    <div class="card" style="border-color:var(--primary);border-width:2px;">
+      <div class="card-label" style="color:var(--primary);">차별화 2</div>
+      <div class="card-title">CRM 실무 경험 보유 (Adobe 카카오톡)</div>
+      <div class="card-body">마티니의 핵심 서비스인 CRM을 이미 카카오톡 채널 운영으로 실무에서 경험. 친구 400%↑, 오픈·클릭률 10%+↑로 수치 검증됨.</div>
+    </div>
+    <div class="card" style="border-color:var(--blue);border-width:2px;">
+      <div class="card-label" style="color:var(--blue);">차별화 3</div>
+      <div class="card-title">Amplitude 교육 수료 (204시간)</div>
+      <div class="card-body">"직접 운영 경험은 없다"는 약점을 커버하는 카드. 마티니 파트너사 솔루션 중 하나인 Amplitude를 공식 교육 과정에서 204시간 학습.</div>
+    </div>
+    <div class="card" style="border-color:var(--orange);border-width:2px;">
+      <div class="card-label" style="color:var(--orange);">차별화 4</div>
+      <div class="card-title">대행사 + 인하우스 + PR 인턴 경험</div>
+      <div class="card-body">브라이먼(PR 인턴) → 네오다임(대행사) → 다리소프트(인하우스). 모든 환경에서 일해본 마케터. 클라이언트와 실무자 양쪽 시각 보유.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── 주의사항 ── -->
+<div class="section" id="interview-tips">
+  <div class="section-title">
+    <div class="icon">⚠️</div>
+    <div><h2>면접 주의사항</h2><div class="sub">절대 하지 말아야 할 것 + 반드시 해야 할 것</div></div>
+  </div>
+
+  <div class="alert alert-red">이력서·포트폴리오에 없는 내용을 즉흥적으로 추가하지 말 것. 면접관은 후속 질문으로 반드시 검증한다. 모르면 "그 부분은 확인이 필요합니다"가 훨씬 낫다.</div>
+
+  <div class="alert alert-red">수치를 모르면 말하지 말 것. "성과가 좋았습니다"는 의미 없음. 이 문서의 수치(친구 400%↑, CPL 감소, 기사 371개, 유입 20%↑, 활동 50%↑ 등)를 암기하고, 모르는 수치는 "광고주 정책상 공개 불가"로 처리.</div>
+
+  <div class="alert alert-yellow">마테크 용어는 확실히 아는 것만 사용. Canvas, Frequency Capping, Segment Extension, Cohort, Attribution, CPL, ROAS 등 이 문서에서 학습한 용어만 쓸 것. 헷갈리면 더 쉬운 말로 풀어서 설명.</div>
+
+  <div class="alert alert-yellow">"왜 마티니인가"는 반드시 준비. 면접 후기에서 매번 나온 질문. 핵심: 글로벌 기술 솔루션 B2B 경험 → 마티니와 직결 + 마테크 가치 철학 공감.</div>
+
+  <div class="alert alert-green">포트폴리오 심층 질문에 대비. Adobe AZit, AWS·Databricks 캠페인, 다리소프트 웹사이트/PR 성과 각각을 상황-과제-행동-결과(STAR) 구조로 2~3분씩 설명 가능하도록 연습.</div>
+
+  <div class="alert alert-blue">역질문은 마티니 이해 기반으로. 예시: "CRM팀과 AP본부(Amplitude 전담팀)의 협업 방식이 궁금합니다" / "마티니 블로그를 읽으면서 마테크 가치가 마케터 숙련도에서 결정된다는 내용이 인상적이었는데, 실제로 클라이언트 내재화를 어떻게 지원하시나요?"</div>
+</div>
+
+
+<!-- ── 체크리스트 ── -->
+<div class="section" id="checklist">
+  <div class="section-title">
+    <div class="icon">✅</div>
+    <div><h2>면접 당일 체크리스트</h2><div class="sub">이것만 외우고 들어가면 된다</div></div>
+  </div>
+
+  <h3>반드시 암기해야 할 수치 (시험처럼 외울 것)</h3>
+  <div class="grid-4">
+    <div class="card" style="text-align:center;border-color:var(--primary);">
+      <div style="font-size:22px;font-weight:900;color:var(--primary);">400%</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">Adobe 카카오톡 채널 친구 수 증가</div>
+    </div>
+    <div class="card" style="text-align:center;border-color:var(--green);">
+      <div style="font-size:22px;font-weight:900;color:var(--green);">371개</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">다리소프트 기사 게재</div>
+    </div>
+    <div class="card" style="text-align:center;border-color:var(--blue);">
+      <div style="font-size:22px;font-weight:900;color:var(--blue);">50%</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">웹 전환 활동 증가 (YoY)</div>
+    </div>
+    <div class="card" style="text-align:center;border-color:var(--orange);">
+      <div style="font-size:22px;font-weight:900;color:var(--orange);">4,000명+</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">Adobe 팝업스토어 방문자</div>
+    </div>
+    <div class="card" style="text-align:center;border-color:var(--primary);">
+      <div style="font-size:22px;font-weight:900;color:var(--primary);">10%+</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">카카오톡 오픈·클릭률 향상</div>
+    </div>
+    <div class="card" style="text-align:center;border-color:var(--green);">
+      <div style="font-size:22px;font-weight:900;color:var(--green);">20%</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">웹 유입 증가 (YoY)</div>
+    </div>
+    <div class="card" style="text-align:center;border-color:var(--blue);">
+      <div style="font-size:22px;font-weight:900;color:var(--blue);">204h</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">Amplitude 포함 BA 교육</div>
+    </div>
+    <div class="card" style="text-align:center;border-color:var(--orange);">
+      <div style="font-size:22px;font-weight:900;color:var(--orange);">200명+</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">전시 평균 방문자</div>
+    </div>
+  </div>
+
+  <h3>면접 전 최종 점검</h3>
+  <ul class="checklist">
+    <li class="must"><span class="ck">📌</span><div><strong>1분 자기소개</strong> — 이 문서의 스크립트대로 소리 내어 연습 (경력→역할→지원동기 3부 구조)</div></li>
+    <li class="must"><span class="ck">📌</span><div><strong>"왜 마티니인가"</strong> — 경험 연결 + 철학 공감 두 축으로 준비됨</div></li>
+    <li class="ok"><span class="ck">✅</span><div><strong>Adobe 카카오톡 채널 성과</strong> — 친구 400%↑, 오픈·클릭률 10%+↑ 암기됨</div></li>
+    <li class="ok"><span class="ck">✅</span><div><strong>AWS·Databricks CPL 감소</strong> — 과정(소재 최적화·인플루언서) 설명 가능</div></li>
+    <li class="ok"><span class="ck">✅</span><div><strong>다리소프트 웹사이트</strong> — 유입 20%↑, 활동 50%↑, 방법(GA·GSC·AEO) 설명 가능</div></li>
+    <li class="ok"><span class="ck">✅</span><div><strong>다리소프트 PR</strong> — 보도자료 11건, 기사 371개 암기됨</div></li>
+    <li class="ok"><span class="ck">✅</span><div><strong>Braze Canvas·Amplitude 코호트·AppsFlyer 어트리뷰션</strong> — 핵심 개념 설명 가능</div></li>
+    <li class="warn"><span class="ck">⚡</span><div><strong>Braze·AppsFlyer 직접 사용 경험 없음</strong> — "Amplitude는 204h 교육, 두 솔루션은 문서·블로그로 학습" 솔직하게 준비됨</div></li>
+    <li class="warn"><span class="ck">⚡</span><div><strong>수치 공개 불가 처리</strong> — Adobe 캠페인 구체적 % 수치는 "광고주 정책상 공개 불가, 과정 중심으로 설명" 준비됨</div></li>
+    <li class="must"><span class="ck">📌</span><div><strong>역질문 1~2개</strong> — "CRM팀과 AP본부 협업 방식" 또는 "클라이언트 내재화 지원 방식" 준비 필요</div></li>
+  </ul>
+</div>
+
+<p style="text-align:center;color:#ccc;font-size:12px;margin:20px 0 40px;">정세진 면접 핵심분석 v2 · 이력서·포트폴리오 기반 · 마티니아이오 B2B 마케터 (Junior)</p>
+</main>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('nav a[href^="#"]');
+const obs = new IntersectionObserver(e => {
+  e.forEach(en => { if(en.isIntersecting) { links.forEach(a=>a.classList.remove('active')); const l=document.querySelector(`nav a[href="#${en.target.id}"]`); if(l) l.classList.add('active'); }});
+}, {threshold:0.25});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

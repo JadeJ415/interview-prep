@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마티니아이오 마테크 학습 자료</title>
+<style>
+  :root {
+    --navy: #1F3864;
+    --blue: #2E75B6;
+    --light-blue: #DEEAF1;
+    --teal: #17375E;
+    --accent: #ED7D31;
+    --gray: #595959;
+    --light-gray: #F7F9FC;
+    --green: #1D6A3A;
+    --sidebar-width: 260px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Arial, sans-serif;
+    background: #f0f4f8;
+    color: var(--gray);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  nav {
+    width: var(--sidebar-width);
+    background: var(--navy);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    padding: 24px 0;
+    z-index: 100;
+  }
+
+  nav .logo {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  nav .logo span {
+    display: block;
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+
+  nav ul { list-style: none; padding: 16px 0; }
+  nav ul li a {
+    display: block;
+    padding: 9px 20px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+  nav ul li a:hover,
+  nav ul li a.active {
+    color: #fff;
+    background: rgba(255,255,255,0.07);
+    border-left-color: var(--accent);
+  }
+  nav ul li a .num {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    text-align: center;
+    line-height: 20px;
+    font-size: 11px;
+    margin-right: 8px;
+  }
+
+  /* ── MAIN ── */
+  main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    padding: 40px 48px;
+    max-width: 960px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #2E75B6 100%);
+    border-radius: 16px;
+    padding: 48px 40px;
+    color: #fff;
+    margin-bottom: 40px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+  .hero p { font-size: 14px; opacity: 0.75; line-height: 1.6; }
+  .hero .tags { margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero .tag {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--light-blue);
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-header h2 span {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal);
+    margin: 24px 0 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--blue);
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--gray);
+    margin-bottom: 12px;
+  }
+
+  /* ── CARDS ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .card {
+    background: var(--light-gray);
+    border: 1px solid #e4eaf2;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .card .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .card .value {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── BULLETS ── */
+  ul.custom {
+    list-style: none;
+    margin: 10px 0 16px;
+  }
+  ul.custom li {
+    font-size: 14px;
+    color: var(--gray);
+    padding: 7px 0 7px 22px;
+    position: relative;
+    line-height: 1.7;
+    border-bottom: 1px solid #f0f4f8;
+  }
+  ul.custom li:last-child { border-bottom: none; }
+  ul.custom li::before {
+    content: "●";
+    color: var(--blue);
+    font-size: 7px;
+    position: absolute;
+    left: 4px;
+    top: 11px;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: linear-gradient(135deg, #FFF8E1 0%, #FFF3CD 100%);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    color: #5D4037;
+    line-height: 1.7;
+  }
+  .highlight::before { content: "💡 "; }
+
+  /* ── KEY-VALUE ROW ── */
+  .kv {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f4f8;
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: none; }
+  .kv .k {
+    font-weight: 700;
+    color: var(--blue);
+    min-width: 180px;
+    flex-shrink: 0;
+  }
+  .kv .v { color: var(--gray); line-height: 1.6; }
+
+  /* ── TAG BADGES ── */
+  .badge {
+    display: inline-block;
+    background: var(--light-blue);
+    color: var(--blue);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+  }
+  th:first-child { border-radius: 8px 0 0 0; }
+  th:last-child { border-radius: 0 8px 0 0; }
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #edf2f7;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* ── AARRR FUNNEL ── */
+  .funnel { margin: 20px 0; }
+  .funnel-step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .funnel-bar {
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    gap: 10px;
+    flex: 1;
+  }
+  .funnel-meta {
+    margin-left: 16px;
+    font-size: 12.5px;
+    color: #888;
+    min-width: 220px;
+  }
+
+  /* ── SCROLL TO TOP ── */
+  #top { display: block; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav>
+  <div class="logo">
+    마티니아이오<br>
+    <span>마테크 학습 자료 v1.0</span>
+  </div>
+  <ul>
+    <li><a href="#sec-company"><span class="num">1</span>마티니아이오</a></li>
+    <li><a href="#sec-braze"><span class="num">2</span>Braze</a></li>
+    <li><a href="#sec-amplitude"><span class="num">3</span>Amplitude</a></li>
+    <li><a href="#sec-appsflyer"><span class="num">4</span>AppsFlyer</a></li>
+    <li><a href="#sec-growth"><span class="num">5</span>그로스 마케팅</a></li>
+    <li><a href="#sec-crm"><span class="num">6</span>CRM 마케팅</a></li>
+    <li><a href="#sec-data"><span class="num">7</span>데이터 분석</a></li>
+    <li><a href="#sec-interview"><span class="num">8</span>면접 핵심</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <span id="top"></span>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>마티니아이오 마테크 학습 자료</h1>
+    <p>마티니아이오 블로그 전체 콘텐츠 기반 · 면접 준비용 정리본<br>Braze · Amplitude · AppsFlyer · 그로스 · CRM · 데이터 분석</p>
+    <div class="tags">
+      <span class="tag">Braze</span>
+      <span class="tag">Amplitude</span>
+      <span class="tag">AppsFlyer</span>
+      <span class="tag">CRM</span>
+      <span class="tag">그로스마케팅</span>
+      <span class="tag">A+AARRR</span>
+      <span class="tag">RFM</span>
+      <span class="tag">택소노미</span>
+    </div>
+  </div>
+
+
+  <!-- ── 1. 마티니아이오 ── -->
+  <div class="section" id="sec-company">
+    <div class="section-header">
+      <div class="section-icon">🏢</div>
+      <h2>마티니아이오 (Martinee)<span>회사 이해</span></h2>
+    </div>
+
+    <h3>회사 개요</h3>
+    <p>설립 약 1년 만에 매출 120억 원을 기록한 풀퍼널 마케팅 에이전시. Braze·Amplitude·AppsFlyer 3개 글로벌 마테크 솔루션의 <strong>국내 유일 통합 파트너</strong>.</p>
+
+    <div class="cards">
+      <div class="card"><div class="label">대표이사</div><div class="value">이선규</div></div>
+      <div class="card"><div class="label">위치</div><div class="value">서울 서초구</div></div>
+      <div class="card"><div class="label">팀 구성</div><div class="value">퍼포먼스팀 · CRM팀 · 그로스팀 · AP본부</div></div>
+      <div class="card"><div class="label">주요 고객사</div><div class="value">스타벅스, 무신사, 컬리, 버거킹, KFC, 쏘카, 오늘의집, LG전자, 크래프톤, 롯데ON</div></div>
+    </div>
+
+    <h3>비즈니스 모델</h3>
+    <p>단순 솔루션 리셀러가 아닌, 도입~운영~내재화~성과 측정까지 전 과정을 함께하는 <strong>'마테크 파트너'</strong>.</p>
+    <ul class="custom">
+      <li><strong>Business Analytics & Strategy (Amplitude)</strong>: 데이터 기반 비즈니스 문제 정의 및 실행 방향 설계</li>
+      <li><strong>CRM (Braze)</strong>: 고객 데이터 구조화·개인화·자동화 캠페인 운영</li>
+      <li><strong>CSM / Sales</strong>: 프로젝트 이후에도 솔루션 내재화 지원</li>
+    </ul>
+    <div class="highlight">핵심 철학: "좋은 솔루션 도입은 시작이지 끝이 아니다. 데이터·프로세스·팀 실행이 연결된 운영에서 성과 차이가 발생한다."</div>
+
+    <h3>GMF 2026 (Growth Marketing Forward)</h3>
+    <p>2026년 2월, 마티니가 직접 주최한 첫 번째 마케팅 컨퍼런스. 롯데호텔 월드 크리스탈볼룸, 약 500명 참석.</p>
+    <ul class="custom">
+      <li>Braze·Amplitude·AppsFlyer 공동 주최</li>
+      <li>주제: 퍼포먼스, 그로스, CRM, AI 크리에이티브, 데이터 분석</li>
+      <li>키노트 키워드: <strong>'차력(借力)'</strong> — 파트너·솔루션·프로세스를 효과적으로 연결해 레버리지하는 것이 성장의 본질</li>
+    </ul>
+  </div>
+
+
+  <!-- ── 2. Braze ── -->
+  <div class="section" id="sec-braze">
+    <div class="section-header">
+      <div class="section-icon">📱</div>
+      <h2>Braze (브레이즈)<span>CRM 플랫폼</span></h2>
+    </div>
+
+    <p>고객 참여(Customer Engagement) 플랫폼. 모바일 앱, 이메일, 카카오톡 등 다양한 채널로 고객 관계를 관리. 2021년 나스닥 상장, 가트너 매직 쿼드런트 리더 선정.</p>
+    <div class="kv"><span class="k">국내 주요 고객</span><span class="v">올리브영, 당근마켓, 네이버웹툰, 버거킹, 컬리</span></div>
+
+    <h3>① Canvas (캔버스) — 고객 여정 오케스트레이션</h3>
+    <p>고객의 행동·속성을 기준으로 개인화된 메시지 흐름을 시각적으로 설계하는 도구.</p>
+    <ul class="custom">
+      <li><strong>Entry</strong>: 어떤 고객이 언제 캔버스에 진입할지 정의</li>
+      <li><strong>Step</strong>: 메시지 발송, 대기 시간, 조건 확인 등 실제 액션 설정</li>
+      <li><strong>Split</strong>: 고객 행동·속성에 따라 흐름 분기</li>
+    </ul>
+    <div class="highlight">단일 캠페인이 하나의 메시지라면, Canvas는 회원가입 후 7일 여정 전체를 자동화하는 도구.</div>
+
+    <h3>② 실시간 데이터 연동</h3>
+    <ul class="custom">
+      <li><strong>Liquid</strong>: 최근 조회 상품, 장바구니, 선호 카테고리를 실시간으로 메시지에 삽입</li>
+      <li><strong>Connected Content</strong>: 외부 API 데이터를 실시간으로 연동해 다채로운 메시지 구성</li>
+    </ul>
+
+    <h3>③ BrazeAI — 마케팅 AI 4가지 유형</h3>
+    <table>
+      <thead>
+        <tr><th>유형</th><th>기능</th><th>예시</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge">생성</span>Generative</td>
+          <td>카피·이미지·세그먼트 쿼리 자동 생성</td>
+          <td>AI Copywriting, Image Generator, Query Builder</td>
+        </tr>
+        <tr>
+          <td><span class="badge">예측</span>Prediction</td>
+          <td>이탈/구매 가능성 사전 예측</td>
+          <td>Predictive Churn, Predictive Events</td>
+        </tr>
+        <tr>
+          <td><span class="badge">패턴</span>Pattern Matching</td>
+          <td>행동 패턴 탐지 및 적용</td>
+          <td>Intelligent Timing (최적 발송 시간 자동화)</td>
+        </tr>
+        <tr>
+          <td><span class="badge">최적화</span>Optimization</td>
+          <td>최고 성과 메시지 변형 자동 배분</td>
+          <td>Selection Optimization (A/B 테스트 자동화)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>④ Frequency Capping</h3>
+    <p>사용자가 받는 메시지 수 제한 기능. 채널별로 기간과 수신 횟수 설정 가능.</p>
+    <div class="highlight">예) 하루 최대 앱 푸시 3개, 3일 동안 웹훅 10개 제한. '푸시가 너무 많이 와요' VOC를 줄이는 핵심 기능.</div>
+
+    <h3>⑤ Segment Extension</h3>
+    <p>일반 필터(최대 30일)의 한계를 극복해 최대 <strong>2년(730일)</strong>까지 조회 가능한 세그먼트 기능. Data Point 차감 없음.</p>
+    <div class="highlight">일반 필터: '지난 30일간 패딩 구매자' → Extension: '지난 1년간 패딩 구매자' 세그먼트 생성 가능.</div>
+
+    <h3>Braze 특장점 요약</h3>
+    <ul class="custom">
+      <li><strong>강력한 자동화</strong>: Canvas로 수천 개의 고객 여정을 단일 워크플로우로 자동화</li>
+      <li><strong>AI 통합 수준</strong>: 외부 AI 연결이 아닌 플랫폼 자체에 AI 깊숙이 통합</li>
+      <li><strong>안정성</strong>: 글로벌 대규모 트래픽 처리, 피크 타임에도 지연 없는 발송</li>
+      <li><strong>카카오톡 연동</strong>: 한국 필수 채널 카카오톡을 Canvas 내에서 직접 활용</li>
+      <li><strong>지속적 업데이트</strong>: 마케팅 트렌드·기술 변화에 가장 빠르게 대응</li>
+    </ul>
+  </div>
+
+
+  <!-- ── 3. Amplitude ── -->
+  <div class="section" id="sec-amplitude">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <h2>Amplitude (앰플리튜드)<span>프로덕트 애널리틱스</span></h2>
+    </div>
+
+    <p>웹/앱 서비스 내 사용자 행동을 분석하는 Product Analytics 솔루션. 유저 획득(UA)보다 <strong>리텐션(Retention)</strong>에 강점.</p>
+
+    <h3>GA4 vs Amplitude</h3>
+    <table>
+      <thead><tr><th>구분</th><th>GA4</th><th>Amplitude</th></tr></thead>
+      <tbody>
+        <tr><td>주력 플랫폼</td><td>웹 중심</td><td>앱 중심</td></tr>
+        <tr><td>분석 초점</td><td>유입 채널 (Organic/Paid/Referral)</td><td>유입 이후 사용자 행동</td></tr>
+        <tr><td>강점</td><td>UA 분석, 무료</td><td>코호트·리텐션 분석, 비기술자 친화</td></tr>
+        <tr><td>한 줄 요약</td><td>누가 들어왔나</td><td>들어온 사람이 무엇을 했나</td></tr>
+      </tbody>
+    </table>
+
+    <h3>핵심 지표</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="label">DAU</div>
+        <div class="value">Daily Active Users<br>하루 동안 서비스를 이용한 고유 사용자 수</div>
+      </div>
+      <div class="card">
+        <div class="label">MAU</div>
+        <div class="value">Monthly Active Users<br>한 달 동안 서비스를 이용한 고유 사용자 수</div>
+      </div>
+      <div class="card">
+        <div class="label">Stickiness</div>
+        <div class="value">DAU/MAU 비율<br>높을수록 매일 습관적으로 사용하는 서비스</div>
+      </div>
+    </div>
+
+    <h3>리텐션 (Retention)</h3>
+    <p>고객이 특정 기간 동안 서비스에 계속 관여하는 비율.</p>
+    <ul class="custom">
+      <li><strong>N-day Retention</strong>: 최초 이용 후 N일째에도 이용 여부 (단기 온보딩 분석에 적합)</li>
+      <li><strong>Unbounded Retention</strong>: 특정 기간 동안 최소 한 번이라도 이용 여부 (장기 충성도 분석)</li>
+    </ul>
+    <div class="highlight">신규 고객 유치 비용은 기존 고객 유지 비용의 5~25배 (Harvard Business Review). 리텐션이 곧 수익성.</div>
+
+    <h3>코호트 분석 (Cohort Analysis)</h3>
+    <p>동일 특성의 사용자 집단(코호트)의 행동을 시간에 따라 추적·비교.</p>
+    <ul class="custom">
+      <li><strong>행 기준 분석</strong>: 특정 코호트를 시간 흐름에 따라 추적 (리텐션 추세 파악)</li>
+      <li><strong>열 기준 분석</strong>: 특정 시점에서 코호트 간 비교 (그룹별 성과 비교)</li>
+    </ul>
+    <div class="highlight">주의: Amplitude는 24시간 윈도우 기준으로 경과 시간 측정. 월 단위는 30일로 통일해 계산.</div>
+
+    <h3>주요 차트</h3>
+    <ul class="custom">
+      <li><strong>Segmentation</strong>: 특정 이벤트를 수행한 유저 수 추이 (DAU/MAU 확인)</li>
+      <li><strong>Funnel Analysis</strong>: 유저가 특정 단계를 거치는 전환율 분석</li>
+      <li><strong>Retention Analysis</strong>: N-day/Unbounded 리텐션 차트</li>
+      <li><strong>Cohort Chart</strong>: 코호트별 리텐션 시각화</li>
+      <li><strong>Segment Chart</strong>: 유저 속성·이벤트 기준 세그먼트 분석</li>
+    </ul>
+  </div>
+
+
+  <!-- ── 4. AppsFlyer ── -->
+  <div class="section" id="sec-appsflyer">
+    <div class="section-header">
+      <div class="section-icon">📡</div>
+      <h2>AppsFlyer (앱스플라이어)<span>MMP — 모바일 측정 파트너</span></h2>
+    </div>
+
+    <p><strong>MMP(Mobile Measurement Partner)</strong>: 모바일 앱 마케팅의 성과를 측정하고 어트리뷰션(Attribution, 기여도)을 분석하는 솔루션.</p>
+    <div class="highlight">어트리뷰션: "이 유저가 어떤 광고/채널을 통해 앱을 설치/구매했는가"를 추적하는 것</div>
+
+    <h3>데이터 사각지대 문제</h3>
+    <p>개인정보보호 강화(ATT, SKAN, 3rd party 쿠키 제한)로 인해 로데이터 리포트에서 일부 데이터가 제한됨.</p>
+    <ul class="custom">
+      <li>제한된 데이터는 Media Source 필드가 <strong>'restricted'</strong>로 표기</li>
+      <li>데이터 보존 기간이 끝나면 원래 미디어 소스가 <strong>'organic'</strong>으로 변경</li>
+      <li>리타겟팅과 UA 어트리뷰션 통합 시 인앱 이벤트 중복 집계 발생 가능</li>
+    </ul>
+
+    <div class="kv"><span class="k">해결책: Data Locker</span><span class="v">AppsFlyer의 로우데이터를 클라우드 스토리지에 직접 저장해 사각지대 보완</span></div>
+    <div class="kv"><span class="k">마티니의 역할</span><span class="v">마케팅 데이터 파이프라인 구축을 통해 리포트 가공 자동화 및 분석 효율화 지원</span></div>
+  </div>
+
+
+  <!-- ── 5. 그로스 마케팅 ── -->
+  <div class="section" id="sec-growth">
+    <div class="section-header">
+      <div class="section-icon">🚀</div>
+      <h2>그로스 마케팅 & 핵심 프레임워크<span>Growth Marketing</span></h2>
+    </div>
+
+    <p>비즈니스 성장에 초점을 맞춘 마케팅. 목표 달성을 위해 콘텐츠, 퍼포먼스, UIUX 개선 등 모든 수단을 총동원.</p>
+
+    <div class="cards">
+      <div class="card"><div class="label">목표 예시</div><div class="value">매출, 앱설치수, 회원수, 리드 확보(B2B)</div></div>
+      <div class="card"><div class="label">수단 예시</div><div class="value">퍼포먼스, 콘텐츠, UIUX 개선, CRM, 데이터 분석</div></div>
+    </div>
+
+    <h3>A+AARRR 프레임워크</h3>
+    <p>서비스를 사용하는 유저의 행동 관점으로 비즈니스 상황을 단계별로 점검하는 프레임워크.</p>
+
+    <div class="funnel">
+      <div class="funnel-step">
+        <div class="funnel-bar" style="background: linear-gradient(90deg, #1F3864, #2E75B6); max-width: 100%;">
+          <span>👁️ Awareness</span><span style="font-size:12px;opacity:0.8;">인지</span>
+        </div>
+        <div class="funnel-meta">광고비·ROAS, 노출·CPM, 클릭·CTR/CPC</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-bar" style="background: linear-gradient(90deg, #2E75B6, #3B8FC4); max-width: 90%;">
+          <span>🎯 Acquisition</span><span style="font-size:12px;opacity:0.8;">획득</span>
+        </div>
+        <div class="funnel-meta">DAU/MAU, 앱 다운로드·CPI, 세션수</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-bar" style="background: linear-gradient(90deg, #3B8FC4, #17375E); max-width: 78%;">
+          <span>⚡ Activation</span><span style="font-size:12px;opacity:0.8;">활성화</span>
+        </div>
+        <div class="funnel-meta">페이지뷰·이탈률, 회원가입·전환율</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-bar" style="background: linear-gradient(90deg, #17375E, #1D6A3A); max-width: 65%;">
+          <span>💰 Revenue</span><span style="font-size:12px;opacity:0.8;">매출</span>
+        </div>
+        <div class="funnel-meta">거래수·매출·ARPU/LTV</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-bar" style="background: linear-gradient(90deg, #1D6A3A, #2E7D32); max-width: 53%;">
+          <span>🔄 Retention</span><span style="font-size:12px;opacity:0.8;">재방문</span>
+        </div>
+        <div class="funnel-meta">리텐션율, 방문/구매 리텐션, 사용주기</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-bar" style="background: linear-gradient(90deg, #2E7D32, #558B2F); max-width: 40%;">
+          <span>📣 Referral</span><span style="font-size:12px;opacity:0.8;">추천</span>
+        </div>
+        <div class="funnel-meta">NPS, WoM (바이럴)</div>
+      </div>
+    </div>
+
+    <h3>북극성 지표 (North Star Metric)</h3>
+    <p>프로덕트의 성패를 측정하는 핵심 척도. 고객 문제 해결과 수익의 관계를 정의하는 단일 지표.</p>
+    <ul class="custom">
+      <li>① 고객 가치에 부합해야 함 (DAU 같은 단순 수치 X)</li>
+      <li>② 프로덕트 전략을 대표해야 함 (보지 않아도 전략이 보여야)</li>
+      <li>③ 성공의 <strong>선행 지표</strong>여야 함 (후행 지표인 매출이 아닌)</li>
+    </ul>
+    <div class="highlight">페이스북 초창기 북극성 지표: '유저가 가입 후 10일간 7명의 친구를 추가'</div>
+  </div>
+
+
+  <!-- ── 6. CRM 마케팅 ── -->
+  <div class="section" id="sec-crm">
+    <div class="section-header">
+      <div class="section-icon">🤝</div>
+      <h2>CRM 마케팅<span>Customer Relationship Management</span></h2>
+    </div>
+
+    <p>고객 관계 관리. 1st party 데이터를 활용해 기존 고객을 유지·성장시키는 마케팅 패러다임.</p>
+    <div class="highlight">CRM의 핵심: '메시지 발송'이 아니라 '비즈니스 목표와 고객 니즈가 만나는 지점을 찾아 고객 경험을 설계하는 것'</div>
+
+    <h3>CRM 자동화 솔루션이 필요한 이유</h3>
+    <p>솔루션 없이 CRM을 운영하면 CRM 마케터 + 개발자 + 데이터 분석가가 매 발송마다 투입됨. 연간 최소 3,000만 원 ~ 최대 1억 이상을 '메시지 발송 업무'에만 소모.</p>
+    <div class="highlight">자동화 솔루션 도입 시: CRM 마케터만으로 운영 가능. 설령 담당자가 퇴사해도 과거에 만든 캠페인은 계속 수익을 발생시킴.</div>
+
+    <h3>CRM 3가지 핵심 요소</h3>
+    <div class="cards">
+      <div class="card"><div class="label">자동화</div><div class="value">한 번 런치하면 두 번 다시 건드리지 않아도 의도대로 계속 발송되는 캠페인</div></div>
+      <div class="card"><div class="label">개인화</div><div class="value">고객의 행동·속성 데이터를 기반으로 맞춤 메시지 제공</div></div>
+      <div class="card"><div class="label">데이터</div><div class="value">1st party 데이터 기반 세그먼테이션 및 타겟팅</div></div>
+    </div>
+
+    <h3>RFM 분석</h3>
+    <p>고객을 3가지 기준으로 세분화하는 분석 방법.</p>
+    <div class="kv"><span class="k">R — Recency (최근성)</span><span class="v">얼마나 최근에 구매했나</span></div>
+    <div class="kv"><span class="k">F — Frequency (빈도)</span><span class="v">얼마나 자주 구매하나</span></div>
+    <div class="kv"><span class="k">M — Monetary (금액)</span><span class="v">얼마나 많이 썼나</span></div>
+    <div class="highlight">가중치 부여가 핵심: 비즈니스 특성에 따라 R/F/M의 중요도 비중을 다르게 설정해야 의미 있는 세그먼트 도출 가능.</div>
+
+    <h3>CRM 솔루션 선택 기준</h3>
+    <ul class="custom">
+      <li><strong>서비스 특성</strong>: 고관여(긴 설득 여정, 정보성 메시지) vs 저관여(빠른 프로모션, 게이미피케이션)</li>
+      <li><strong>채널 전략</strong>: 앱 푸시, 인앱 메시지, 이메일, 카카오톡 등 필요 채널</li>
+      <li><strong>개인화 수준</strong>: Liquid, Connected Content 등 기술적 구현 가능 여부</li>
+      <li><strong>AI 기능</strong>: 예측 이탈, 발송 시간 최적화, A/B 테스트 자동화 지원 여부</li>
+    </ul>
+  </div>
+
+
+  <!-- ── 7. 데이터 분석 ── -->
+  <div class="section" id="sec-data">
+    <div class="section-header">
+      <div class="section-icon">🔬</div>
+      <h2>데이터 분석 기초<span>Taxonomy · 지표 · 마테크 전반</span></h2>
+    </div>
+
+    <h3>택소노미 (Taxonomy) 설계</h3>
+    <p>분석을 위한 데이터 수집 설계. <strong>Log 설계 = Event 설계 = Taxonomy 설계.</strong></p>
+    <div class="cards">
+      <div class="card">
+        <div class="label">행동 (Event)</div>
+        <div class="value">유저가 하는 행동<br><em>예: 음악 듣기, 상품 구매</em></div>
+      </div>
+      <div class="card">
+        <div class="label">행동 속성 (Event Property)</div>
+        <div class="value">행동하는 순간의 정보<br><em>예: 음악 장르, 구매 상품명</em></div>
+      </div>
+      <div class="card">
+        <div class="label">유저 속성 (User Property)</div>
+        <div class="value">행동하는 유저의 정보<br><em>예: 나이, 성별, 지역</em></div>
+      </div>
+    </div>
+    <div class="highlight">예시 질문: '지난 30일, 미국에 거주하면서 락음악을 들은 유저 비율?' → 행동=음악듣기, 행동속성=장르(락), 유저속성=지역(미국)</div>
+
+    <h3>주요 비즈니스 지표</h3>
+    <div class="kv"><span class="k">MRR</span><span class="v">Monthly Recurring Revenue. 월간 반복 매출. 구독형 서비스의 핵심 지표</span></div>
+    <div class="kv"><span class="k">Net MRR</span><span class="v">New + Upgrade − Churned − Downgrade + Reactivation</span></div>
+    <div class="kv"><span class="k">LTV</span><span class="v">Life Time Value. 고객 생애 가치</span></div>
+    <div class="kv"><span class="k">ARPU</span><span class="v">Average Revenue Per User. 유저당 평균 매출</span></div>
+    <div class="kv"><span class="k">CPL</span><span class="v">Cost Per Lead. 리드 1건당 비용 (B2B 마케팅 핵심 지표)</span></div>
+    <div class="kv"><span class="k">ROAS</span><span class="v">Return On Ad Spend. 광고비 대비 매출</span></div>
+    <div class="kv"><span class="k">CPI</span><span class="v">Cost Per Install. 앱 설치 1건당 비용</span></div>
+
+    <h3>마테크 솔루션 전체 지도</h3>
+    <table>
+      <thead><tr><th>카테고리</th><th>대표 솔루션</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td>MMP</td><td>AppsFlyer, Adjust, Airbridge</td><td>모바일 앱 마케팅 기여도 측정</td></tr>
+        <tr><td>Product Analytics</td><td>Amplitude, Mixpanel</td><td>서비스 내 유저 행동 분석</td></tr>
+        <tr><td>CRM</td><td>Braze, Insider, OneSignal</td><td>고객 참여·메시지 자동화</td></tr>
+        <tr><td>Web Analytics</td><td>GA4</td><td>웹 유입 및 전환 분석</td></tr>
+        <tr><td>BI / 시각화</td><td>Looker Studio, Tableau, Power BI</td><td>데이터 대시보드</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight">마테크 가치는 툴이 아닌 사람의 이해도에서 결정된다. 의사가 의료기기를 다루듯, 마케터의 전문성이 솔루션의 가치를 이끌어낸다.</div>
+  </div>
+
+
+  <!-- ── 8. 면접 핵심 ── -->
+  <div class="section" id="sec-interview">
+    <div class="section-header">
+      <div class="section-icon">🎯</div>
+      <h2>면접 핵심 포인트<span>용어 정리 + 예상 질문 대비</span></h2>
+    </div>
+
+    <h3>반드시 알아야 할 핵심 용어</h3>
+    <div class="kv"><span class="k">마테크 (Martech)</span><span class="v">Marketing + Technology. 마케팅 기술 솔루션의 통칭</span></div>
+    <div class="kv"><span class="k">풀퍼널 (Full Funnel)</span><span class="v">고객 인지부터 구매까지 모든 단계를 아우르는 마케팅 전략</span></div>
+    <div class="kv"><span class="k">어트리뷰션 (Attribution)</span><span class="v">어떤 광고/채널이 전환에 기여했는지 측정</span></div>
+    <div class="kv"><span class="k">세그멘테이션 (Segmentation)</span><span class="v">유저를 특성에 따라 그룹화</span></div>
+    <div class="kv"><span class="k">개인화 (Personalization)</span><span class="v">유저별 맞춤 콘텐츠·메시지 제공</span></div>
+    <div class="kv"><span class="k">온보딩 (Onboarding)</span><span class="v">신규 유저가 서비스를 이해하고 핵심 가치를 경험하도록 안내</span></div>
+    <div class="kv"><span class="k">아하 모먼트 (Aha Moment)</span><span class="v">유저가 서비스의 핵심 가치를 처음 경험하는 순간</span></div>
+    <div class="kv"><span class="k">택소노미 (Taxonomy)</span><span class="v">데이터 분류 체계. 이벤트·속성 설계 문서</span></div>
+    <div class="kv"><span class="k">1st Party Data</span><span class="v">자사가 직접 수집한 고객 데이터. 쿠키 규제에 영향받지 않음</span></div>
+    <div class="kv"><span class="k">퍼널 (Funnel)</span><span class="v">유저가 특정 전환 단계를 거치는 흐름</span></div>
+    <div class="kv"><span class="k">B2B 마케팅</span><span class="v">기업을 대상으로 한 마케팅. 긴 의사결정 주기, 다수의 이해관계자</span></div>
+
+    <h3>마티니 면접 예상 질문 대비</h3>
+    <ul class="custom">
+      <li><strong>'Braze와 다른 CRM 솔루션의 차이는?'</strong><br>→ Canvas 자동화 수준, AI 통합 깊이, 글로벌 안정성, 카카오톡 연동</li>
+      <li><strong>'Amplitude를 왜 쓰나요?'</strong><br>→ 유입 이후 서비스 내 행동 분석, 리텐션/코호트 분석에 강점. GA는 UA 중심</li>
+      <li><strong>'AppsFlyer가 필요한 이유?'</strong><br>→ iOS ATT, SKAN 등 개인정보 규제로 앱 마케팅 성과 측정이 어려워졌을 때 MMP가 데이터 사각지대 보완</li>
+      <li><strong>'CRM 마케팅을 왜 해야 하나?'</strong><br>→ 신규 유저 획득보다 기존 고객 유지가 5~25배 비용 효율적. 1st party 데이터 기반 지속 성장</li>
+      <li><strong>'마테크 솔루션의 가치는 어디서 나오나?'</strong><br>→ 툴 자체가 아닌 마케터의 이해도와 숙련도에서 결정</li>
+    </ul>
+  </div>
+
+  <p style="text-align:center; color:#ccc; font-size:12px; margin: 20px 0 40px;">마티니아이오 블로그 콘텐츠 기반 · 면접 준비용 정리본</p>
+</main>
+
+<script>
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

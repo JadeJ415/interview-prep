@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Braze 심층 학습북</title>
+<style>
+:root {
+  --primary: #FF6B35;
+  --dark: #1A1A2E;
+  --navy: #16213E;
+  --blue: #0F3460;
+  --card: #f8f9fa;
+  --text: #333;
+  --muted: #666;
+  --sidebar: 270px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Arial,sans-serif; background: #f0f2f5; color: var(--text); display: flex; }
+
+/* NAV */
+nav { width: var(--sidebar); background: var(--dark); position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; padding: 0; z-index: 100; }
+.nav-logo { padding: 24px 20px; background: var(--primary); }
+.nav-logo h1 { color: #fff; font-size: 18px; font-weight: 800; }
+.nav-logo p { color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 4px; }
+nav ul { list-style: none; padding: 16px 0; }
+nav ul li a { display: flex; align-items: center; gap: 10px; padding: 10px 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: all 0.2s; border-left: 3px solid transparent; }
+nav ul li a:hover, nav ul li a.active { color: #fff; background: rgba(255,255,255,0.05); border-left-color: var(--primary); }
+nav ul li a .icon { font-size: 16px; }
+
+/* MAIN */
+main { margin-left: var(--sidebar); flex: 1; padding: 40px 48px; max-width: 1040px; }
+
+/* HERO */
+.hero { background: linear-gradient(135deg, var(--dark) 0%, #FF6B35 100%); border-radius: 16px; padding: 48px 44px; color: #fff; margin-bottom: 36px; position: relative; overflow: hidden; }
+.hero::before { content: 'BRAZE'; position: absolute; right: -20px; top: -20px; font-size: 120px; font-weight: 900; opacity: 0.06; letter-spacing: -5px; }
+.hero h1 { font-size: 32px; font-weight: 900; margin-bottom: 10px; }
+.hero .subtitle { font-size: 15px; opacity: 0.8; line-height: 1.7; }
+.hero .stats { display: flex; gap: 32px; margin-top: 28px; }
+.hero .stat { text-align: center; }
+.hero .stat .num { font-size: 28px; font-weight: 800; }
+.hero .stat .label { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+
+/* SECTION */
+.section { background: #fff; border-radius: 14px; padding: 36px 40px; margin-bottom: 24px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+.section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #fff0eb; }
+.section-title .icon { width: 40px; height: 40px; background: linear-gradient(135deg,#FF6B35,#FF8C61); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.section-title h2 { font-size: 20px; font-weight: 800; color: var(--dark); }
+.section-title .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+h3 { font-size: 14px; font-weight: 700; color: var(--blue); margin: 22px 0 10px; padding-left: 12px; border-left: 3px solid var(--primary); }
+p { font-size: 14px; line-height: 1.8; color: var(--muted); margin-bottom: 12px; }
+
+/* CARDS GRID */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 14px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin: 14px 0; }
+.card { background: var(--card); border: 1px solid #eee; border-radius: 10px; padding: 18px; }
+.card .card-label { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.card .card-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+.card .card-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* LIST */
+ul.list { list-style: none; margin: 10px 0; }
+ul.list li { font-size: 14px; color: var(--muted); padding: 8px 0 8px 20px; position: relative; border-bottom: 1px solid #f5f5f5; line-height: 1.7; }
+ul.list li:last-child { border-bottom: none; }
+ul.list li::before { content:'▸'; color: var(--primary); position: absolute; left: 0; top: 8px; }
+ul.list li strong { color: var(--dark); }
+
+/* HIGHLIGHT */
+.tip { background: #fff6f2; border-left: 4px solid var(--primary); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; font-size: 13.5px; color: #7a3520; line-height: 1.7; }
+.tip::before { content: '💡 '; }
+.note { background: #f0f4ff; border-left: 4px solid #4a6cf7; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; font-size: 13.5px; color: #1e3a8a; line-height: 1.7; }
+.note::before { content: '📌 '; }
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+th { background: var(--dark); color: #fff; padding: 12px 16px; text-align: left; font-weight: 600; }
+th:first-child { border-radius: 8px 0 0 0; }
+th:last-child { border-radius: 0 8px 0 0; }
+td { padding: 11px 16px; border-bottom: 1px solid #f0f0f0; color: var(--muted); line-height: 1.6; vertical-align: top; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* STEP FLOW */
+.flow { display: flex; flex-direction: column; gap: 0; margin: 14px 0; }
+.flow-item { display: flex; gap: 16px; align-items: flex-start; }
+.flow-left { display: flex; flex-direction: column; align-items: center; }
+.flow-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.flow-line { width: 2px; flex: 1; background: #f0d0c0; min-height: 24px; margin: 4px 0; }
+.flow-content { padding: 6px 0 20px; }
+.flow-content h4 { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+.flow-content p { margin: 0; font-size: 13px; }
+
+/* AI CARD */
+.ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.ai-card { border-radius: 12px; padding: 20px; color: #fff; }
+.ai-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+.ai-card p { font-size: 13px; opacity: 0.88; line-height: 1.6; margin: 0; }
+.ai-card .example { margin-top: 10px; background: rgba(255,255,255,0.12); border-radius: 6px; padding: 8px 12px; font-size: 12px; }
+
+/* BADGE */
+.badge { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-right: 4px; }
+.badge-orange { background: #fff0eb; color: var(--primary); }
+.badge-blue { background: #e8f0fe; color: #1967d2; }
+.badge-green { background: #e8f5e9; color: #2e7d32; }
+
+/* COMPARISON */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 12px; overflow: hidden; margin: 14px 0; }
+.vs-col { padding: 20px; }
+.vs-col h4 { font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.vs-col ul { list-style: none; }
+.vs-col ul li { font-size: 13px; padding: 5px 0; line-height: 1.6; }
+.vs-col ul li::before { content: '✓ '; font-weight: 700; }
+
+/* CHANNEL ICONS */
+.channels { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.ch { background: #fff; border: 1.5px solid #eee; border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 90px; }
+.ch .ch-icon { font-size: 24px; }
+.ch .ch-name { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .grid-2, .grid-3, .grid-4, .ai-grid, .vs { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <h1>Braze 심층 학습북</h1>
+    <p>Customer Engagement Platform</p>
+  </div>
+  <ul>
+    <li><a href="#overview"><span class="icon">🏠</span>플랫폼 개요</a></li>
+    <li><a href="#canvas"><span class="icon">🗺️</span>Canvas 완전 정복</a></li>
+    <li><a href="#channels"><span class="icon">📢</span>메시지 채널</a></li>
+    <li><a href="#personalization"><span class="icon">✏️</span>개인화 엔진</a></li>
+    <li><a href="#segmentation"><span class="icon">🎯</span>세그먼테이션</a></li>
+    <li><a href="#ai"><span class="icon">🤖</span>BrazeAI 전체</a></li>
+    <li><a href="#advanced"><span class="icon">⚙️</span>고급 기능</a></li>
+    <li><a href="#compare"><span class="icon">⚖️</span>경쟁사 비교</a></li>
+    <li><a href="#interview"><span class="icon">🎙️</span>면접 대비</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Braze (브레이즈)</h1>
+  <p class="subtitle">글로벌 No.1 Customer Engagement Platform<br>2021 나스닥 상장 · 가트너 매직 쿼드런트 리더 · 전 세계 1,500+ 기업 사용</p>
+  <div class="stats">
+    <div class="stat"><div class="num">1,500+</div><div class="label">글로벌 고객사</div></div>
+    <div class="stat"><div class="num">500억+</div><div class="label">일일 메시지 발송</div></div>
+    <div class="stat"><div class="num">2021</div><div class="label">나스닥 상장</div></div>
+    <div class="stat"><div class="num">207%</div><div class="label">고객 평균 ROI (Forrester)</div></div>
+  </div>
+</div>
+
+<!-- 1. 플랫폼 개요 -->
+<div class="section" id="overview">
+  <div class="section-title">
+    <div class="icon">🏠</div>
+    <div><h2>플랫폼 개요</h2><div class="sub">Braze가 무엇인지, 왜 쓰는지</div></div>
+  </div>
+
+  <p>Braze는 고객 참여(Customer Engagement)를 위한 엔터프라이즈급 마케팅 플랫폼. 이메일, 앱 푸시, SMS, 카카오톡 등 다양한 채널에서 실시간·개인화·자동화 메시지를 운영한다.</p>
+
+  <h3>Braze의 3가지 핵심 가치</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-label">Real-time</div>
+      <div class="card-title">실시간 반응</div>
+      <div class="card-body">유저의 행동이 발생한 즉시 트리거. 장바구니 이탈 1분 후, 결제 실패 직후 등 타이밍을 놓치지 않는다.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Personalization</div>
+      <div class="card-title">1:1 개인화</div>
+      <div class="card-body">Liquid, Connected Content로 각 유저에게 완전히 다른 메시지를 발송. 이름, 최근 조회 상품, 위치까지 동적으로 삽입.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Automation</div>
+      <div class="card-title">완전 자동화</div>
+      <div class="card-body">Canvas로 온보딩, 이탈방지, 재활성화 등 복잡한 여정을 한 번 설계하면 영구 자동화.</div>
+    </div>
+  </div>
+
+  <h3>한국 주요 고객사</h3>
+  <div class="grid-4">
+    <div class="card"><div class="card-title">🫒 올리브영</div><div class="card-body">멤버십 CRM 자동화</div></div>
+    <div class="card"><div class="card-title">🥕 당근마켓</div><div class="card-body">지역 기반 개인화</div></div>
+    <div class="card"><div class="card-title">🍔 버거킹</div><div class="card-body">구매 여정 자동화</div></div>
+    <div class="card"><div class="card-title">🛒 컬리</div><div class="card-body">재구매 리텐션 캠페인</div></div>
+  </div>
+</div>
+
+<!-- 2. Canvas -->
+<div class="section" id="canvas">
+  <div class="section-title">
+    <div class="icon">🗺️</div>
+    <div><h2>Canvas 완전 정복</h2><div class="sub">고객 여정 오케스트레이션 도구</div></div>
+  </div>
+
+  <p>Canvas는 Braze의 핵심 기능. 복잡한 고객 여정을 시각적 플로우로 설계하는 도구로, 단일 캠페인(1회 발송)을 넘어 수십 개의 조건 분기와 채널을 하나의 자동화 워크플로우로 묶는다.</p>
+
+  <div class="tip">단일 캠페인 = 하나의 메시지 / Canvas = 회원가입 후 30일 전체 온보딩 여정을 자동화하는 시스템</div>
+
+  <h3>Canvas 구성 요소</h3>
+  <div class="flow">
+    <div class="flow-item">
+      <div class="flow-left"><div class="flow-circle">1</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <h4>Entry Settings (진입 조건)</h4>
+        <p>어떤 유저가 언제 Canvas에 진입할지 정의. 트리거 기반(특정 행동 시 즉시) 또는 스케줄 기반(매일 오전 9시 등). 진입 조건 필터로 세그먼트 제한 가능.</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-left"><div class="flow-circle">2</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <h4>Canvas Steps (스텝)</h4>
+        <p>Message Step(메시지 발송), Delay Step(대기), Decision Split(조건 분기), Audience Path(세그먼트 분기), Action Path(행동 기반 분기), Experiment Step(A/B 테스트), Agent Step(AI 에이전트) 등.</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-left"><div class="flow-circle">3</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <h4>Exit Criteria (이탈 조건)</h4>
+        <p>특정 조건 충족 시(구매 완료, 구독 취소 등) 유저를 Canvas에서 자동 이탈. 이미 전환한 유저에게 불필요한 메시지를 계속 보내는 것을 방지.</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-left"><div class="flow-circle">4</div></div>
+      <div class="flow-content">
+        <h4>Canvas Analytics</h4>
+        <p>스텝별 전환율, 이탈율, 수신/클릭/전환 등 모든 지표를 Canvas 단위로 확인. 어느 스텝에서 유저가 빠져나가는지 파악 가능.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>실전 Canvas 활용 예시</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label">온보딩 Canvas</div>
+      <div class="card-title">신규 회원 7일 여정</div>
+      <div class="card-body">D+0 가입 환영 이메일 → D+1 핵심 기능 앱 푸시 → D+3 첫 구매 쿠폰 → D+7 미사용 시 재유도 카카오톡</div>
+    </div>
+    <div class="card">
+      <div class="card-label">이탈 방지 Canvas</div>
+      <div class="card-title">장바구니 이탈 복구</div>
+      <div class="card-body">장바구니 담기 후 1시간 미결제 → 앱 푸시 → 24시간 미결제 → 이메일(5% 할인 쿠폰) → 구매 시 자동 이탈</div>
+    </div>
+    <div class="card">
+      <div class="card-label">재활성화 Canvas</div>
+      <div class="card-title">휴면 고객 복귀 유도</div>
+      <div class="card-body">30일 미접속 → 카카오톡 → 무반응 7일 → 이메일(개인화 상품 추천) → 반응 시 VIP 여정 이동</div>
+    </div>
+    <div class="card">
+      <div class="card-label">멤버십 Canvas</div>
+      <div class="card-title">등급 업그레이드 유도</div>
+      <div class="card-body">구매액 기준 VIP 전환 임박 → 남은 금액 알림 → 전환 완료 시 축하 메시지 + 혜택 안내</div>
+    </div>
+  </div>
+
+  <h3>2026 신규: Agent Step & Content Optimizer</h3>
+  <div class="note">Agent Step: AI 에이전트가 유저 데이터를 분석해 최적 다음 행동을 스스로 결정하는 Canvas 스텝. Content Optimizer: AI가 여러 메시지 변형을 지속적으로 테스트해 자동으로 최적 버전을 선택·배분.</div>
+</div>
+
+<!-- 3. 메시지 채널 -->
+<div class="section" id="channels">
+  <div class="section-title">
+    <div class="icon">📢</div>
+    <div><h2>메시지 채널</h2><div class="sub">Braze가 지원하는 모든 채널</div></div>
+  </div>
+
+  <div class="channels">
+    <div class="ch"><div class="ch-icon">📱</div><div class="ch-name">앱 푸시</div></div>
+    <div class="ch"><div class="ch-icon">💻</div><div class="ch-name">웹 푸시</div></div>
+    <div class="ch"><div class="ch-icon">✉️</div><div class="ch-name">이메일</div></div>
+    <div class="ch"><div class="ch-icon">💬</div><div class="ch-name">SMS/MMS</div></div>
+    <div class="ch"><div class="ch-icon">🟡</div><div class="ch-name">카카오톡</div></div>
+    <div class="ch"><div class="ch-icon">📲</div><div class="ch-name">인앱 메시지</div></div>
+    <div class="ch"><div class="ch-icon">🃏</div><div class="ch-name">Content Cards</div></div>
+    <div class="ch"><div class="ch-icon">🔗</div><div class="ch-name">Webhook</div></div>
+    <div class="ch"><div class="ch-icon">💡</div><div class="ch-name">라인(LINE)</div></div>
+  </div>
+
+  <h3>채널별 특성 비교</h3>
+  <table>
+    <thead><tr><th>채널</th><th>오픈율</th><th>특성</th><th>최적 사용 시점</th></tr></thead>
+    <tbody>
+      <tr><td>앱 푸시</td><td>4~8%</td><td>즉각적, 앱 설치 필요</td><td>실시간 이벤트, 빠른 프로모션</td></tr>
+      <tr><td>이메일</td><td>20~30%</td><td>긴 콘텐츠, 클릭 추적</td><td>뉴스레터, 상세 안내, 영수증</td></tr>
+      <tr><td>카카오톡</td><td>40~60%</td><td>한국 필수 채널, 높은 신뢰도</td><td>결제 확인, 배송 알림, 쿠폰</td></tr>
+      <tr><td>인앱 메시지</td><td>60~90%</td><td>앱 열람 시에만 노출</td><td>온보딩 가이드, 신기능 소개</td></tr>
+      <tr><td>Content Cards</td><td>지속 노출</td><td>앱 내 피드 형태 유지</td><td>개인화 추천, 공지사항</td></tr>
+      <tr><td>SMS</td><td>90%+</td><td>비용 높음, 간결해야 함</td><td>중요 알림, OTP, 긴급 공지</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">Intelligent Channel: Braze AI가 각 유저의 채널 반응 이력을 분석해 가장 잘 반응하는 채널로 자동 발송하는 기능.</div>
+</div>
+
+<!-- 4. 개인화 -->
+<div class="section" id="personalization">
+  <div class="section-title">
+    <div class="icon">✏️</div>
+    <div><h2>개인화 엔진</h2><div class="sub">Liquid · Connected Content · Catalogs</div></div>
+  </div>
+
+  <h3>Liquid 템플릿</h3>
+  <p>Shopify가 개발한 오픈소스 템플릿 언어. Braze에서 유저 속성, 커스텀 속성, 이벤트 프로퍼티를 메시지에 동적으로 삽입.</p>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label">기본 삽입</div>
+      <div class="card-title">유저 이름 / 속성 삽입</div>
+      <div class="card-body"><code>안녕하세요, {{'{'}}{'{'}first_name{'}'}{{'}'}}님! 오늘도 좋은 하루 되세요.</code><br><br>회원 등급, 적립금, 최근 구매일 등 모든 유저 속성을 그대로 삽입 가능.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">조건 분기</div>
+      <div class="card-title">if/else 로직으로 메시지 분기</div>
+      <div class="card-body">VIP 등급이면 "특별 혜택", 일반이면 "업그레이드 안내"처럼 하나의 메시지 템플릿으로 수백 가지 버전 생성.</div>
+    </div>
+  </div>
+
+  <h3>Connected Content</h3>
+  <p>발송 시점에 외부 API를 실시간으로 호출해 최신 데이터를 메시지에 삽입. 날씨, 재고, 실시간 가격, 개인화 추천 등.</p>
+  <div class="tip">예시: 메시지 발송 시 추천 API를 호출해 각 유저에게 맞는 상품 3개를 실시간으로 삽입. 재고 0인 상품은 자동으로 다음 상품으로 대체.</div>
+
+  <h3>Catalogs (카탈로그)</h3>
+  <p>상품, 이벤트, 콘텐츠 데이터를 Braze에 업로드해 Liquid로 참조. Connected Content보다 빠르고 API 부하 없음. 대규모 상품 개인화 추천에 적합.</p>
+</div>
+
+<!-- 5. 세그먼테이션 -->
+<div class="section" id="segmentation">
+  <div class="section-title">
+    <div class="icon">🎯</div>
+    <div><h2>세그먼테이션</h2><div class="sub">Segments · Segment Extension · CDI Segments</div></div>
+  </div>
+
+  <h3>일반 세그먼트</h3>
+  <p>유저 속성, 행동 이력, 디바이스 정보 등 수백 가지 필터를 조합해 타겟 세그먼트 정의. 최대 30일 이내 행동 데이터 기준.</p>
+
+  <h3>Segment Extension (세그먼트 익스텐션)</h3>
+  <div class="grid-2">
+    <div class="card" style="border-color:#FF6B35; border-width:2px;">
+      <div class="card-label">일반 세그먼트</div>
+      <div class="card-title">최대 30일 조회</div>
+      <div class="card-body">지난 30일간 패딩 카테고리를 조회한 유저<br><br>Data Point 차감 O</div>
+    </div>
+    <div class="card" style="border-color:#FF6B35; border-width:2px;">
+      <div class="card-label">Segment Extension ✨</div>
+      <div class="card-title">최대 2년(730일) 조회</div>
+      <div class="card-body">지난 1년간 패딩 카테고리를 구매한 유저<br><br>Data Point 차감 X · 별도 요청 불필요</div>
+    </div>
+  </div>
+  <div class="tip">Extension 활용 예: 작년 겨울 시즌 구매자 세그먼트를 만들어 이번 시즌 선 공개 캠페인 타겟으로 활용.</div>
+
+  <h3>CDI Segments (Cloud Data Ingestion)</h3>
+  <p>데이터 웨어하우스(Snowflake, BigQuery 등)의 데이터를 Braze로 복사하지 않고 직접 세그먼트로 참조하는 제로카피(Zero-Copy) 기능. 2026년 16.6억 건의 제로카피 업데이트 달성.</p>
+  <div class="note">Zero-Copy Canvas Trigger: 웨어하우스 데이터 변경 시(예: 배송 상태 변경) 자동으로 Canvas를 트리거. 데이터 복사 없이 실시간 연동.</div>
+</div>
+
+<!-- 6. BrazeAI -->
+<div class="section" id="ai">
+  <div class="section-title">
+    <div class="icon">🤖</div>
+    <div><h2>BrazeAI 전체 기능</h2><div class="sub">4가지 AI 유형 + 최신 기능</div></div>
+  </div>
+
+  <div class="ai-grid">
+    <div class="ai-card" style="background: linear-gradient(135deg,#1a237e,#3949ab);">
+      <h4>🎨 Generative (생성형 AI)</h4>
+      <p>카피, 이미지, SQL 쿼리를 AI가 자동 생성.</p>
+      <div class="example">AI Copywriting: 메시지 초안을 AI가 생성, 마케터가 편집<br>AI Image Generator: 캠페인 이미지 자동 생성<br>Query Builder: 자연어로 SQL 세그먼트 쿼리 생성</div>
+    </div>
+    <div class="ai-card" style="background: linear-gradient(135deg,#880e4f,#c2185b);">
+      <h4>🔮 Predictive (예측 AI)</h4>
+      <p>과거 행동 데이터로 미래를 예측해 선제 대응.</p>
+      <div class="example">Predictive Churn: 이탈 가능성 높은 유저 사전 예측 → 이탈 전 프로모션 발송<br>Predictive Events: 구매 가능성 예측 → 적시 메시지</div>
+    </div>
+    <div class="ai-card" style="background: linear-gradient(135deg,#1b5e20,#388e3c);">
+      <h4>🔍 Pattern Matching (패턴 탐지)</h4>
+      <p>개별 유저의 행동 패턴을 학습해 최적 타이밍 결정.</p>
+      <div class="example">Intelligent Timing: 각 유저가 메시지를 가장 많이 여는 시간대에 자동 발송<br>Intelligent Channel: 각 유저가 가장 반응하는 채널로 자동 선택</div>
+    </div>
+    <div class="ai-card" style="background: linear-gradient(135deg,#bf360c,#e64a19);">
+      <h4>⚡ Optimization (최적화 AI)</h4>
+      <p>여러 메시지 변형 중 최고 성과를 자동 결정·배분.</p>
+      <div class="example">Selection Optimization: A/B 테스트 없이 AI가 지속적으로 최고 버전 배분<br>BrazeAI Decisioning Studio™: 모든 KPI 최적화 자동 의사결정</div>
+    </div>
+  </div>
+
+  <h3>2026 신규: BrazeAI Operator™</h3>
+  <div class="note">자연어 대화형 인터페이스. "지난달 이탈률이 높았던 세그먼트에 재활성화 캠페인 만들어줘"라고 입력하면 Operator가 분석~캠페인 설계까지 자동 처리.</div>
+</div>
+
+<!-- 7. 고급 기능 -->
+<div class="section" id="advanced">
+  <div class="section-title">
+    <div class="icon">⚙️</div>
+    <div><h2>고급 기능</h2><div class="sub">Frequency Capping · Rate Limiting · A/B Test</div></div>
+  </div>
+
+  <h3>Frequency Capping (주파수 제한)</h3>
+  <p>특정 기간 동안 유저가 받는 메시지 수를 채널별로 제한하는 기능. 메시지 피로도(Message Fatigue) 방지.</p>
+  <div class="grid-3">
+    <div class="card"><div class="card-label">설정 예시</div><div class="card-body">앱 푸시: 하루 최대 3개<br>이메일: 주 최대 2개<br>SMS: 월 최대 4개</div></div>
+    <div class="card"><div class="card-label">우선순위</div><div class="card-body">채널별 캡 초과 시 우선순위 낮은 캠페인부터 제외. 트랜잭션 메시지는 캡 예외 설정 가능.</div></div>
+    <div class="card"><div class="card-label">비즈니스 임팩트</div><div class="card-body">'푸시 너무 많다' VOC 감소, 수신 거부율 하락, 장기적 채널 신뢰도 유지.</div></div>
+  </div>
+
+  <h3>A/B 테스트 & Multivariate Test</h3>
+  <ul class="list">
+    <li><strong>A/B 테스트</strong>: 메시지 내용, 제목, 발송 시간, 채널 등을 변수로 테스트. 통계적 유의성 자동 계산.</li>
+    <li><strong>다변량 테스트</strong>: 여러 변수를 동시에 테스트. 최적 조합 자동 도출.</li>
+    <li><strong>Winning Variant</strong>: 일정 기간 후 성과가 가장 좋은 변형을 나머지 유저에게 자동 발송.</li>
+    <li><strong>Personalized Variant</strong>: AI가 각 유저에게 가장 효과적인 변형을 개인별로 배분.</li>
+  </ul>
+
+  <h3>Rate Limiting</h3>
+  <p>한 번에 너무 많은 메시지를 발송해 서버 과부하나 유저 UX 저하를 막는 발송 속도 제어 기능. 예) 1분에 최대 10만 건 발송 설정.</p>
+</div>
+
+<!-- 8. 경쟁사 비교 -->
+<div class="section" id="compare">
+  <div class="section-title">
+    <div class="icon">⚖️</div>
+    <div><h2>경쟁사 비교</h2><div class="sub">Braze vs Insider vs Klaviyo vs MoEngage</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>항목</th><th>Braze</th><th>Insider</th><th>Klaviyo</th><th>MoEngage</th></tr></thead>
+    <tbody>
+      <tr><td>주요 강점</td><td>실시간성, AI 깊이, 엔터프라이즈 안정성</td><td>예측 AI, 웹 개인화 강점</td><td>이메일·SMS, 이커머스 특화</td><td>모바일 푸시, 아시아 시장</td></tr>
+      <tr><td>Canvas/Journey</td><td>최고 수준. 다단계 분기·AI 통합</td><td>있음 (Architect)</td><td>기본적인 플로우</td><td>있음 (Flows)</td></tr>
+      <tr><td>AI 기능</td><td>BrazeAI: 예측·생성·최적화 전부</td><td>예측 AI 강함</td><td>제한적</td><td>있음</td></tr>
+      <tr><td>카카오톡 연동</td><td>O (한국 필수 지원)</td><td>△</td><td>X</td><td>△</td></tr>
+      <tr><td>적합 규모</td><td>중견~대기업 (엔터프라이즈)</td><td>중견~대기업</td><td>중소~중견 이커머스</td><td>중소~중견</td></tr>
+      <tr><td>가격대</td><td>프리미엄</td><td>프리미엄</td><td>중간</td><td>중간</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">마티니아이오가 Braze를 파트너로 선택한 이유: 엔터프라이즈급 안정성 + AI 통합 수준 + 한국 필수 채널(카카오톡) 지원 + 지속적인 기능 업데이트</div>
+</div>
+
+<!-- 9. 면접 대비 -->
+<div class="section" id="interview">
+  <div class="section-title">
+    <div class="icon">🎙️</div>
+    <div><h2>면접 대비 핵심 Q&A</h2><div class="sub">마티니아이오 면접에서 나올 수 있는 Braze 질문</div></div>
+  </div>
+
+  <ul class="list">
+    <li><strong>Q. Braze Canvas와 단일 캠페인의 차이는?</strong><br>단일 캠페인은 1회성 메시지 발송. Canvas는 여러 스텝·채널·조건 분기를 묶어 고객 여정 전체를 자동화하는 도구. 온보딩, 이탈방지, 재활성화 등 복잡한 여정을 설계할 때 Canvas를 사용.</li>
+    <li><strong>Q. Frequency Capping이 왜 중요한가?</strong><br>메시지 과다 발송 → 수신 거부율 상승 → 채널 신뢰도 하락 → 장기적으로 CRM 효율 저하. 캡 설정으로 메시지 피로도를 방지하고 채널 건강성을 유지.</li>
+    <li><strong>Q. Segment Extension을 언제 써야 하나?</strong><br>일반 세그먼트 필터의 30일 한계를 넘어야 할 때. 예: 작년 겨울 구매자 대상 이번 시즌 캠페인, 6개월 이상 미구매 휴면 고객 정의 등.</li>
+    <li><strong>Q. Liquid와 Connected Content의 차이는?</strong><br>Liquid: Braze 내 유저 데이터를 메시지에 동적 삽입. Connected Content: 발송 시점에 외부 API를 실시간 호출해 데이터 삽입. 실시간 재고, 날씨, 개인화 추천 등은 Connected Content가 필요.</li>
+    <li><strong>Q. BrazeAI의 4가지 유형을 설명하라.</strong><br>① 생성(Generative): 카피·이미지·쿼리 자동 생성 ② 예측(Predictive): 이탈·구매 가능성 예측 ③ 패턴매칭(Pattern Matching): 개인별 최적 타이밍·채널 탐지 ④ 최적화(Optimization): 최고 성과 메시지 변형 자동 배분</li>
+  </ul>
+</div>
+
+<p style="text-align:center;color:#ccc;font-size:12px;margin:20px 0 40px;">Braze 심층 학습북 · 마티니아이오 면접 준비용</p>
+</main>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('nav a');
+const obs = new IntersectionObserver(e => {
+  e.forEach(en => { if(en.isIntersecting) { links.forEach(a=>a.classList.remove('active')); const l=document.querySelector(`nav a[href="#${en.target.id}"]`); if(l) l.classList.add('active'); }});
+}, {threshold:0.3});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

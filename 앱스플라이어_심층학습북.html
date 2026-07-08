@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppsFlyer 심층 학습북</title>
+<style>
+:root {
+  --primary: #00B5D8;
+  --dark: #0D1B2A;
+  --teal: #007A99;
+  --green: #059669;
+  --warn: #D97706;
+  --card: #F8FAFC;
+  --text: #334155;
+  --muted: #64748B;
+  --sidebar: 270px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Arial,sans-serif; background: #f0f4f8; color: var(--text); display: flex; }
+
+nav { width: var(--sidebar); background: var(--dark); position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 100; }
+.nav-logo { padding: 24px 20px; background: var(--teal); }
+.nav-logo h1 { color: #fff; font-size: 18px; font-weight: 800; }
+.nav-logo p { color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 4px; }
+nav ul { list-style: none; padding: 16px 0; }
+nav ul li a { display: flex; align-items: center; gap: 10px; padding: 10px 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: all 0.2s; border-left: 3px solid transparent; }
+nav ul li a:hover, nav ul li a.active { color: #fff; background: rgba(255,255,255,0.05); border-left-color: var(--primary); }
+
+main { margin-left: var(--sidebar); flex: 1; padding: 40px 48px; max-width: 1040px; }
+
+.hero { background: linear-gradient(135deg, var(--dark) 0%, #007A99 100%); border-radius: 16px; padding: 48px 44px; color: #fff; margin-bottom: 36px; position: relative; overflow: hidden; }
+.hero::before { content: 'MMP'; position: absolute; right: -20px; top: -20px; font-size: 130px; font-weight: 900; opacity: 0.06; }
+.hero h1 { font-size: 32px; font-weight: 900; margin-bottom: 10px; }
+.hero p { font-size: 15px; opacity: 0.8; line-height: 1.7; }
+.hero .stats { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
+.hero .stat .num { font-size: 26px; font-weight: 800; }
+.hero .stat .label { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+
+.section { background: #fff; border-radius: 14px; padding: 36px 40px; margin-bottom: 24px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+.section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #E0F7FA; }
+.section-title .icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--teal), var(--primary)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.section-title h2 { font-size: 20px; font-weight: 800; color: var(--dark); }
+.section-title .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+h3 { font-size: 14px; font-weight: 700; color: var(--teal); margin: 22px 0 10px; padding-left: 12px; border-left: 3px solid var(--primary); }
+p { font-size: 14px; line-height: 1.8; color: var(--muted); margin-bottom: 12px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 14px 0; }
+.card { background: var(--card); border: 1px solid #E2E8F0; border-radius: 10px; padding: 18px; }
+.card .card-label { font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.card .card-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+.card .card-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+ul.list { list-style: none; margin: 10px 0; }
+ul.list li { font-size: 14px; color: var(--muted); padding: 8px 0 8px 20px; position: relative; border-bottom: 1px solid #f5f5f5; line-height: 1.7; }
+ul.list li:last-child { border-bottom: none; }
+ul.list li::before { content:'▸'; color: var(--primary); position: absolute; left: 0; top: 8px; }
+ul.list li strong { color: var(--dark); }
+
+.tip { background: #E0F7FA; border-left: 4px solid var(--primary); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; font-size: 13.5px; color: #006064; line-height: 1.7; }
+.tip::before { content: '💡 '; }
+.warn { background: #FFFBEB; border-left: 4px solid var(--warn); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; font-size: 13.5px; color: #78350f; line-height: 1.7; }
+.warn::before { content: '⚠️ '; }
+.note { background: #ECFDF5; border-left: 4px solid var(--green); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; font-size: 13.5px; color: #064e3b; line-height: 1.7; }
+.note::before { content: '✅ '; }
+
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+th { background: var(--dark); color: #fff; padding: 12px 16px; text-align: left; font-weight: 600; }
+th:first-child { border-radius: 8px 0 0 0; }
+th:last-child { border-radius: 0 8px 0 0; }
+td { padding: 11px 16px; border-bottom: 1px solid #f0f0f0; color: var(--muted); line-height: 1.6; vertical-align: top; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* attribution flow */
+.attr-flow { display: flex; align-items: center; gap: 0; margin: 14px 0; flex-wrap: wrap; }
+.attr-step { background: #E0F7FA; border: 2px solid var(--primary); border-radius: 10px; padding: 14px 16px; text-align: center; min-width: 110px; }
+.attr-step .step-icon { font-size: 24px; }
+.attr-step .step-name { font-size: 12px; font-weight: 700; color: var(--dark); margin-top: 6px; }
+.attr-arrow { font-size: 24px; color: var(--primary); padding: 0 8px; }
+
+/* privacy bars */
+.priv-bars { margin: 14px 0; }
+.priv-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.priv-label { font-size: 13px; font-weight: 600; color: var(--dark); min-width: 80px; }
+.priv-bar { height: 28px; border-radius: 6px; display: flex; align-items: center; padding: 0 12px; color: #fff; font-size: 12px; font-weight: 700; }
+.priv-note { font-size: 12px; color: var(--muted); }
+
+.badge { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-right: 4px; }
+.badge-teal { background: #E0F7FA; color: var(--teal); }
+.badge-warn { background: #FEF3C7; color: var(--warn); }
+.badge-green { background: #D1FAE5; color: var(--green); }
+
+@media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr;} .attr-flow{gap:4px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <h1>AppsFlyer 심층 학습북</h1>
+    <p>Mobile Measurement Partner</p>
+  </div>
+  <ul>
+    <li><a href="#overview">🏠 MMP란?</a></li>
+    <li><a href="#attribution">🎯 어트리뷰션 완전 이해</a></li>
+    <li><a href="#privacy">🔒 프라이버시 위기</a></li>
+    <li><a href="#skan">📱 iOS SKAN 대응</a></li>
+    <li><a href="#features">⚙️ 핵심 기능 전체</a></li>
+    <li><a href="#deeplink">🔗 딥링크</a></li>
+    <li><a href="#fraud">🛡️ 어드 프로드 방지</a></li>
+    <li><a href="#datalocker">💾 Data Locker</a></li>
+    <li><a href="#compare">⚖️ 경쟁사 비교</a></li>
+    <li><a href="#interview">🎙️ 면접 대비</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<div class="hero">
+  <h1>AppsFlyer (앱스플라이어)</h1>
+  <p>글로벌 No.1 MMP (Mobile Measurement Partner)<br>2026년 6월 Google·Meta·Moloco·Unity 27억 달러 밸류에이션 투자 유치</p>
+  <div class="stats">
+    <div class="stat"><div class="num">$2.7B</div><div class="label">2026 기업 밸류</div></div>
+    <div class="stat"><div class="num">12,000+</div><div class="label">글로벌 고객사</div></div>
+    <div class="stat"><div class="num">207%</div><div class="label">고객 평균 ROI</div></div>
+    <div class="stat"><div class="num">35%</div><div class="label">iOS ATT 동의율 (2025)</div></div>
+  </div>
+</div>
+
+<!-- 1. MMP 개요 -->
+<div class="section" id="overview">
+  <div class="section-title">
+    <div class="icon">🏠</div>
+    <div><h2>MMP란?</h2><div class="sub">Mobile Measurement Partner 개념 완전 이해</div></div>
+  </div>
+
+  <p><strong>MMP(Mobile Measurement Partner)</strong>는 모바일 앱 마케팅의 성과를 측정하고 어트리뷰션(Attribution)을 분석하는 독립적 제3자 솔루션.</p>
+
+  <div class="tip">왜 '독립적 제3자'가 중요한가? 광고 플랫폼(메타, 구글)이 자신들의 광고 성과를 직접 측정하면 신뢰도가 없다. MMP는 중립적 입장에서 어떤 광고·채널이 실제로 성과를 냈는지 객관적으로 측정한다.</div>
+
+  <h3>MMP가 해결하는 문제</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-label">문제 1</div>
+      <div class="card-title">어떤 광고가 효과적인가?</div>
+      <div class="card-body">메타 광고, 구글 UA, 애플 서치애즈, 인플루언서 등 여러 채널을 동시에 운영할 때, 어디서 유입된 유저가 실제 구매까지 이어졌는지 측정이 필요.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">문제 2</div>
+      <div class="card-title">광고비를 어디에 써야 하나?</div>
+      <div class="card-body">채널별 ROAS, CPI, LTV를 정확히 측정해야 예산 배분 최적화 가능. MMP 없이는 각 광고 플랫폼의 자체 보고서를 믿을 수밖에 없고, 이는 중복 집계로 왜곡됨.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">문제 3</div>
+      <div class="card-title">광고 사기(Ad Fraud)를 막아라</div>
+      <div class="card-body">가짜 클릭, 봇 설치, SDK 스푸핑 등 광고비를 갉아먹는 사기를 실시간으로 탐지·차단. MMP 없이는 광고비의 상당 부분이 사기에 낭비됨.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. 어트리뷰션 -->
+<div class="section" id="attribution">
+  <div class="section-title">
+    <div class="icon">🎯</div>
+    <div><h2>어트리뷰션 완전 이해</h2><div class="sub">Attribution: 전환의 공로를 어디에 돌리는가</div></div>
+  </div>
+
+  <p><strong>어트리뷰션(Attribution)</strong> = "이 유저가 어떤 광고·채널을 통해 앱을 설치했는가" 또는 "어떤 광고를 보고 구매했는가"를 추적·분석하는 것.</p>
+
+  <h3>어트리뷰션 작동 원리</h3>
+  <div class="attr-flow">
+    <div class="attr-step"><div class="step-icon">👀</div><div class="step-name">광고 노출</div></div>
+    <div class="attr-arrow">→</div>
+    <div class="attr-step"><div class="step-icon">👆</div><div class="step-name">광고 클릭</div></div>
+    <div class="attr-arrow">→</div>
+    <div class="attr-step"><div class="step-icon">📥</div><div class="step-name">앱 설치</div></div>
+    <div class="attr-arrow">→</div>
+    <div class="attr-step"><div class="step-icon">🎯</div><div class="step-name">인앱 이벤트</div></div>
+    <div class="attr-arrow">→</div>
+    <div class="attr-step" style="background:#D1FAE5;border-color:var(--green)"><div class="step-icon">📊</div><div class="step-name">어트리뷰션 결정</div></div>
+  </div>
+
+  <h3>어트리뷰션 모델 종류</h3>
+  <table>
+    <thead><tr><th>모델</th><th>방식</th><th>특징</th><th>사용 시점</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-teal">Last Touch</span></td>
+        <td>마지막 터치포인트에 100% 기여</td>
+        <td>AppsFlyer 기본값. 가장 단순하고 명확.</td>
+        <td>대부분의 UA 캠페인 측정</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-teal">First Touch</span></td>
+        <td>첫 터치포인트에 100% 기여</td>
+        <td>인지 단계 광고 효과 측정에 유용.</td>
+        <td>브랜드 캠페인 효과 측정</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-warn">Multi-Touch</span></td>
+        <td>여러 터치포인트에 분산 기여</td>
+        <td>Linear, Time Decay 등 다양한 방식. 복잡하지만 현실적.</td>
+        <td>복잡한 멀티채널 캠페인</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-green">Incrementality</span></td>
+        <td>광고 없었어도 일어났을 전환 제거</td>
+        <td>2025년 AppsFlyer 신규 기능. 광고의 진짜 증분 효과만 측정.</td>
+        <td>광고 효율 정밀 측정</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>어트리뷰션 윈도우</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label">Click-through Attribution Window</div>
+      <div class="card-title">클릭 후 N일 이내 설치</div>
+      <div class="card-body">광고를 클릭하고 N일(기본 7일) 이내에 앱을 설치하면 해당 광고에 기여 인정. 짧을수록 엄격한 측정.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">View-through Attribution Window</div>
+      <div class="card-title">광고 노출 후 N일 이내 설치</div>
+      <div class="card-body">클릭하지 않고 광고를 본 후 N일(기본 1일) 이내에 앱을 설치하면 기여 인정. 동영상 광고 효과 측정에 중요.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 프라이버시 위기 -->
+<div class="section" id="privacy">
+  <div class="section-title">
+    <div class="icon">🔒</div>
+    <div><h2>프라이버시 위기와 데이터 사각지대</h2><div class="sub">ATT · 3rd Party Cookie 제한의 임팩트</div></div>
+  </div>
+
+  <p>2021년 Apple의 ATT(App Tracking Transparency) 시행 이후 모바일 마케팅 측정 환경이 급격히 변화. 전통적인 IDFA 기반 어트리뷰션이 불가능해지면서 MMP의 역할이 더욱 중요해졌다.</p>
+
+  <h3>프라이버시 규제별 영향</h3>
+  <div class="priv-bars">
+    <div class="priv-row">
+      <div class="priv-label">iOS ATT</div>
+      <div class="priv-bar" style="width:65%;background:#ef4444;">동의율 35% (2025년 기준) — 65%는 추적 불가</div>
+      <div class="priv-note"></div>
+    </div>
+    <div class="priv-row">
+      <div class="priv-label">Android</div>
+      <div class="priv-bar" style="width:75%;background:#f97316;">구글 Privacy Sandbox 도입으로 GAID 제한 예정</div>
+      <div class="priv-note"></div>
+    </div>
+    <div class="priv-row">
+      <div class="priv-label">Web</div>
+      <div class="priv-bar" style="width:60%;background:#eab308;">3rd Party Cookie 크롬 제한 (진행 중)</div>
+      <div class="priv-note"></div>
+    </div>
+  </div>
+
+  <h3>데이터 사각지대 문제</h3>
+  <div class="warn">AppsFlyer Raw Data Report에서 개인정보 보호로 인해 제한된 데이터:<br>• Media Source 필드가 'restricted'로 표기 (추적 거부 유저)<br>• 보존 기간 만료 후 'restricted'가 'organic'으로 변경돼 유기 전환처럼 집계<br>• UA + 리타겟팅 어트리뷰션 통합 시 인앱 이벤트 중복 집계 가능</div>
+
+  <div class="tip">이것이 바로 단순 보고서 수치를 그대로 믿으면 안 되는 이유. 마티니는 데이터 파이프라인 구축과 모델링을 통해 이 사각지대를 보완하는 서비스를 제공.</div>
+</div>
+
+<!-- 4. iOS SKAN -->
+<div class="section" id="skan">
+  <div class="section-title">
+    <div class="icon">📱</div>
+    <div><h2>iOS SKAdNetwork (SKAN) 대응</h2><div class="sub">프라이버시 시대의 iOS 어트리뷰션</div></div>
+  </div>
+
+  <p><strong>SKAdNetwork(SKAN)</strong>는 Apple이 만든 프라이버시 보존형 모바일 어트리뷰션 프레임워크. ATT 동의 없이도 광고 성과를 집계 수준에서 측정 가능. 2026년 현재 iOS 측정의 핵심.</p>
+
+  <h3>SKAN 4.0 주요 개선사항</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label">이전 SKAN 1~3</div>
+      <div class="card-title">한계가 많았던 초기 버전</div>
+      <div class="card-body">• 전환값 6비트(64개 값)<br>• 포스트백 윈도우 1개 (0~24시간)<br>• 클릭 어트리뷰션만 지원<br>• 리인게이지먼트 측정 불가</div>
+    </div>
+    <div class="card" style="border-color:var(--primary);border-width:2px;">
+      <div class="card-label">SKAN 4.0 ✨ 개선점</div>
+      <div class="card-title">대폭 향상된 측정 정밀도</div>
+      <div class="card-body">• 세분화된 전환값 (Fine + Coarse)<br>• 포스트백 윈도우 3개 (0~2일, 3~7일, 8~35일)<br>• 리인게이지먼트 측정 지원<br>• Crowd Anonymity 임계값 (최소 설치 수 충족 시 포스트백)</div>
+    </div>
+  </div>
+
+  <h3>AppsFlyer의 SKAN 솔루션</h3>
+  <ul class="list">
+    <li><strong>SKAN Hub</strong>: SKAN 포스트백 수신·매핑·분석을 자동화하는 전용 대시보드</li>
+    <li><strong>Conversion Value Optimization</strong>: 비즈니스 목표에 맞게 전환값 매핑 자동 최적화</li>
+    <li><strong>Probabilistic Modeling</strong>: SKAN 데이터 + 동의 유저 데이터를 결합해 제한된 데이터 보완</li>
+    <li><strong>AI Enhanced Attribution</strong>: 2025년 신기능. 실시간 AI 행동 분석으로 클릭 플러딩 등 이상 패턴 탐지</li>
+  </ul>
+</div>
+
+<!-- 5. 핵심 기능 -->
+<div class="section" id="features">
+  <div class="section-title">
+    <div class="icon">⚙️</div>
+    <div><h2>핵심 기능 전체</h2><div class="sub">AppsFlyer가 제공하는 모든 기능</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label">UA Attribution</div>
+      <div class="card-title">유저 획득 어트리뷰션</div>
+      <div class="card-body">어떤 광고·채널·크리에이티브가 앱 설치와 인앱 이벤트(구매, 가입 등)를 만들어냈는지 채널별로 측정.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Retargeting Attribution</div>
+      <div class="card-title">리타겟팅 어트리뷰션</div>
+      <div class="card-body">기존 유저 대상 리타겟 광고 성과 측정. 재활성화된 유저의 인앱 이벤트가 어느 리타겟 캠페인에서 비롯됐는지 추적.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Audiences</div>
+      <div class="card-title">유저 세그먼트 자동 동기화</div>
+      <div class="card-body">AppsFlyer 데이터 기반으로 정의한 세그먼트를 메타, 구글, 카카오 등 광고 플랫폼에 자동 동기화. 정밀한 리타겟팅 가능.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Protect360</div>
+      <div class="card-title">어드 프로드 방지</div>
+      <div class="card-body">클릭 플러딩, 봇 설치, SDK 스푸핑 등 광고 사기를 실시간으로 탐지·차단. AI가 새로운 사기 패턴을 지속 학습.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">OneLink</div>
+      <div class="card-title">딥링크 솔루션</div>
+      <div class="card-body">단일 URL로 iOS·Android 환경에 맞게 최적 경험 제공. 앱 미설치 시 앱스토어 이동 후 설치하면 원래 목적지로 자동 이동(디퍼드 딥링크).</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Data Locker</div>
+      <div class="card-title">로우데이터 클라우드 저장</div>
+      <div class="card-body">API 한계를 넘어 모든 로우데이터를 S3, GCS 등 클라우드에 직접 저장. 사각지대 보완 및 자체 분석 가능.</div>
+    </div>
+  </div>
+
+  <h3>2025~2026 신규 기능</h3>
+  <ul class="list">
+    <li><strong>Incrementality for User Acquisition</strong>: 광고 없었어도 일어났을 전환을 제거해 광고의 진짜 증분 효과만 측정</li>
+    <li><strong>Enhanced Attribution Model</strong>: 실시간 AI로 클릭 플러딩 등 이상 패턴 탐지·제거</li>
+    <li><strong>Web-to-App Attribution</strong>: 웹에서 앱으로 전환하는 여정 전체를 단일 뷰로 추적</li>
+  </ul>
+</div>
+
+<!-- 6. 딥링크 -->
+<div class="section" id="deeplink">
+  <div class="section-title">
+    <div class="icon">🔗</div>
+    <div><h2>딥링크 (OneLink)</h2><div class="sub">단 하나의 링크로 최적 경험 제공</div></div>
+  </div>
+
+  <p>딥링크(Deep Link)는 유저를 앱의 특정 화면으로 바로 이동시키는 기술. 일반 링크는 앱의 메인 화면으로만 이동하지만, 딥링크는 특정 상품 페이지, 특정 이벤트 화면으로 직접 이동.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-label">일반 딥링크</div>
+      <div class="card-title">앱 설치 O 유저</div>
+      <div class="card-body">앱이 설치된 유저가 링크 클릭 시 앱 내 특정 화면으로 바로 이동. iOS Universal Links, Android App Links 활용.</div>
+    </div>
+    <div class="card" style="border-color:var(--primary);border-width:2px;">
+      <div class="card-label">디퍼드 딥링크 ✨</div>
+      <div class="card-title">앱 미설치 유저</div>
+      <div class="card-body">앱 미설치 유저가 딥링크 클릭 → 앱스토어 이동 → 앱 설치 → <strong>원래 목적지로 자동 이동</strong>. CRM 캠페인 전환율 대폭 향상.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">OneLink (AppsFlyer)</div>
+      <div class="card-title">iOS/Android 통합 단일 링크</div>
+      <div class="card-body">하나의 링크로 iOS는 Universal Link, Android는 App Link로 자동 분기. 이메일, 카카오톡, SNS 어디서도 동일하게 동작.</div>
+    </div>
+  </div>
+
+  <div class="tip">CRM 활용: Braze에서 이메일/카카오톡 발송 시 OneLink를 삽입하면, 앱 미설치 유저도 설치 후 캠페인 목적지로 자동 이동. 전환율 최대화.</div>
+</div>
+
+<!-- 7. 어드 프로드 -->
+<div class="section" id="fraud">
+  <div class="section-title">
+    <div class="icon">🛡️</div>
+    <div><h2>Ad Fraud 방지 (Protect360)</h2><div class="sub">광고비를 갉아먹는 사기로부터 보호</div></div>
+  </div>
+
+  <p>모바일 광고 사기는 전 세계 광고비의 약 10~20%를 낭비시키는 것으로 추정. AppsFlyer의 Protect360은 실시간으로 사기를 탐지·차단.</p>
+
+  <h3>주요 광고 사기 유형</h3>
+  <table>
+    <thead><tr><th>사기 유형</th><th>설명</th><th>탐지 방법</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>클릭 플러딩 (Click Flooding)</td>
+        <td>다량의 가짜 클릭을 발생시켜 실제 설치의 마지막 터치를 가로채는 기법</td>
+        <td>CTR이 비정상적으로 높은 패턴, 클릭-설치 시간 분포 이상 탐지</td>
+      </tr>
+      <tr>
+        <td>SDK 스푸핑</td>
+        <td>실제 앱 설치 없이 SDK 신호를 가짜로 생성해 설치 이벤트를 조작</td>
+        <td>디바이스 핑거프린트와 실제 설치 데이터 대조</td>
+      </tr>
+      <tr>
+        <td>봇/에뮬레이터</td>
+        <td>자동화된 프로그램이 가짜 클릭·설치·인앱 이벤트를 수행</td>
+        <td>행동 패턴 비정상성 탐지 (너무 규칙적인 패턴, 불가능한 이벤트 속도)</td>
+      </tr>
+      <tr>
+        <td>디바이스 팜</td>
+        <td>수백~수천 대의 실제 기기를 이용해 대규모로 가짜 설치 생성</td>
+        <td>동일 IP/위치에서 다수 기기 등록, 정상 사용 패턴 부재</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">Protect360 효과: 가짜 설치 차단 → CPI 측정 정확도 향상 → 실제 성과 기여 채널에 예산 집중 → 마케팅 ROI 극대화</div>
+</div>
+
+<!-- 8. Data Locker -->
+<div class="section" id="datalocker">
+  <div class="section-title">
+    <div class="icon">💾</div>
+    <div><h2>Data Locker (데이터 락커)</h2><div class="sub">API 한계를 넘은 로우데이터 접근</div></div>
+  </div>
+
+  <p>AppsFlyer API로는 접근할 수 없는 모든 로우데이터를 클라우드 스토리지(AWS S3, Google Cloud Storage, Azure Blob)에 직접 저장하는 기능.</p>
+
+  <h3>Data Locker로 할 수 있는 것</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label">일반 API로 불가능한 것</div>
+      <div class="card-title">Data Locker로 가능</div>
+      <div class="card-body">
+        • 1,000만 행 이상 대용량 데이터 처리<br>
+        • restricted 데이터 포함 전체 로우데이터 분석<br>
+        • 자체 BI 도구 연동 (Looker, Tableau 등)<br>
+        • 리타겟팅·UA 데이터 자체 조인 분석
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">마티니 활용 방식</div>
+      <div class="card-title">데이터 파이프라인 구축</div>
+      <div class="card-body">
+        Data Locker → 빅쿼리/스노우플레이크 → 자체 어트리뷰션 모델링 → 사각지대 보완 → 마케터가 이해하기 쉬운 대시보드로 시각화
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. 경쟁사 비교 -->
+<div class="section" id="compare">
+  <div class="section-title">
+    <div class="icon">⚖️</div>
+    <div><h2>MMP 경쟁사 비교</h2><div class="sub">AppsFlyer vs Adjust vs Airbridge</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>항목</th><th>AppsFlyer</th><th>Adjust</th><th>Airbridge (한국)</th></tr></thead>
+    <tbody>
+      <tr><td>글로벌 점유율</td><td>1위 (12,000+ 고객)</td><td>2위</td><td>국내 스타트업 특화</td></tr>
+      <tr><td>SKAN 지원</td><td>최고 수준 (Hub + 모델링)</td><td>우수</td><td>지원</td></tr>
+      <tr><td>Ad Fraud 방지</td><td>Protect360 (업계 최고)</td><td>있음</td><td>기본 수준</td></tr>
+      <tr><td>딥링크</td><td>OneLink (업계 표준)</td><td>있음</td><td>있음</td></tr>
+      <tr><td>Data Locker</td><td>O (AWS/GCS/Azure)</td><td>O</td><td>제한적</td></tr>
+      <tr><td>글로벌 파트너 수</td><td>10,000+</td><td>2,000+</td><td>제한적</td></tr>
+      <tr><td>한국 지원</td><td>서울 오피스, 한국어 지원</td><td>있음</td><td>최강 (한국 기반)</td></tr>
+      <tr><td>적합 규모</td><td>중견~대기업</td><td>중소~대기업</td><td>스타트업~중견</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 10. 면접 대비 -->
+<div class="section" id="interview">
+  <div class="section-title">
+    <div class="icon">🎙️</div>
+    <div><h2>면접 대비 핵심 Q&A</h2><div class="sub">마티니아이오 면접에서 나올 수 있는 AppsFlyer 질문</div></div>
+  </div>
+
+  <ul class="list">
+    <li><strong>Q. MMP가 왜 필요한가? 광고 플랫폼 자체 보고서로 충분하지 않나?</strong><br>광고 플랫폼(메타, 구글)은 각자의 기여도를 과대 집계하는 경향이 있다. 같은 전환을 메타도, 구글도 자신의 성과로 카운트해 전체 합산이 실제 전환보다 훨씬 많아진다. MMP는 중립적 기준으로 마지막 터치 원칙 등을 적용해 정확한 기여도를 측정.</li>
+    <li><strong>Q. iOS ATT로 인한 데이터 사각지대를 어떻게 해결하는가?</strong><br>① SKAN 4.0 활용 (ATT 동의 없이도 집계 수준 측정) ② Probabilistic Modeling (동의 유저 패턴으로 미동의 유저 추정) ③ Data Locker + 자체 모델링 ④ Incrementality (증분 효과 측정으로 실제 광고 가치 검증)</li>
+    <li><strong>Q. 디퍼드 딥링크가 CRM 마케팅에 왜 중요한가?</strong><br>이메일이나 카카오톡으로 발송한 캠페인 링크를 클릭했는데 앱이 없다면 유저는 앱스토어로 이동하고 설치 후 일반적으로 앱 메인 화면에 떨어진다. 디퍼드 딥링크는 설치 후 원래 캠페인 목적지(특정 상품, 쿠폰 화면)로 자동 이동해 전환율을 크게 높인다.</li>
+    <li><strong>Q. Data Locker를 왜 써야 하는가?</strong><br>AppsFlyer API 기본 보고서는 데이터 행 수 제한, restricted 데이터 미포함 등 한계가 있다. Data Locker로 전체 로우데이터를 클라우드에 저장하면 대용량 분석, 자체 BI 연동, 사각지대 보완 모델링 등이 가능해진다.</li>
+    <li><strong>Q. AppsFlyer와 Amplitude는 함께 어떻게 쓰는가?</strong><br>AppsFlyer: 유입 채널별 어트리뷰션(누가 어떤 광고를 통해 왔나) → Amplitude: 유입 이후 서비스 내 행동 분석(들어온 사람이 무엇을 했나). 두 데이터를 연동해 "메타 광고로 유입된 유저가 Organic 유저보다 30일 리텐션이 더 높은가"를 분석 가능.</li>
+  </ul>
+</div>
+
+<p style="text-align:center;color:#ccc;font-size:12px;margin:20px 0 40px;">AppsFlyer 심층 학습북 · 마티니아이오 면접 준비용</p>
+</main>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('nav a');
+const obs = new IntersectionObserver(e => {
+  e.forEach(en => { if(en.isIntersecting) { links.forEach(a=>a.classList.remove('active')); const l=document.querySelector(`nav a[href="#${en.target.id}"]`); if(l) l.classList.add('active'); }});
+}, {threshold:0.3});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

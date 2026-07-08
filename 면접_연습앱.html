@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>면접 연습 — 마티니아이오</title>
+<style>
+:root {
+  --bg: #0F0E1A;
+  --card: #1A1929;
+  --card2: #221F35;
+  --border: #2D2A45;
+  --text: #F0EFFF;
+  --muted: #8B87B0;
+  --p: #8B5CF6;
+  --p2: #A78BFA;
+  --green: #10B981;
+  --orange: #F59E0B;
+  --red: #EF4444;
+  --blue: #3B82F6;
+  --teal: #14B8A6;
+
+  /* 카테고리 */
+  --cat1: #8B5CF6;
+  --cat2: #3B82F6;
+  --cat3: #F59E0B;
+  --cat4: #EF4444;
+  --cat5: #10B981;
+  --cat6: #EC4899;
+  --cat7: #14B8A6;
+  --cat8: #F97316;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+/* ── 헤더 ── */
+.header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 16px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.header h1 { font-size: 15px; font-weight: 800; color: var(--p2); }
+.q-counter { font-size: 13px; color: var(--muted); font-weight: 600; }
+.q-counter span { color: var(--p2); font-weight: 800; }
+
+/* 진행 바 */
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--p), var(--p2));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* 카테고리 탭 */
+.cat-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 14px 6px;
+  background: var(--card);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 1px solid var(--border);
+}
+.cat-bar::-webkit-scrollbar { display: none; }
+.cat-btn {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  background: var(--card2);
+  color: var(--muted);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.cat-btn.active { color: #fff; }
+
+/* ── 메인 ── */
+.main { padding: 16px 14px; max-width: 520px; margin: 0 auto; }
+
+/* 질문 카드 */
+.q-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.q-card-top {
+  padding: 16px 18px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cat-badge {
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 6px;
+  padding: 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+.q-num { font-size: 11px; color: var(--muted); margin-left: auto; font-weight: 600; }
+
+.q-text {
+  padding: 12px 18px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+/* 답변 영역 */
+.answer-area {
+  margin-bottom: 14px;
+}
+.my-answer {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.my-answer-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.my-answer textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.7;
+  resize: none;
+  min-height: 90px;
+}
+.my-answer textarea::placeholder { color: var(--muted); }
+
+/* 모범답변 */
+.model-answer {
+  background: var(--card2);
+  border: 1.5px solid var(--p);
+  border-radius: 14px;
+  padding: 16px;
+  display: none;
+}
+.model-answer.visible { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.model-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--p2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.model-label .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--p2);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+.model-text {
+  font-size: 13.5px;
+  color: #D4D0F0;
+  line-height: 1.85;
+}
+.model-text p { margin-bottom: 10px; }
+.model-text p:last-child { margin-bottom: 0; }
+.model-text strong { color: var(--p2); }
+.model-text .num { color: var(--green); font-weight: 800; }
+
+.tip-box {
+  background: rgba(139,92,246,0.1);
+  border-left: 3px solid var(--p);
+  border-radius: 0 8px 8px 0;
+  padding: 9px 12px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--p2);
+  line-height: 1.65;
+}
+.tip-box::before { content: '💡 '; }
+
+/* ── 버튼 ── */
+.btn-row { display: flex; gap: 10px; }
+
+.btn-show {
+  flex: 1;
+  background: linear-gradient(135deg, var(--p), #6D28D9);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s;
+  letter-spacing: -0.2px;
+}
+.btn-show:active { opacity: 0.8; }
+.btn-show.revealed {
+  background: var(--card2);
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+}
+
+.btn-nav {
+  background: var(--card2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.btn-nav:active { opacity: 0.7; }
+.btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-nav.next-btn {
+  background: var(--card2);
+  border-color: var(--p);
+  color: var(--p2);
+}
+
+/* ── 자가평가 ── */
+.self-rate {
+  display: none;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.self-rate.visible { display: flex; }
+.self-rate-label { font-size: 12px; color: var(--muted); font-weight: 700; width: 100%; margin-bottom: 4px; }
+.rate-btn {
+  flex: 1;
+  padding: 9px 4px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--card2);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.rate-btn.good { border-color: var(--green); color: var(--green); background: rgba(16,185,129,0.08); }
+.rate-btn.ok { border-color: var(--orange); color: var(--orange); background: rgba(245,158,11,0.08); }
+.rate-btn.bad { border-color: var(--red); color: var(--red); background: rgba(239,68,68,0.08); }
+.rate-btn.selected-good { background: var(--green); color: #fff; }
+.rate-btn.selected-ok { background: var(--orange); color: #fff; }
+.rate-btn.selected-bad { background: var(--red); color: #fff; }
+
+/* ── 완료 화면 ── */
+.done-screen {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.done-screen.visible { display: block; }
+.done-emoji { font-size: 60px; margin-bottom: 16px; }
+.done-screen h2 { font-size: 22px; font-weight: 900; color: var(--p2); margin-bottom: 8px; }
+.done-screen p { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+.score-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+.score-item { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 8px; }
+.score-num { font-size: 24px; font-weight: 900; }
+.score-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.btn-restart {
+  width: 100%;
+  background: linear-gradient(135deg, var(--p), #6D28D9);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-shuffle {
+  width: 100%;
+  background: var(--card2);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 10px;
+}
+
+/* ── 미니 맵 ── */
+.minimap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 12px 14px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  position: sticky;
+  bottom: 0;
+}
+.mm-dot {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: var(--card2);
+  border: 1.5px solid var(--border);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mm-dot.current { border-color: var(--p2); color: var(--p2); background: rgba(139,92,246,0.15); }
+.mm-dot.done-good { background: rgba(16,185,129,0.2); border-color: var(--green); color: var(--green); }
+.mm-dot.done-ok { background: rgba(245,158,11,0.2); border-color: var(--orange); color: var(--orange); }
+.mm-dot.done-bad { background: rgba(239,68,68,0.2); border-color: var(--red); color: var(--red); }
+.mm-dot.done-seen { background: rgba(139,92,246,0.1); border-color: var(--p); color: var(--p2); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <h1>🎙️ 면접 연습 — 마티니아이오</h1>
+    <div class="q-counter"><span id="cur">1</span> / 50</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress" style="width:2%"></div>
+  </div>
+</div>
+
+<div class="cat-bar" id="catBar"></div>
+
+<div class="main" id="mainArea">
+  <!-- 질문 카드 -->
+  <div class="q-card" id="qCard">
+    <div class="q-card-top">
+      <span class="cat-badge" id="qBadge"></span>
+      <span class="q-num" id="qNum"></span>
+    </div>
+    <div class="q-text" id="qText"></div>
+  </div>
+
+  <!-- 내 답변 -->
+  <div class="answer-area">
+    <div class="my-answer">
+      <div class="my-answer-label">✏️ 내 답변 메모 (선택)</div>
+      <textarea id="myAnswer" placeholder="여기에 내 생각을 적어보세요..."></textarea>
+    </div>
+
+    <!-- 모범답변 -->
+    <div class="model-answer" id="modelAnswer">
+      <div class="model-label"><span class="dot"></span> 모범 답변</div>
+      <div class="model-text" id="modelText"></div>
+    </div>
+  </div>
+
+  <!-- 자가평가 -->
+  <div class="self-rate" id="selfRate">
+    <div class="self-rate-label">내 답변은 어땠나요?</div>
+    <button class="rate-btn good" onclick="rate('good')">😊 잘 했어</button>
+    <button class="rate-btn ok" onclick="rate('ok')">😅 애매해</button>
+    <button class="rate-btn bad" onclick="rate('bad')">😬 틀렸어</button>
+  </div>
+
+  <!-- 버튼 -->
+  <div class="btn-row">
+    <button class="btn-nav" id="prevBtn" onclick="go(-1)">←</button>
+    <button class="btn-show" id="showBtn" onclick="showAnswer()">모범 답변 보기</button>
+    <button class="btn-nav next-btn" id="nextBtn" onclick="go(1)">→</button>
+  </div>
+
+  <!-- 완료 화면 -->
+  <div class="done-screen" id="doneScreen">
+    <div class="done-emoji">🎉</div>
+    <h2>50문제 완료!</h2>
+    <p>수고했어요, 세진. 면접 잘 될 거예요.</p>
+    <div class="score-grid">
+      <div class="score-item">
+        <div class="score-num" id="scoreGood" style="color:var(--green)">0</div>
+        <div class="score-lbl">😊 잘했어</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num" id="scoreOk" style="color:var(--orange)">0</div>
+        <div class="score-lbl">😅 애매해</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num" id="scoreBad" style="color:var(--red)">0</div>
+        <div class="score-lbl">😬 틀렸어</div>
+      </div>
+    </div>
+    <button class="btn-restart" onclick="restart()">처음부터 다시</button>
+    <button class="btn-shuffle" onclick="shuffle()">🔀 순서 섞어서 다시</button>
+  </div>
+</div>
+
+<!-- 미니맵 -->
+<div class="minimap" id="minimap"></div>
+
+<script>
+// ══════════════════════════════════════════════════
+// 카테고리 정의
+// ══════════════════════════════════════════════════
+const CATS = [
+  { id: 'all',  label: '전체 50' },
+  { id: 'c1',   label: '자기소개·기본', color: '#8B5CF6' },
+  { id: 'c2',   label: '지원동기·회사', color: '#3B82F6' },
+  { id: 'c3',   label: '포트폴리오', color: '#F59E0B' },
+  { id: 'c4',   label: 'Braze', color: '#EF4444' },
+  { id: 'c5',   label: 'Amplitude', color: '#10B981' },
+  { id: 'c6',   label: 'AppsFlyer', color: '#EC4899' },
+  { id: 'c7',   label: '마테크·개념', color: '#14B8A6' },
+  { id: 'c8',   label: '직무·상황', color: '#F97316' },
+];
+
+// ══════════════════════════════════════════════════
+// 50문항 데이터
+// ══════════════════════════════════════════════════
+const QA = [
+
+// ── C1: 자기소개·기본 (7문항) ──────────────────
+{cat:'c1', q:'1분 자기소개를 해주세요.',
+a:`<p>저는 B2B 마케팅 분야에서 <strong>5년 5개월</strong>의 경력을 쌓아온 정세진입니다.</p>
+<p>첫 직장인 <strong>네오다임</strong>에서는 Adobe Korea, AWS, Databricks 같은 글로벌 IT 기업의 디지털 캠페인을 기획하고 운영했습니다. 이메일, 배너 광고, 카카오톡 채널, 랜딩페이지, 인플루언서 마케팅까지 직접 담당했습니다.</p>
+<p>현재는 AI 스타트업 <strong>다리소프트</strong>에서 단독 인하우스 마케터로 언론홍보, SNS, 전시 기획, 웹사이트 관리까지 전 영역을 담당하고 있습니다.</p>
+<p>마티니아이오에 지원한 이유는 제가 경험한 Adobe·AWS·Databricks 마케팅과 마티니가 판매하는 Braze·Amplitude·AppsFlyer가 같은 유형의 글로벌 기술 솔루션이기 때문입니다. 제 B2B 경험을 가장 직접적으로 기여할 수 있는 곳이라 확신합니다.</p>
+<div class="tip">경력→역할→지원동기 3부 구조. 1분 30초~2분 분량으로 연습.</div>`},
+
+{cat:'c1', q:'현재 다리소프트를 다니고 있는데, 왜 이직을 결정했나요?',
+a:`<p>다리소프트에서 마케팅 전반을 혼자 담당하면서 폭넓은 역량을 키웠습니다. 언론홍보부터 SNS, 전시, 웹사이트, 홍보물까지 전 영역을 경험했습니다.</p>
+<p>그런데 그 과정에서 <strong>더 깊이 있게 전문화하고 싶다</strong>는 방향이 생겼습니다. 특히 데이터 기반 마케팅, CRM, 마테크 영역에서 진짜 전문가가 되고 싶다는 목표가 명확해졌고, 마티니아이오가 그 환경을 제공하는 곳이라고 판단했습니다.</p>
+<p>다리소프트를 나쁘게 생각하는 것이 아니라, 제 성장 방향과 마티니가 딱 맞아서 지원하게 됐습니다.</p>
+<div class="tip">현 직장 비하 절대 금지. "성장 방향의 선택"으로 프레이밍.</div>`},
+
+{cat:'c1', q:'본인의 가장 큰 강점은 무엇인가요?',
+a:`<p>세 가지를 꼽겠습니다.</p>
+<p>첫째, <strong>기술 개념을 마케팅 언어로 번역하는 능력</strong>입니다. Adobe, AWS, Databricks의 복잡한 솔루션을 마케터·구매담당자가 이해하는 언어로 풀어내는 것을 실무에서 반복했습니다.</p>
+<p>둘째, <strong>데이터 기반 의사결정</strong>입니다. GA·GSC로 웹 분석을 하고, 그 결과로 유입 <span class="num">20%↑</span>, 전환 활동 <span class="num">50%↑</span>를 달성했습니다. Amplitude는 204시간 교육으로 학습했습니다.</p>
+<p>셋째, <strong>자기주도 실행력</strong>입니다. 다리소프트에서 단독 마케터로 모든 것을 혼자 기획하고 실행하면서 만든 성과(기사 371개, 전시 방문자 200명+)가 이를 증명합니다.</p>`},
+
+{cat:'c1', q:'본인의 약점은 무엇이고, 어떻게 보완하고 있나요?',
+a:`<p>Braze와 AppsFlyer를 직접 운영해본 경험이 없다는 것이 현재 가장 큰 약점입니다.</p>
+<p>보완 방법은 두 가지입니다. 첫째, Amplitude는 Business Analyst Course(총 <span class="num">204시간</span>, 2026년 1월)에서 실습 기반으로 학습했습니다. 둘째, Braze와 AppsFlyer는 마티니 블로그, 공식 문서, 인증 과정을 통해 핵심 개념을 숙지했습니다.</p>
+<p>솔직히 말씀드리면, 운영 경험 없이 개념을 아는 것과 실제 운영은 다릅니다. 그렇기 때문에 마티니에서 실무를 통해 빠르게 채워나가겠습니다. 기술 솔루션 마케팅 경험 덕분에 맥락 이해는 빠를 것이라 자신합니다.</p>
+<div class="tip">약점을 인정하되, 보완 중이라는 것과 입사 후 빠르게 채울 수 있다는 것을 함께.</div>`},
+
+{cat:'c1', q:'5년 경력인데 왜 주니어로 지원했나요?',
+a:`<p>마테크 운영이라는 전문 영역에서는 <strong>솔루션 운영 경험이 연차보다 중요</strong>하다고 생각합니다. Braze, Amplitude, AppsFlyer를 운영해본 적이 없다면 연차와 상관없이 출발점이 비슷합니다.</p>
+<p>다만 저는 B2B 마케팅의 맥락과 글로벌 기술 솔루션 마케팅의 실무를 알고 있는 상태에서 시작합니다. Adobe·AWS·Databricks를 마케팅해온 경험이 솔루션 운영 역량을 쌓는 속도를 훨씬 빠르게 만들 것입니다.</p>
+<p>주니어라는 포지션이 오히려 맞다고 생각한 이유는, 겸손하게 배우면서도 기존 경험을 기여할 수 있는 구조이기 때문입니다.</p>`},
+
+{cat:'c1', q:'영어 실력이 어느 정도인가요? 실제로 어떻게 활용하셨나요?',
+a:`<p>TOEIC <span class="num">940점</span>(2025년 8월 기준)이며, 비즈니스 레벨로 활용하고 있습니다.</p>
+<p>실제 활용 경험은 세 가지입니다. 첫째, 브라이먼커뮤니케이션스 PR 인턴 시절 NVIDIA, Cloudera, Infobip의 해외 본사 보도자료와 블로그를 번역·윤문했습니다. 둘째, 네오다임에서 Adobe, AWS의 글로벌 본사 영문 캠페인 가이드라인을 읽고 적용했습니다. 셋째, 다리소프트 해외 전시에서 영문 콘텐츠 제작을 담당했습니다.</p>
+<p>글로벌 파트너사의 Release Note나 공식 문서를 직접 읽고 이해하는 데 어려움이 없습니다.</p>`},
+
+{cat:'c1', q:'10년 후 어떤 마케터가 되고 싶나요?',
+a:`<p>마테크와 데이터 기반 마케팅 분야의 <strong>전략가</strong>가 되고 싶습니다.</p>
+<p>구체적으로는, 솔루션을 운영하는 것을 넘어 클라이언트의 비즈니스 문제를 마테크로 어떻게 해결할지 전략을 설계하는 역할입니다. 마티니의 Core Value인 "Define Discover & Deliver"처럼, 표면적 증상이 아닌 근본 원인을 파악하고 해결책을 제시하는 전문가입니다.</p>
+<p>마티니가 그 방향으로 성장할 수 있는 최적의 환경이라고 생각합니다. 다양한 업종의 클라이언트와 일하면서 패턴을 쌓고, 마테크 전략 전문가로 성장하고 싶습니다.</p>`},
+
+
+// ── C2: 지원동기·회사 이해 (6문항) ───────────────
+{cat:'c2', q:'왜 마티니아이오에 지원했나요?',
+a:`<p>두 가지 이유입니다.</p>
+<p>첫째, <strong>경험의 직접 연결</strong>입니다. 네오다임에서 Adobe, AWS, Databricks를 마케팅했는데, 마티니가 판매하는 Braze·Amplitude·AppsFlyer도 정확히 같은 유형의 글로벌 기술 솔루션입니다. 제 경험이 가장 직접적으로 기여할 수 있는 회사입니다.</p>
+<p>둘째, <strong>철학 공감</strong>입니다. 마티니 블로그와 홈페이지를 읽으면서 "도구가 아니라 운영이 성과를 만든다"는 메시지가 인상 깊었습니다. 마케터의 이해도와 전략이 솔루션보다 중요하다는 관점, 저도 동일하게 생각합니다.</p>
+<div class="tip">이 두 가지는 반드시 포함. "글로벌 기술 솔루션 경험" + "Orchestrate everything 철학".</div>`},
+
+{cat:'c2', q:'마티니아이오가 어떤 회사인지 설명해보세요.',
+a:`<p>마티니아이오는 Braze·Amplitude·AppsFlyer 세 솔루션을 파트너로 운영하는 <strong>풀퍼널 마케팅 에이전시</strong>입니다. 슬로건은 "Orchestrate everything" — 여러 마케팅 도구를 하나의 운영으로 묶어 성과로 연결한다는 철학입니다.</p>
+<p>단순히 솔루션을 파는 것이 아니라, 도입부터 CRM 캠페인 기획·운영·교육까지 전 과정을 함께 합니다. 특히 계약 종료 후에도 고객사가 자체 운영할 수 있도록 역량을 전이한다는 "Beyond Partnership" 가치가 인상 깊었습니다.</p>
+<p>주요 고객사는 쏘카, 오늘의집, 롯데ON, 무신사, 딜라이트룸 등이고, 쏘카 크로스셀링 전환율 <span class="num">36%↑</span>, 딜라이트룸 이탈 유저 CVR <span class="num">93%↑</span> 같은 구체적 성과를 내고 있습니다.</p>`},
+
+{cat:'c2', q:'마티니의 3가지 Core Value를 알고 있나요?',
+a:`<p>네, 세 가지입니다.</p>
+<p><strong>Experts of Experts</strong> — 전문가들의 전문가. 단순 대행사가 아닌 각 솔루션 최고 전문가 집단이라는 자기 정의입니다.</p>
+<p><strong>Beyond Partnership</strong> — 원하는 역량 제공 및 전이. 계약 기간 동안만 대행하는 것이 아니라, 고객사가 계약 종료 후에도 스스로 운영할 수 있도록 역량을 전달합니다. Braze 페이지에서 "제공된 기술은 협업 계약 종료 후에도 활용할 수 있도록 문서화"한다고 명시되어 있는 부분이 인상 깊었습니다.</p>
+<p><strong>Define Discover & Deliver</strong> — 문제 진단 및 원인 해결. 표면적 증상이 아닌 근본 원인을 파악하고 해결책을 제시합니다.</p>`},
+
+{cat:'c2', q:'마티니 블로그나 콘텐츠 중 기억나는 것이 있나요?',
+a:`<p>두 가지가 특히 기억에 남습니다.</p>
+<p>첫째, <strong>쏘카 크로스셀링 사례</strong>입니다. 카셰어링에서 숙박으로 확장하는 과정에서 Braze Canvas + Liquid + Custom HTML을 활용해 자동화 CRM을 구현하고 숙소 예약 전환율을 <span class="num">36%</span> 높인 사례입니다. CRM이 단순 메시지 발송이 아니라 비즈니스 확장 도구가 될 수 있다는 걸 보여줬습니다.</p>
+<p>둘째, <strong>"분석을 실행으로 만드는 Amplitude AI Agents"</strong> 아티클입니다. AI가 분석에서 실행까지 연결되는 방향이 흥미로웠고, 마티니가 트렌드를 해석하는 역할도 한다는 것을 알 수 있었습니다.</p>
+<div class="tip">읽은 콘텐츠를 구체적으로 언급하면 진정성이 올라갑니다.</div>`},
+
+{cat:'c2', q:'마티니아이오에 어떻게 기여할 수 있나요?',
+a:`<p>세 가지 방향으로 기여하겠습니다.</p>
+<p><strong>B2B 콘텐츠 제작</strong>: Adobe, AWS, Databricks의 기술 개념을 마케팅 언어로 풀어낸 경험이 Braze·Amplitude·AppsFlyer 콘텐츠 제작에 즉시 적용됩니다. 케이스 스터디, 웨비나 자료, 블로그 등을 기여하겠습니다.</p>
+<p><strong>이벤트·세미나 운영</strong>: 다리소프트에서 국내외 전시를 단독 기획·운영해 평균 <span class="num">200명+</span> 방문자를 유치한 경험이 GMF 같은 마티니 이벤트에 바로 활용됩니다.</p>
+<p><strong>리드젠 캠페인</strong>: AWS·Databricks 리드젠에서 CPL을 전년 대비 낮춘 경험으로, 마티니 잠재 고객(마케터·PM) 타겟 캠페인 기획에 기여하겠습니다.</p>`},
+
+{cat:'c2', q:'마티니가 다른 마테크 에이전시와 다른 점이 무엇이라고 생각하나요?',
+a:`<p>세 가지가 핵심적으로 다르다고 생각합니다.</p>
+<p>첫째, <strong>직접 운영</strong>입니다. 솔루션을 소개하고 끝내는 것이 아니라, 도입부터 CRM 캠페인 기획·운영까지 전 과정에 함께 합니다. 실제 운영 경험에서 나오는 인사이트가 다릅니다.</p>
+<p>둘째, <strong>풀퍼널 통합</strong>입니다. CRM(Braze), 분석(Amplitude), 퍼포먼스(AppsFlyer)를 각각이 아닌 하나의 운영으로 묶습니다. 세 솔루션이 데이터로 연결될 때 시너지가 납니다.</p>
+<p>셋째, <strong>역량 전이</strong>입니다. 대행 기간이 끝나도 고객이 자체 운영하도록 교육합니다. 이것이 "Beyond Partnership"의 실체이자 차별점입니다.</p>`},
+
+
+// ── C3: 포트폴리오 심층 (10문항) ─────────────────
+{cat:'c3', q:'Adobe 카카오톡 채널 운영에서 친구 수를 400% 늘린 방법은?',
+a:`<p>2022년 연간 메인 담당으로 기획부터 실행까지 전체를 주도했습니다.</p>
+<p>핵심은 <strong>친구 추가 이벤트 설계</strong>였습니다. 단순히 채널을 운영하는 것이 아니라, 채널에 들어올 이유를 만드는 것이 중요했습니다. Adobe 제품 사용자들이 원하는 혜택(할인 쿠폰, 튜토리얼 콘텐츠 등)을 중심으로 이벤트를 기획해 유입을 늘렸습니다.</p>
+<p>이후 <strong>오픈율·클릭률 데이터를 분석</strong>해서 어떤 발신 시점과 소재가 반응이 좋은지 파악하고 지속 개선했습니다. 결과적으로 친구 수 <span class="num">400%↑</span>, 오픈·클릭률 <span class="num">10%+↑</span>를 달성했습니다.</p>
+<div class="tip">이 경험이 CRM의 핵심 흐름인 "세그먼트→개인화→측정→개선"과 직결됨을 언급.</div>`},
+
+{cat:'c3', q:'Adobe 팝업스토어 홍보에서 4,000명 방문자를 어떻게 달성했나요?',
+a:`<p>Photoshop AI 기능 홍보를 위한 팝업스토어 기획 및 홍보를 담당했습니다.</p>
+<p><strong>컨셉 기획</strong>: '세계여행' 컨셉을 중심으로 포토샵 AI 기능을 직접 체험할 수 있는 콘텐츠를 설계했습니다. 단순 전시가 아니라 방문자가 직접 창작 경험을 할 수 있는 구조를 기획했습니다.</p>
+<p><strong>홍보 전략</strong>: 디자이너·크리에이터 커뮤니티를 주요 타겟으로 설정하고, 이들이 많이 활동하는 채널(Behance, 인스타그램, 유튜브)에 홍보를 집중했습니다. 인플루언서 콘텐츠와 배너 광고를 병행해 팝업 기간 동안 <span class="num">4,000명+</span> 방문자를 달성했습니다.</p>`},
+
+{cat:'c3', q:'AWS·Databricks 리드젠 캠페인에서 CPL을 어떻게 낮췄나요?',
+a:`<p>전년 동일 행사 대비 CPL을 낮춘 주요 요인은 두 가지였습니다.</p>
+<p><strong>광고 소재 최적화</strong>: 전년 캠페인 성과 데이터를 분석해서 어떤 소재와 메시지가 클릭률과 전환율이 높았는지 파악했습니다. 이를 EDM과 DA 소재 기획에 반영했습니다. 데이터에서 패턴을 찾고 반복 가능한 형태로 만드는 것이 핵심이었습니다.</p>
+<p><strong>인플루언서 채널 활용</strong>: IT·개발자·데이터 분야 타겟에게 신뢰도 있는 채널을 선별해 섭외했습니다. 유료 광고만으로는 닿기 어려운 고퀄리티 리드를 오가닉으로 보완했습니다.</p>
+<p>AWS는 총 <span class="num">4회</span>, Databricks는 총 <span class="num">2회</span> 리드젠 캠페인을 담당했습니다.</p>
+<div class="tip">구체적 % 수치는 "광고주 정책상 공개 불가"로 처리. 과정 중심 설명이 오히려 신뢰감을 줌.</div>`},
+
+{cat:'c3', q:'다리소프트 웹사이트 유입 20%↑, 활동 50%↑를 어떻게 달성했나요?',
+a:`<p>Google Analytics와 Search Console로 데이터를 먼저 분석했습니다.</p>
+<p>분석 결과 두 가지 문제를 발견했습니다. 첫째, 검색에 잘 노출되는 키워드와 실제 홈페이지에서 다루는 콘텐츠가 맞지 않았습니다. 둘째, 방문자가 어떤 정보를 찾는지에 맞는 구조가 부족했습니다.</p>
+<p>개선 방향도 두 가지였습니다. <strong>키워드 구조 개선</strong>: 검색 노출 핵심 키워드를 중심으로 뉴스, 제품 소개 페이지의 제목과 내용을 업데이트했습니다. <strong>AEO·GEO 적용</strong>: AI 검색 환경을 고려해 질문-답변 구조, 명확한 헤딩, 사실 기반 내용을 중심으로 콘텐츠를 구조화했습니다.</p>
+<p>결과적으로 전년 동기 대비 유입 <span class="num">20%↑</span>, 문의·브로슈어 다운로드 등 전환 활동 <span class="num">50%↑</span>를 달성했습니다.</p>`},
+
+{cat:'c3', q:'다리소프트에서 기사를 371개 게재한 언론홍보 전략은?',
+a:`<p>보도자료 <span class="num">11건</span>을 배포했고, 인터뷰·기획기사 <span class="num">2회</span>를 진행했으며, 총 기사 게재 수 <span class="num">371개</span>를 달성했습니다.</p>
+<p>핵심 전략은 <strong>보도 가치 있는 소재 발굴</strong>이었습니다. AI·자율주행·스마트도로 트렌드와 다리소프트의 도로 노면 데이터 수집·분석 솔루션을 연결해, 시의성 있는 기사 아이디어를 지속적으로 발굴했습니다.</p>
+<p>두 번째는 <strong>C레벨 메시지 관리</strong>입니다. 대표 인터뷰, CEO 기획기사를 통해 단순 제품 홍보를 넘어 회사의 비전과 기술력을 언론에 전달했습니다. 이 기사들이 추가 인용으로 이어져 게재 수가 확장됐습니다.</p>`},
+
+{cat:'c3', q:'다리소프트 SNS 성과(인스타 10,000회, 유튜브 8,991회)를 어떻게 만들었나요?',
+a:`<p>4개월 동안 Organic(비유료) 노출로 달성한 수치입니다.</p>
+<p>인스타그램은 <strong>콘텐츠 유형 최적화</strong>가 핵심이었습니다. B2B 기술 회사이지만 딱딱한 제품 홍보 대신, 실제 현장 사진, 팀 스토리, 기술이 해결하는 문제를 시각적으로 보여주는 콘텐츠를 만들었습니다. 도로 데이터 수집 장비가 실제로 도로를 달리는 모습 같은 것들이 반응이 좋았습니다.</p>
+<p>유튜브는 <strong>서비스 데모와 현장 영상</strong>을 중심으로 제작했습니다. 설명보다 "보여주는" 방식이 B2B 고객에게도 효과적이었습니다.</p>
+<p>두 채널 모두 광고 예산 없이 콘텐츠 기획력만으로 달성했다는 점에서 의미가 있습니다.</p>`},
+
+{cat:'c3', q:'브라이먼커뮤니케이션스 PR 인턴 때 어떤 일을 했나요?',
+a:`<p>외국계 IT 기업 대상 PR 전문 대행사에서 6개월간 인턴으로 근무했습니다. 주요 고객사는 NVIDIA, Cloudera, Infobip이었습니다.</p>
+<p>담당 업무는 해외 본사 보도자료, 블로그, 인터뷰 콘텐츠의 <strong>번역과 윤문</strong>이 주였습니다. 기술적인 내용을 한국 언론과 독자가 이해할 수 있는 자연스러운 한국어로 바꾸는 작업이었고, 이 경험이 B2B 기술 콘텐츠 제작 역량의 출발점이 됐습니다.</p>
+<p>또한 보도자료 작성 지원, 기자 커뮤니케이션, SNS 운영 보조(Wordpress·Sprinklr)도 담당했습니다. 이 인턴 경험이 이후 네오다임 대행사 취업으로 이어졌습니다.</p>`},
+
+{cat:'c3', q:'포트폴리오에서 가장 자랑스러운 프로젝트는 무엇인가요?',
+a:`<p>Adobe Korea 카카오톡 채널 연간 운영입니다.</p>
+<p>이유는 세 가지입니다. 첫째, 기획부터 실행·분석·개선까지 전체 사이클을 메인으로 담당한 첫 번째 대형 프로젝트였습니다. 둘째, 친구 수 <span class="num">400%↑</span>, 오픈·클릭률 <span class="num">10%+↑</span>라는 명확한 수치 성과가 있습니다. 셋째, 지금 생각해보면 이것이 CRM 마케팅의 핵심인 세그먼테이션→개인화→성과측정→개선의 흐름을 실무에서 처음 경험한 프로젝트입니다.</p>
+<p>마티니에서 Braze를 활용한 CRM 운영을 배울 때, 이 경험이 가장 직접적인 연결고리가 될 것입니다.</p>`},
+
+{cat:'c3', q:'다리소프트 전시 기획에서 평균 200명+ 방문자를 어떻게 달성했나요?',
+a:`<p>국내 전시의 경우 부스 기획부터 현장 운영까지 단독으로 담당했습니다.</p>
+<p>핵심은 <strong>타겟 고객층에 맞는 부스 경험 설계</strong>였습니다. 다리소프트의 주요 고객층은 지자체·공공기관·도로관련 기업으로, 이분들이 부스에서 실제로 데이터 수집 장비를 보고 시연 영상을 보면서 기술을 체감할 수 있도록 구성했습니다.</p>
+<p>사전 홍보도 병행했습니다. 전시 전 타겟 고객층에 초청 이메일과 SNS 공지를 발송했고, 전시 현장에서 방문자가 자연스럽게 연락처를 남기도록 유도하는 CTA를 설계했습니다. 결과적으로 평균 방문자 <span class="num">200명+</span>, 주요 고객층 비율 <span class="num">60%+</span>를 달성했습니다.</p>`},
+
+{cat:'c3', q:'대행사(네오다임)와 인하우스(다리소프트) 경험의 차이는 무엇인가요?',
+a:`<p>두 환경 모두 경험해보니 시각이 완전히 다릅니다.</p>
+<p><strong>대행사(네오다임)</strong>: 여러 클라이언트의 다양한 프로젝트를 동시에 경험하면서 업종별, 캠페인 유형별 패턴을 빠르게 익힐 수 있었습니다. 클라이언트와 실무자 사이에서 커뮤니케이션을 조율하는 능력도 키웠습니다. 다만 클라이언트 사업 자체에 깊이 들어가기 어려웠습니다.</p>
+<p><strong>인하우스(다리소프트)</strong>: 한 회사의 마케팅을 처음부터 끝까지 책임지기 때문에 비즈니스 목표와 마케팅이 어떻게 연결되는지를 직접 봅니다. 전략에서 실행, 분석까지 모두 담당하니 전체 그림을 보는 시각이 생겼습니다.</p>
+<p>두 경험이 합쳐져서 클라이언트의 입장도, 실무자의 입장도 모두 이해하는 마케터가 됐습니다. 마티니 같은 에이전시에서 클라이언트와 협업할 때 이 양쪽 시각이 강점이 됩니다.</p>`},
+
+
+// ── C4: Braze (8문항) ─────────────────────────
+{cat:'c4', q:'Braze가 뭔지 설명해보세요.',
+a:`<p>Braze는 <strong>Customer Engagement Platform</strong>입니다. 사용자 행동 데이터를 수집하고, 그 데이터를 기반으로 개인화된 메시지를 Push·인앱·이메일·SMS·RCS 등 다양한 채널을 통해 자동화·최적화하는 플랫폼입니다.</p>
+<p>핵심 강점 세 가지: 첫째 Canvas로 복잡한 사용자 여정 자동화, 둘째 Liquid로 고도 개인화 메시지 구현, 셋째 BrazeAI로 발송 시간 최적화·이탈 예측·상품 추천 자동화.</p>
+<p>CRM 없이 "전체 발송"만 하던 기업이 Braze를 도입하면, 각 사용자의 행동과 속성에 따라 맞춤 메시지를 자동으로 보낼 수 있게 됩니다. 개인화된 메시지는 일반 대량 발송 대비 평균 전환율이 <span class="num">30%+</span> 높습니다.</p>`},
+
+{cat:'c4', q:'Braze Canvas와 일반 캠페인의 차이를 설명해보세요.',
+a:`<p>일반 캠페인은 <strong>단일 메시지를 특정 세그먼트에 발송</strong>하는 것입니다. "VIP 고객에게 이번 주 할인 알림 Push 발송" 같은 단순한 구조에 적합합니다.</p>
+<p>Canvas는 <strong>멀티스텝 사용자 여정을 설계</strong>하는 도구입니다. 사용자의 행동에 따라 분기(Branch)가 나뉘고, 각 경로에서 다른 메시지·타이밍·채널로 대응할 수 있습니다.</p>
+<p>예시: 쏘카 크로스셀링 Canvas — "숙박 페이지 방문 → 미결제 → Push 발송 → 24시간 내 미반응 → 이메일 발송 → 전환 시 Canvas 종료 / 미전환 시 30일 후 재시도". 이런 복잡한 로직을 시각적으로 구성합니다.</p>
+<div class="tip">Canvas = 자동화 여정 설계 도구. 캠페인 = 단발성 메시지 발송 도구. 이 차이가 핵심.</div>`},
+
+{cat:'c4', q:'Liquid 언어란 무엇이고, 어디에 쓰이나요?',
+a:`<p>Liquid는 Shopify가 만든 템플릿 언어로, Braze 메시지에서 <strong>개인화 변수를 삽입하고 조건 분기를 구현</strong>할 때 사용합니다.</p>
+<p>활용 예시: <code style="background:#2D2A45;padding:2px 6px;border-radius:4px;font-family:monospace;">{{first_name}}님, {{last_viewed_product}} 상품이 지금 할인 중이에요!</code> — 이 한 줄의 템플릿이 수백만 사용자에게 각자 다른 이름과 상품명으로 렌더링됩니다.</p>
+<p>조건문도 가능합니다: "최근 구매 이력이 있는 사용자에게는 A 메시지, 없는 사용자에게는 B 메시지" 같은 분기를 메시지 내에서 처리할 수 있어 Canvas의 경로 분기 없이도 개인화가 가능합니다.</p>`},
+
+{cat:'c4', q:'BrazeAI의 4가지 기능을 설명해보세요.',
+a:`<p><strong>1. 생성형 AI(Generative AI)</strong>: 메시지 카피, 이미지를 AI가 자동 생성합니다. 마케터의 소재 제작 시간을 줄여줍니다.</p>
+<p><strong>2. 예측형 AI(Predictive AI)</strong>: 이탈 예측(Churn Prediction)이 핵심입니다. 이탈 가능성이 높은 사용자를 사전에 식별해 리텐션 캠페인을 선제적으로 실행합니다. 딜라이트룸이 이탈 유저 CVR을 <span class="num">93%</span> 높인 것이 이와 연결됩니다.</p>
+<p><strong>3. 패턴 매칭(Intelligent Timing)</strong>: 각 사용자가 메시지에 가장 잘 반응하는 시간을 AI가 학습해 자동 적용합니다.</p>
+<p><strong>4. 최적화(Intelligent Selection)</strong>: A/B 테스트를 자동화합니다. 성과가 낮은 변형의 트래픽을 자동으로 줄이고 성과가 높은 변형에 집중시킵니다.</p>`},
+
+{cat:'c4', q:'Frequency Capping이 왜 중요한지 설명해보세요.',
+a:`<p>Frequency Capping은 동일 사용자에게 일정 기간 내 발송되는 메시지 횟수를 제한하는 기능입니다.</p>
+<p>이것이 중요한 이유는 <strong>CRM의 역효과를 방지</strong>하기 때문입니다. 아무리 좋은 개인화 메시지라도 하루에 Push를 5개 받으면 사용자는 알림을 차단하거나 수신동의를 철회합니다.</p>
+<p>한번 꺼진 수신동의는 다시 켜지기 매우 어렵습니다. 오늘의집 사례에서 마티니가 수신동의율을 <span class="num">3.9%p</span> 올린 것도, 무분별한 발송이 아닌 사용자 경험을 고려한 전략적 발송 제어 덕분입니다.</p>
+<p>단기 캠페인 성과와 장기 CRM 채널 유지 사이의 균형을 Frequency Capping으로 잡습니다.</p>`},
+
+{cat:'c4', q:'Segment Extension은 일반 Segment와 어떻게 다른가요?',
+a:`<p>일반 Segment는 <strong>현재 시점의 데이터를 실시간으로 필터링</strong>합니다. Braze가 보관하는 기본 데이터 범위 내에서만 조건을 걸 수 있습니다.</p>
+<p>Segment Extension은 <strong>더 긴 과거 기간(최대 2년)의 행동 데이터를 쿼리해 미리 계산</strong>해두는 기능입니다. "최근 90일 안에 A 카테고리 상품을 3회 이상 구매했지만, 최근 30일 동안 앱 로그인이 없는 사용자"처럼 복잡하고 정밀한 조건의 세그먼트가 가능합니다.</p>
+<p>쉽게 말하면: 일반 Segment는 빠르고 실시간, Segment Extension은 정밀하고 심층적입니다. VIP 재활성화, 정밀 이탈 방지 캠페인 같은 고가치 세그먼트에는 Segment Extension이 적합합니다.</p>`},
+
+{cat:'c4', q:'Connected Content는 어떤 상황에서 활용하나요?',
+a:`<p>Connected Content는 <strong>Braze 외부의 실시간 데이터를 메시지에 동적으로 삽입</strong>할 때 사용합니다. 메시지 발송 시점에 외부 API를 호출해 최신 데이터를 가져옵니다.</p>
+<p>활용 예시 세 가지: 첫째, 개인화 추천 엔진 연결 — "이 사용자에게 추천할 상품 TOP 3"를 외부 추천 시스템에서 실시간으로 불러와 삽입. 둘째, 실시간 재고 현황 — "한정수량 3개 남음" 같은 재고 데이터를 API로 가져와 표시. 셋째, 실시간 날씨 — 사용자 위치 기반 날씨 데이터를 삽입해 맥락 맞는 메시지 발송.</p>
+<p>Braze 내부 데이터만으로는 불가능한 실시간·동적 개인화를 구현할 때 핵심 기능입니다.</p>`},
+
+{cat:'c4', q:'Braze 도입 시 왜 택소노미 설계가 먼저인가요?',
+a:`<p>마티니의 Braze 도입 프로세스 2단계가 "데이터 수집을 위한 이벤트 택소노미 설계"입니다. 이유는 명확합니다.</p>
+<p><strong>CRM 개인화의 품질은 데이터 설계의 품질을 넘을 수 없습니다.</strong> "purchase"와 "Purchase"가 혼용되면 같은 행동이 두 이벤트로 분리돼 분석이 불가능합니다. "상품 조회" 이벤트에 상품 ID 속성이 없으면 어떤 상품을 많이 보는지 분석이 안 됩니다.</p>
+<p>잘못 설계된 택소노미 위에서 캠페인을 운영하면 세그먼테이션도 개인화도 정확하지 않고, 결국 성과 측정 자체가 불가능해집니다. 그래서 SDK 연동보다 택소노미 설계가 먼저입니다.</p>`},
+
+
+// ── C5: Amplitude (6문항) ─────────────────────
+{cat:'c5', q:'Amplitude와 Google Analytics의 차이를 설명해보세요.',
+a:`<p>가장 핵심적인 차이는 <strong>분석 단위와 목적</strong>입니다.</p>
+<p>GA4는 <strong>세션(Session) 단위</strong>로 분석합니다. "이 페이지에 몇 명이 왔고, 얼마나 있었나"를 보는 도구로, 웹 트래픽과 광고 성과 측정에 최적화되어 있습니다.</p>
+<p>Amplitude는 <strong>사용자(User) 단위</strong>로 분석합니다. "이 사용자가 가입 → 첫 구매 → 이탈까지 어떤 행동 패턴을 보였나"를 추적합니다. 퍼널·리텐션·코호트·경로 분석을 코딩 없이 수행할 수 있습니다.</p>
+<p>목적도 다릅니다. GA4는 마케팅 채널 성과 측정, Amplitude는 제품 개선과 사용자 행동 패턴 이해에 맞춰져 있습니다.</p>
+<div class="tip">저는 GA4·Looker Studio는 실무 사용 경험 있고, Amplitude는 204시간 교육으로 학습했습니다.</div>`},
+
+{cat:'c5', q:'Amplitude 퍼널 분석으로 무엇을 알 수 있고, 어떻게 액션으로 연결하나요?',
+a:`<p>퍼널 분석은 사용자가 단계 순서(예: 앱 실행→검색→상세→장바구니→결제)를 완료하는 비율을 단계별로 보여줍니다. 이를 통해 어느 단계에서 이탈이 많은지, 즉 <strong>병목(Bottleneck)</strong>을 식별할 수 있습니다.</p>
+<p>예: 장바구니→결제 전환율이 10%인데, 검색→상세 전환율이 80%라면 → 병목은 결제 단계. 결제 UX 개선이나 장바구니 이탈 리타겟팅에 집중해야 합니다.</p>
+<p>액션 연결 방법: 이탈 단계 사용자 코호트를 Braze에 Sync → Canvas로 개인화 리타겟팅 캠페인 실행. Amplitude(분석) → Braze(실행)의 연결이 핵심입니다.</p>`},
+
+{cat:'c5', q:'리텐션 분석에서 N-day와 Unbounded의 차이는?',
+a:`<p><strong>N-day Retention</strong>은 기준일로부터 정확히 N일째 날에 복귀했는지를 봅니다. 7일 리텐션 30% = 가입 후 정확히 7일째 되는 날 앱을 사용한 사람이 30%입니다. 엄격한 기준이며, 매일 사용해야 하는 앱(운동·명상·습관 앱)에 적합합니다.</p>
+<p><strong>Unbounded Retention</strong>은 N일 이후 언제든 한 번 이상 복귀했으면 리텐션으로 봅니다. 필요할 때만 쓰는 서비스(쏘카·여행·배달)처럼 사용 주기가 긴 서비스에 더 의미 있는 지표입니다.</p>
+<p>어느 기준이 맞는지는 비즈니스 특성에 따라 다릅니다. 서비스의 자연스러운 사용 주기를 먼저 정의하고 그에 맞는 리텐션 기준을 선택해야 합니다.</p>`},
+
+{cat:'c5', q:'코호트 분석으로 어떤 인사이트를 얻을 수 있나요?',
+a:`<p>코호트 분석은 동일한 특성이나 경험을 공유하는 사용자 그룹을 시간의 흐름에 따라 비교하는 분석입니다.</p>
+<p>얻을 수 있는 인사이트 예시: <strong>1월 vs 2월 가입 코호트 리텐션 비교</strong> — 1월이 높다면 1월에 진행한 온보딩 개선이 효과적이었다는 것. <strong>채널별 코호트 비교</strong> — 오가닉 유입 코호트 vs 광고 유입 코호트 중 어느 쪽이 LTV가 높은지 파악해 예산 배분 최적화. <strong>프로모션 유입 코호트</strong> — 대규모 할인으로 유입된 코호트의 리텐션이 낮다면 "프로모션 유입자는 장기 고객이 되지 않는다"는 결론.</p>
+<p>Amplitude에서 코호트를 만들어 Braze로 Sync하면 해당 코호트에 맞춤 캠페인 자동 실행이 가능합니다.</p>`},
+
+{cat:'c5', q:'Taxonomy(택소노미)가 잘못 설계되면 어떤 문제가 발생하나요?',
+a:`<p>택소노미는 어떤 이벤트를 어떤 이름으로, 어떤 속성과 함께 수집할지 정의한 데이터 설계 표준입니다.</p>
+<p>잘못 설계 시 발생하는 문제: 첫째, <strong>데이터 파편화</strong> — "purchase"와 "Purchase", "buy"가 혼용되면 같은 행동이 3개의 이벤트로 분리돼 합산이 불가능합니다. 둘째, <strong>분석 불가</strong> — "상품 조회" 이벤트에 상품 ID 속성이 없으면 어떤 상품을 많이 보는지 알 수 없습니다. 셋째, <strong>CRM 정밀도 저하</strong> — 잘못된 데이터 위에서 세그먼테이션을 하면 엉뚱한 사람에게 엉뚱한 메시지가 발송됩니다.</p>
+<p>마티니가 Braze·Amplitude 도입 시 가장 먼저 택소노미 설계를 하는 이유입니다. 신세계라이브쇼핑도 이 과정을 거쳐 우수고객 육성과 재구매율 향상 성과를 냈습니다.</p>`},
+
+{cat:'c5', q:'Amplitude에서 분석 결과를 Braze와 어떻게 연동해 실행하나요?',
+a:`<p>Amplitude와 Braze의 연동은 <strong>분석→실행 파이프라인</strong>을 만드는 것입니다.</p>
+<p>흐름: 첫째, Amplitude에서 이탈 위험 코호트를 정의합니다. 예: "최근 7일 미접속 + 30일 내 구매 이력 있는 사용자". 둘째, 해당 코호트를 Braze로 Sync합니다. Amplitude-Braze 연동이 되어 있으면 Amplitude에서 직접 내보내기 가능합니다. 셋째, Braze Canvas에서 해당 코호트를 타겟으로 리텐션 캠페인을 설계하고 자동 실행합니다.</p>
+<p>이 연동이 작동하면, 마케터가 매번 수동으로 리스트를 뽑아 올리지 않아도 됩니다. Amplitude 코호트 업데이트 → Braze 자동 반영 → 캠페인 자동 실행의 흐름이 만들어집니다.</p>
+<div class="tip">이것이 마티니가 "Orchestrate everything"이라고 말하는 이유. 분석과 실행이 데이터로 연결되는 구조.</div>`},
+
+
+// ── C6: AppsFlyer (5문항) ─────────────────────
+{cat:'c6', q:'MMP가 왜 필요한지 설명해보세요.',
+a:`<p>MMP(Mobile Measurement Partner)는 광고 클릭과 앱 설치·행동 사이를 연결해 어떤 광고가 진짜 기여했는지를 중립적으로 판단하는 제3자 어트리뷰션 플랫폼입니다.</p>
+<p>필요한 이유 두 가지: 첫째, <strong>Self-Attribution 방지</strong>입니다. 구글·메타·카카오 광고 플랫폼은 각자 자신에게 전환 성과를 귀속시킵니다. A 사용자가 유튜브 광고와 인스타그램 광고를 둘 다 보고 설치했다면, 유튜브는 자신의 기여라 하고, 메타도 자신의 기여라 합니다. MMP가 없으면 실제보다 훨씬 많은 전환이 집계됩니다.</p>
+<p>둘째, <strong>광고 사기 탐지</strong>입니다. Click Injection, 가짜 설치 같은 모바일 광고 사기를 Protect360으로 실시간 탐지·차단합니다. 사기 없이 측정해야 어디에 예산을 써야 하는지 정확하게 알 수 있습니다.</p>`},
+
+{cat:'c6', q:'Last Touch, First Touch, Multi-Touch 어트리뷰션의 차이를 설명하세요.',
+a:`<p><strong>Last Touch Attribution</strong>: 전환 직전 마지막 클릭 채널에 전환 성과 100%를 귀속. 가장 단순하고 업계에서 가장 많이 사용. 단점: 인지 단계에서 영향을 준 채널(유튜브 광고, 블로그 등)이 무시됨.</p>
+<p><strong>First Touch Attribution</strong>: 사용자가 처음으로 접촉한 채널에 100% 귀속. 신규 사용자 획득 채널의 역할 파악에 유용. 단점: 구매 결정에 결정적 역할을 한 채널이 무시됨.</p>
+<p><strong>Multi-Touch Attribution</strong>: 전환 경로 상의 여러 터치포인트에 기여를 분배. 가장 현실에 가깝지만 어떻게 배분할지 정하기 복잡하고 비용이 많이 듦.</p>
+<p>실무: Last Touch를 기본으로 사용하되, 브랜드 인지 캠페인 성과는 First/Multi-Touch로 별도 분석하는 경우가 많습니다.</p>`},
+
+{cat:'c6', q:'iOS ATT 이후 모바일 마케팅이 어떻게 바뀌었나요?',
+a:`<p>Apple이 iOS 14.5(2021)부터 도입한 ATT(App Tracking Transparency)는 앱이 다른 앱·웹사이트에서 사용자를 추적하려면 명시적 동의를 받도록 의무화했습니다. 실제 동의율은 업계 평균 30~40% 수준입니다.</p>
+<p>세 가지 변화가 생겼습니다: 첫째, <strong>IDFA 기반 개인 레벨 어트리뷰션 불가</strong>. 동의한 사람의 IDFA만 사용 가능. 둘째, <strong>SKAdNetwork(SKAN) 의존도 증가</strong>. Apple이 제공하는 집계 레벨 어트리뷰션 프레임워크로 전환. 셋째, <strong>퍼스트파티 데이터의 중요성 급상승</strong>. 서드파티 추적이 어려워지면서 자사 데이터 기반 분석이 핵심이 됨.</p>
+<p>AppsFlyer는 이 변화에 SKAN 4.0 지원, Privacy Cloud, 확률적 어트리뷰션 모델링으로 대응하고 있습니다.</p>`},
+
+{cat:'c6', q:'딥링크와 디퍼드 딥링크의 차이를 설명해보세요.',
+a:`<p><strong>딥링크(Deep Link)</strong>: 앱이 이미 설치된 사용자를 앱 내 특정 화면으로 바로 이동시키는 링크. "이 상품 보기" 링크를 누르면 앱이 열리면서 해당 상품 상세 페이지로 바로 이동합니다.</p>
+<p><strong>디퍼드 딥링크(Deferred Deep Link)</strong>: 앱이 아직 설치되지 않은 사용자를 위한 딥링크. 링크 클릭 → 앱스토어로 이동 → 설치 완료 → 처음 앱 실행 시 원래 의도했던 특정 화면으로 이동합니다. "Deferred(지연된)"라는 이름이 앱 설치 후로 이동이 지연된다는 의미입니다.</p>
+<p>AppsFlyer OneLink는 iOS·Android 구분 없이 하나의 링크로 두 경우를 모두 처리합니다. Braze CRM 캠페인에서 클릭 후 특정 프로모션 페이지로 보낼 때 핵심 기술입니다.</p>`},
+
+{cat:'c6', q:'Protect360이란 무엇이고, 왜 중요한가요?',
+a:`<p>Protect360은 AppsFlyer의 <strong>모바일 광고 사기 탐지·차단 솔루션</strong>입니다. 머신러닝으로 비정상 패턴을 실시간으로 감지합니다.</p>
+<p>주요 사기 유형: <strong>Click Injection</strong> — 앱 설치 직전에 가짜 클릭을 끼워넣어 성과를 가로채는 수법. <strong>Install Hijacking</strong> — 정상 설치를 가로채 자신의 광고 성과로 등록. <strong>Fake Installs</strong> — 봇이나 기기 팜으로 가짜 설치 대량 생성. <strong>SDK Spoofing</strong> — 실제 기기 없이 가짜 SDK 트래픽 생성.</p>
+<p>이것이 중요한 이유: 광고 사기에 예산이 낭비되면 진짜 성과가 있는 채널에 예산을 집중하지 못합니다. Protect360이 사기를 제거해야 진짜 채널 효율 측정이 가능합니다.</p>`},
+
+
+// ── C7: 마테크·개념 (8문항) ──────────────────
+{cat:'c7', q:'MarTech(마테크)란 무엇이고, 왜 중요해졌나요?',
+a:`<p>MarTech는 Marketing Technology의 약자로, 마케팅 활동을 자동화·최적화·측정하는 소프트웨어 도구들의 총칭입니다. CRM(Braze), 분석(Amplitude), MMP(AppsFlyer), CDP, 광고 플랫폼 등이 모두 마테크 스택에 포함됩니다.</p>
+<p>중요해진 이유 세 가지: 첫째, 디지털 채널이 폭발적으로 늘어 사람이 수동으로 관리하는 것이 불가능해졌습니다. 둘째, 사용자의 개인화 기대치가 높아졌습니다. 셋째, 마케팅 성과를 데이터로 입증해야 하는 압박이 커졌습니다.</p>
+<p>마티니 철학처럼 <strong>도구가 성과를 만드는 것이 아니라 운영이 성과를 만듭니다.</strong> 아무리 좋은 마테크 도구도 전략적으로 운영하는 마케터 없이는 성과로 이어지지 않습니다.</p>`},
+
+{cat:'c7', q:'풀퍼널 마케팅에서 Braze·Amplitude·AppsFlyer가 각각 어떤 역할인가요?',
+a:`<p><strong>AppsFlyer → 퍼널 상단(Acquisition)</strong>: 어떤 채널과 크리에이티브가 고품질 사용자를 데려오는지 어트리뷰션으로 측정. 광고 예산 채널 배분을 최적화합니다.</p>
+<p><strong>Amplitude → 퍼널 중단(Activation & Retention 이해)</strong>: 유입된 사용자가 어떤 행동을 하고 어디서 이탈하는지 분석. 제품과 마케팅 개선 방향을 데이터로 제시합니다.</p>
+<p><strong>Braze → 퍼널 중하단(Engagement & Retention 실행)</strong>: Amplitude에서 이탈 위험 코호트를 식별하면, 그 코호트를 Braze로 보내 개인화 리텐션 캠페인을 자동으로 실행합니다.</p>
+<p>세 솔루션이 데이터로 연결될 때 측정→분석→실행이 끊김 없이 이어집니다. 이것이 마티니 "Orchestrate everything"의 실체입니다.</p>`},
+
+{cat:'c7', q:'AARRR 프레임워크를 마티니 솔루션과 연결해 설명해보세요.',
+a:`<p>AARRR은 Acquisition → Activation → Retention → Revenue → Referral의 5단계 성장 프레임워크입니다.</p>
+<p><strong>Acquisition</strong>: AppsFlyer가 핵심. 어떤 채널의 사용자가 LTV가 높은지 어트리뷰션으로 측정해 예산 최적화.</p>
+<p><strong>Activation</strong>: Amplitude로 신규 유저가 "Aha Moment"(첫 핵심 가치 경험)에 도달하는지 퍼널 분석. 막히는 지점은 Braze IAM으로 안내.</p>
+<p><strong>Retention</strong>: Amplitude로 이탈 위험 코호트 식별 → Braze Canvas로 개인화 리텐션 캠페인 자동 실행.</p>
+<p><strong>Revenue</strong>: Amplitude 수익 코호트 분석 + Braze 개인화 업셀링 캠페인.</p>
+<p><strong>Referral</strong>: 리텐션이 높은 사용자를 Braze로 타겟해 추천 프로그램 안내.</p>`},
+
+{cat:'c7', q:'CRM 마케팅에서 개인화의 한계는 무엇인가요?',
+a:`<p>세 가지 한계가 있다고 생각합니다.</p>
+<p>첫째, <strong>데이터 품질의 한계</strong>입니다. 개인화는 데이터 기반이기 때문에 수집된 데이터가 부정확하면 오히려 잘못된 메시지를 보내는 역효과가 납니다. 택소노미가 잘못 설계되면 아무리 개인화해도 의미가 없습니다.</p>
+<p>둘째, <strong>개인정보 보호 규제</strong>입니다. iOS ATT, GDPR, 국내 개인정보보호법으로 수집 가능한 데이터가 제한되면서 개인화의 정밀도가 낮아지고 있습니다.</p>
+<p>셋째, <strong>개인화 피로(Personalization Fatigue)</strong>입니다. 지나친 개인화는 "내가 감시당하는 느낌"을 줄 수 있습니다. Frequency Capping과 함께 발송 빈도와 타이밍도 전략적으로 제어해야 합니다.</p>`},
+
+{cat:'c7', q:'A/B 테스트에서 가장 중요한 원칙은 무엇인가요?',
+a:`<p>가장 중요한 원칙은 두 가지입니다.</p>
+<p><strong>첫째, 한 번에 하나의 변수만 변경</strong>합니다. 제목과 이미지를 동시에 바꾸면 어느 것이 성과 차이를 만들었는지 알 수 없습니다. 정확한 인과관계를 파악하려면 하나의 요소만 바꾸고 나머지는 동일하게 유지해야 합니다.</p>
+<p><strong>둘째, 충분한 표본 크기</strong>입니다. 표본이 너무 적으면 결과가 통계적으로 유의미하지 않습니다. "A가 B보다 클릭률이 높은 것"이 우연인지 진짜 차이인지 구분하려면 충분한 데이터가 필요합니다.</p>
+<p>Braze Intelligent Selection은 A/B 테스트를 자동화해서, 성과가 높은 변형에 트래픽을 자동으로 집중시켜줍니다.</p>`},
+
+{cat:'c7', q:'ABM(Account Based Marketing)이란 무엇인가요?',
+a:`<p>ABM은 불특정 다수를 타겟하는 일반 B2B 마케팅과 달리, <strong>가망 고객사(Account)를 특정하고 그 회사에 맞춤화된 마케팅을 집중 투자</strong>하는 전략입니다.</p>
+<p>일반 B2B 마케팅: 많은 리드를 모아서 세일즈팀에 전달<br>ABM: 딜 성사 가능성이 높은 핵심 어카운트를 사전 선정 → 그 회사의 구매결정자들에게 맞춤 콘텐츠·광고·이벤트를 집중 투자</p>
+<p>마티니 같은 엔터프라이즈 솔루션 파트너에게 ABM이 효과적인 이유는, Braze·Amplitude 도입 결정이 기업 단위로 이루어지고 CDO·CMO 레벨까지 설득해야 하는 경우가 많기 때문입니다.</p>
+<div class="tip">직접 경험 없음. "AWS·Databricks 캠페인에서 기업 규모·직군별 타겟팅 경험이 ABM적 사고와 연결된다"고 답변.</div>`},
+
+{cat:'c7', q:'MQL과 SQL의 차이를 설명하세요.',
+a:`<p><strong>MQL(Marketing Qualified Lead)</strong>: 마케팅 활동으로 관심을 보인 잠재 고객입니다. 웨비나 참석, 백서 다운로드, 이벤트 등록 같은 행동으로 식별됩니다. 마케팅팀이 "이 사람은 관심이 있다"고 판단한 단계입니다.</p>
+<p><strong>SQL(Sales Qualified Lead)</strong>: 영업팀이 실제 구매 가능성을 검토한 후 영업 활동을 시작할 가치가 있다고 판단한 리드입니다. MQL 중에서 예산·권한·필요·타임라인(BANT)이 맞는 리드를 선별합니다.</p>
+<p>B2B 마케터의 역할: 리드 볼륨보다 퀄리티 높이기, MQL→SQL 전환을 위한 너처링 콘텐츠 제공, 이벤트에서 구체적 ROI 제시. AWS·Databricks 리드젠 CPL 감소 경험이 바로 MQL 퀄리티 향상의 실무입니다.</p>`},
+
+{cat:'c7', q:'리드 너처링이란 무엇이고, B2B에서 왜 중요한가요?',
+a:`<p>리드 너처링은 아직 구매 결정을 내리지 않은 잠재 고객에게 유용한 콘텐츠를 지속 제공해 구매 의향을 높이는 과정입니다.</p>
+<p>B2B에서 중요한 이유는 <strong>구매 사이클이 길기 때문</strong>입니다. B2B 솔루션 도입은 수주~수개월의 검토 기간이 있고, 이 기간 동안 아무 연락이 없으면 리드는 경쟁사로 갑니다.</p>
+<p>단계별 콘텐츠: 인지 단계(블로그·인포그래픽) → 고려 단계(케이스 스터디·데모 영상·ROI 비교) → 결정 단계(무료 체험·1:1 상담·구체적 도입 사례). 각 단계에 맞는 콘텐츠를 이메일 자동화로 제공하는 것이 핵심입니다.</p>`},
+
+
+// ── C8: 직무·상황 (8문항) ────────────────────
+{cat:'c8', q:'클라이언트가 "리텐션이 떨어지고 있어요"라고 합니다. 어떻게 접근하겠어요?',
+a:`<p>4단계로 접근하겠습니다.</p>
+<p><strong>1단계 — 정의</strong>: "리텐션"을 정확히 정의합니다. 어떤 지표(DAU/MAU 비율? 30일 리텐션?)로 측정하는지, 어느 시점부터 어느 코호트에서 떨어지는지 Amplitude로 확인합니다.</p>
+<p><strong>2단계 — 병목 찾기</strong>: 퍼널 분석으로 어느 단계에서 이탈이 발생하는지 파악합니다. 가입 직후인지, 첫 구매 후인지, 특정 기간 경과 후인지에 따라 해결책이 완전히 달라집니다.</p>
+<p><strong>3단계 — 코호트 비교</strong>: 잘 남아있는 사용자 그룹과 이탈하는 그룹을 비교해 "Aha Moment"(핵심 가치 경험)가 무엇인지 찾습니다.</p>
+<p><strong>4단계 — Braze 실행</strong>: 이탈 위험 코호트를 Braze로 보내 Canvas 리텐션 시나리오 설계. Frequency Capping 설정해 수신동의 철회 방지. A/B 테스트로 최적 메시지 탐색.</p>
+<div class="tip">핵심: 솔루션부터 들이밀지 않고 데이터로 원인 파악 먼저.</div>`},
+
+{cat:'c8', q:'마티니 웨비나를 기획한다면 어떤 주제로, 어떻게 구성하겠어요?',
+a:`<p><strong>타겟</strong>: Braze 도입을 검토 중인 이커머스·앱 서비스 마케터, CRM 고도화를 원하는 인하우스 담당자.</p>
+<p><strong>주제</strong>: "리텐션을 잡는 CRM 전략: Braze Canvas 실전 활용법"</p>
+<p><strong>구성 3파트</strong>: 1부 — "왜 CRM 성과가 안 나오는가. 흔한 실수 5가지" (공감 유발). 2부 — "마티니가 실제로 운영한 Canvas 시나리오 사례 공개" (쏘카·딜라이트룸 사례 중심, 신뢰 구축). 3부 — Q&A 및 무료 상담 신청 (리드 전환).</p>
+<p><strong>홍보 채널</strong>: LinkedIn 광고(마케터·PM 타겟), 마케터 커뮤니티(디노마드 등), Braze 파트너사 공동 홍보, 기존 클라이언트 추천. 등록자 데이터는 세일즈팀에 MQL로 전달하는 흐름 사전 조율.</p>`},
+
+{cat:'c8', q:'Braze 도입을 검토 중인 클라이언트에게 ROI를 어떻게 설명하겠어요?',
+a:`<p>두 관점으로 설명하겠습니다.</p>
+<p><strong>비용 절감</strong>: 반복 캠페인(리텐션, 이탈 방지, 온보딩)을 Canvas 자동화로 운영하면 마케터 운영 시간이 대폭 줄어듭니다. 그 시간을 전략과 실험에 쓸 수 있습니다.</p>
+<p><strong>매출 기여</strong>: 개인화 메시지는 일반 대량 발송 대비 전환율이 평균 30%+ 높습니다. BrazeAI 이탈 예측으로 이탈 직전 사용자를 선제 대응하면 재유입 광고비도 줄어듭니다.</p>
+<p><strong>실제 사례로 설명</strong>: 쏘카 크로스셀링 전환율 <span class="num">36%↑</span>, 딜라이트룸 이탈 유저 CVR <span class="num">93%↑</span>, 오늘의집 수신동의율 <span class="num">3.9%p↑</span>을 제시합니다. 숫자가 설득력입니다.</p>`},
+
+{cat:'c8', q:'세일즈팀과 B2B 마케터는 어떻게 협업해야 한다고 생각하나요?',
+a:`<p>가장 중요한 것은 <strong>MQL 기준 사전 합의</strong>입니다. 마케터가 많은 리드를 보내도 세일즈팀이 "퀄리티가 낮다"고 하면 관계가 틀어집니다. 어떤 행동을 한 리드를 MQL로 볼 것인지, 어떤 정보가 있어야 SQL로 전환할지를 함께 정해야 합니다.</p>
+<p>두 번째는 <strong>피드백 루프</strong>입니다. 세일즈팀이 어떤 리드에서 딜이 성사됐는지, 어떤 리드에서 실패했는지 마케팅에 피드백을 주면 마케터는 더 좋은 리드를 만드는 방향으로 캠페인을 개선할 수 있습니다.</p>
+<p>세 번째는 <strong>공동 콘텐츠 제작</strong>입니다. 세일즈 현장에서 자주 나오는 질문과 반대 의견을 마케팅 콘텐츠에 반영하면 너처링 자료가 훨씬 실용적이 됩니다.</p>`},
+
+{cat:'c8', q:'마티니에서 신입 B2B 마케터로 첫 3개월 동안 무엇을 하겠어요?',
+a:`<p><strong>1개월차 — 학습과 이해</strong>: 마티니의 3개 솔루션(Braze·Amplitude·AppsFlyer) 기능을 실무 레벨로 이해합니다. 기존 케이스 스터디와 성공 사례를 모두 읽습니다. 팀원들의 업무 방식을 관찰하고 질문합니다.</p>
+<p><strong>2개월차 — 작은 기여</strong>: 블로그 초안 작성, 웨비나 자료 서포트, 이벤트 준비 보조 등 즉시 기여할 수 있는 영역에서 시작합니다. 기존 Adobe·AWS 콘텐츠 제작 경험을 Braze·Amplitude 콘텐츠에 적용합니다.</p>
+<p><strong>3개월차 — 주도적 기여</strong>: 작은 캠페인이나 콘텐츠 프로젝트를 처음부터 끝까지 주도합니다. 수치로 성과를 측정하고 개선 방향을 제안합니다.</p>
+<div class="tip">빠른 성과 약속보다 학습→기여→주도의 단계를 구체적으로 제시하는 것이 신뢰감을 줌.</div>`},
+
+{cat:'c8', q:'마케팅 캠페인에서 실패한 경험이 있나요? 어떻게 대처했나요?',
+a:`<p>네, 있습니다. 다리소프트 초기에 유튜브 채널 콘텐츠를 기획할 때, 제품 기능 위주의 영상을 여러 편 만들었는데 반응이 거의 없었습니다.</p>
+<p>원인 분석을 해보니, B2B 기술 솔루션을 아는 사람만 이해할 수 있는 내용이었고, 잠재 고객이 실제로 가진 문제(도로 관리 예산 낭비, 데이터 수집의 어려움)를 중심으로 설명하지 않았다는 것을 발견했습니다.</p>
+<p>방향을 바꿔 "이 기술이 해결하는 문제"를 중심으로 스토리텔링 방식으로 재기획했습니다. 결과적으로 Organic 노출 <span class="num">8,991회</span>를 달성하는 데 기여했습니다.</p>
+<div class="tip">실패 경험은 솔직하게 말하되, 무엇을 배우고 어떻게 바꿨는지까지 반드시 포함.</div>`},
+
+{cat:'c8', q:'입사 후 가장 먼저 배우고 싶은 것은 무엇인가요?',
+a:`<p>Braze Canvas를 직접 운영하는 것입니다.</p>
+<p>이유는 명확합니다. Adobe 카카오톡 채널 운영에서 CRM의 핵심 흐름(세그먼테이션→개인화→측정→개선)을 경험했는데, Braze Canvas를 통해 이것을 자동화된 시스템으로 구현하는 방법을 배우면 제 CRM 이해가 다음 수준으로 올라갈 것입니다.</p>
+<p>또한 Amplitude와 Braze가 데이터로 연결되는 방식을 실무로 경험하고 싶습니다. 분석→실행의 연결이 어떻게 실제 클라이언트 성과로 이어지는지를 현장에서 배우는 것이 가장 큰 성장 기회라고 생각합니다.</p>`},
+
+{cat:'c8', q:'역질문을 3개 준비해주세요.',
+a:`<p><strong>역질문 1 (A급)</strong>: "마티니에서 CRM팀과 Business Analytics & Strategy팀이 실제로 협업하는 방식이 궁금합니다. 같은 클라이언트를 함께 담당하는 경우 어떻게 조율하시나요?"</p>
+<p><strong>역질문 2 (A급)</strong>: "마티니가 '역량 전이'를 지향한다고 하셨는데, 실제로 클라이언트 내재화가 어느 수준까지 이루어진 사례가 있나요? 그 과정에서 가장 어려운 점은 무엇이었나요?"</p>
+<p><strong>역질문 3 (B급)</strong>: "B2B 마케터로서 Braze·Amplitude·AppsFlyer 세 솔루션을 모두 이해하는 것이 목표인데, 마티니 내부에서 솔루션별 전문성을 키우는 방식이 따로 있나요? 아니면 프로젝트를 통해 자연스럽게 배우는 방식인가요?"</p>
+<div class="tip">역질문은 마티니를 이해하고 있다는 것을 보여주는 마지막 기회. 꼭 1~2개는 준비.</div>`},
+
+];
+
+// ══════════════════════════════════════════════════
+// 상태
+// ══════════════════════════════════════════════════
+let questions = [...QA];
+let cur = 0;
+let revealed = false;
+let ratings = new Array(questions.length).fill(null);
+let answers = new Array(questions.length).fill('');
+let activeCat = 'all';
+let filteredIndices = questions.map((_,i)=>i);
+
+// ══════════════════════════════════════════════════
+// 초기화
+// ══════════════════════════════════════════════════
+function init() {
+  buildCatBar();
+  buildMinimap();
+  renderQ();
+}
+
+function buildCatBar() {
+  const bar = document.getElementById('catBar');
+  bar.innerHTML = CATS.map(c => {
+    const count = c.id === 'all' ? QA.length : QA.filter(q=>q.cat===c.id).length;
+    return `<button class="cat-btn${c.id==='all'?' active':''}"
+      style="${c.color?`--cc:${c.color}`:''}"
+      onclick="filterCat('${c.id}',this)">${c.label}${c.id!=='all'?` (${count})`:''}</button>`;
+  }).join('');
+}
+
+function filterCat(id, btn) {
+  activeCat = id;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+
+  if (id === 'all') {
+    filteredIndices = questions.map((_,i)=>i);
+  } else {
+    filteredIndices = questions.map((_,i)=>i).filter(i=>questions[i].cat===id);
+  }
+  cur = 0;
+  buildMinimap();
+  renderQ();
+}
+
+function buildMinimap() {
+  const mm = document.getElementById('minimap');
+  mm.innerHTML = filteredIndices.map((qi,fi) => {
+    const r = ratings[qi];
+    let cls = 'mm-dot';
+    if (fi === cur) cls += ' current';
+    else if (r === 'good') cls += ' done-good';
+    else if (r === 'ok') cls += ' done-ok';
+    else if (r === 'bad') cls += ' done-bad';
+    else if (r === 'seen') cls += ' done-seen';
+    return `<div class="${cls}" onclick="jumpTo(${fi})">${fi+1}</div>`;
+  }).join('');
+}
+
+function renderQ() {
+  const qi = filteredIndices[cur];
+  const q = questions[qi];
+  if (!q) return;
+
+  document.getElementById('cur').textContent = cur+1;
+  document.getElementById('progress').style.width = `${((cur+1)/filteredIndices.length)*100}%`;
+
+  // 배지
+  const catInfo = CATS.find(c=>c.id===q.cat);
+  const badge = document.getElementById('qBadge');
+  badge.textContent = catInfo ? catInfo.label : '';
+  badge.style.background = (catInfo?.color||'#6B7280')+'22';
+  badge.style.color = catInfo?.color||'#6B7280';
+
+  document.getElementById('qNum').textContent = `Q${filteredIndices[cur]+1}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('myAnswer').value = answers[qi] || '';
+  document.getElementById('modelText').innerHTML = q.a;
+
+  // 모범답변 숨기기
+  revealed = false;
+  document.getElementById('modelAnswer').classList.remove('visible');
+  const btn = document.getElementById('showBtn');
+  btn.textContent = '모범 답변 보기';
+  btn.classList.remove('revealed');
+
+  // 자가평가
+  const sr = document.getElementById('selfRate');
+  if (ratings[qi] && ratings[qi] !== 'seen') {
+    sr.classList.add('visible');
+    updateRateBtns(ratings[qi]);
+  } else {
+    sr.classList.remove('visible');
+    updateRateBtns(null);
+  }
+
+  // 버튼
+  document.getElementById('prevBtn').disabled = cur === 0;
+  document.getElementById('nextBtn').textContent = cur === filteredIndices.length-1 ? '완료 →' : '→';
+
+  // 완료 화면 숨기기
+  document.getElementById('mainArea').style.display = '';
+  document.getElementById('doneScreen').classList.remove('visible');
+  document.getElementById('qCard').style.display = '';
+  document.querySelector('.answer-area').style.display = '';
+  document.querySelector('.btn-row').style.display = '';
+
+  // 미니맵 업데이트
+  buildMinimap();
+
+  // 현재 dot 스크롤
+  setTimeout(() => {
+    const dots = document.querySelectorAll('.mm-dot');
+    if (dots[cur]) dots[cur].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  }, 50);
+}
+
+function showAnswer() {
+  if (revealed) return;
+  revealed = true;
+  document.getElementById('modelAnswer').classList.add('visible');
+  const btn = document.getElementById('showBtn');
+  btn.textContent = '답변 확인 완료 ✓';
+  btn.classList.add('revealed');
+
+  // 자가평가 표시
+  document.getElementById('selfRate').classList.add('visible');
+  updateRateBtns(null);
+
+  // 메모 저장
+  const qi = filteredIndices[cur];
+  answers[qi] = document.getElementById('myAnswer').value;
+
+  // seen 마크
+  if (!ratings[qi]) ratings[qi] = 'seen';
+  buildMinimap();
+}
+
+function rate(r) {
+  const qi = filteredIndices[cur];
+  ratings[qi] = r;
+  updateRateBtns(r);
+  buildMinimap();
+
+  // 잠깐 후 다음으로
+  setTimeout(() => { if (cur < filteredIndices.length-1) go(1); else showDone(); }, 400);
+}
+
+function updateRateBtns(r) {
+  document.querySelectorAll('.rate-btn').forEach(b => {
+    b.classList.remove('selected-good','selected-ok','selected-bad');
+  });
+  if (!r || r === 'seen') return;
+  const cls = {good:'selected-good',ok:'selected-ok',bad:'selected-bad'}[r];
+  document.querySelectorAll('.rate-btn').forEach(b => {
+    if (b.classList.contains(r)) b.classList.add(cls);
+  });
+}
+
+function go(dir) {
+  // 메모 저장
+  const qi = filteredIndices[cur];
+  answers[qi] = document.getElementById('myAnswer').value;
+
+  const next = cur + dir;
+  if (next < 0) return;
+  if (next >= filteredIndices.length) { showDone(); return; }
+  cur = next;
+  renderQ();
+  window.scrollTo(0, 0);
+}
+
+function jumpTo(fi) {
+  const qi = filteredIndices[cur];
+  answers[qi] = document.getElementById('myAnswer').value;
+  cur = fi;
+  renderQ();
+  window.scrollTo(0, 0);
+}
+
+function showDone() {
+  const g = ratings.filter(r=>r==='good').length;
+  const o = ratings.filter(r=>r==='ok').length;
+  const b = ratings.filter(r=>r==='bad').length;
+  document.getElementById('scoreGood').textContent = g;
+  document.getElementById('scoreOk').textContent = o;
+  document.getElementById('scoreBad').textContent = b;
+
+  document.getElementById('qCard').style.display = 'none';
+  document.querySelector('.answer-area').style.display = 'none';
+  document.querySelector('.btn-row').style.display = 'none';
+  document.getElementById('selfRate').classList.remove('visible');
+  document.getElementById('doneScreen').classList.add('visible');
+}
+
+function restart() {
+  cur = 0;
+  ratings = new Array(questions.length).fill(null);
+  answers = new Array(questions.length).fill('');
+  filteredIndices = questions.map((_,i)=>i);
+  activeCat = 'all';
+  document.querySelectorAll('.cat-btn').forEach((b,i)=>{ if(i===0) b.classList.add('active'); else b.classList.remove('active'); });
+  document.getElementById('doneScreen').classList.remove('visible');
+  document.getElementById('qCard').style.display = '';
+  document.querySelector('.answer-area').style.display = '';
+  document.querySelector('.btn-row').style.display = '';
+  buildMinimap();
+  renderQ();
+  window.scrollTo(0, 0);
+}
+
+function shuffle() {
+  ratings = new Array(questions.length).fill(null);
+  answers = new Array(questions.length).fill('');
+  // Fisher-Yates
+  for (let i = questions.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [questions[i],questions[j]] = [questions[j],questions[i]];
+  }
+  filteredIndices = questions.map((_,i)=>i);
+  cur = 0;
+  activeCat = 'all';
+  document.querySelectorAll('.cat-btn').forEach((b,i)=>{ if(i===0) b.classList.add('active'); else b.classList.remove('active'); });
+  document.getElementById('doneScreen').classList.remove('visible');
+  document.getElementById('qCard').style.display = '';
+  document.querySelector('.answer-area').style.display = '';
+  document.querySelector('.btn-row').style.display = '';
+  buildMinimap();
+  renderQ();
+  window.scrollTo(0, 0);
+}
+
+init();
+</script>
+</body>
+</html>
